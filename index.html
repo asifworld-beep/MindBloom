@@ -402,6 +402,34 @@
     }
 
   </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style id="kids-youth-vibrant-theme">
+    :root {
+      --youth-primary: #6366f1;
+      --youth-accent: #f59e0b;
+      --youth-mint: #10b981;
+      --youth-pink: #ec4899;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+    h1, h2, h3, #time-greeting-pill, .tab-btn, .orb-tooltip {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+      letter-spacing: 0.01em;
+    }
+    /* Vibrant Kids & Youth Mode Pill Switcher */
+    .ky-mode-pill.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #6366f1 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.8) !important;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.45);
+      transform: scale(1.03);
+    }
+  </style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300 overflow-x-hidden w-full max-w-[100vw]">
 
@@ -594,8 +622,21 @@
                 Welcome to Asif's World 🌸
               </h2>
               <p id="hero-desc-text" class="text-[11px] sm:text-xs text-slate-200/90 leading-relaxed">
-                Tap the sky for sunbeams, drag Badal cloud to water the 3D bonsai, or plant a thought.
+                Tap the sky for sunbeams, drag Badal cloud to water the 3D bonsai, or plant a thought!
               </p>
+
+              <!-- Inline Welcome Screen Nickname Bar & Kids/Youth Mode Toggle -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20">
+                <span id="inline-nick-avatar" class="text-sm pl-1">🌟</span>
+                <input id="inline-nickname-input" type="text" maxlength="20" aria-label="Your custom nickname" placeholder="Your Nickname..." class="bg-slate-900/75 text-amber-200 placeholder-slate-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-300/40 focus:border-amber-300 outline-none w-28 sm:w-32">
+                <button type="button" id="btn-save-inline-nickname" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 hover:opacity-95 transition-all active:scale-95 shadow-sm">
+                  Save Name
+                </button>
+                <div class="flex items-center gap-1 ml-auto">
+                  <button type="button" class="ky-mode-pill px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-white/15 text-white border border-white/20 transition-all" data-kymode="kids">🧒 Kids</button>
+                  <button type="button" class="ky-mode-pill active px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-white/15 text-white border border-white/20 transition-all" data-kymode="youth">⚡ Youth</button>
+                </div>
+              </div>
 
               <!-- Compact Time-of-Day Volumetric Sky Switcher + Prominent Plant Thought CTA -->
               <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
@@ -886,13 +927,13 @@
                 <label for="input-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                   Life Domain / Context
                 </label>
-                <select id="input-category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-                  <option value="Work & Projects">💼 School, Coding & Dreams</option>
-                  <option value="Relationships">❤️ Relationships & Family</option>
-                  <option value="Self-Image & Worth">🪞 Self-Image & Confidence</option>
-                  <option value="Health & Rest">🌿 Physical & Mental Rest</option>
-                  <option value="Future & Decisions">🧭 Future & Big Decisions</option>
-                  <option value="Daily Routine">☕ Daily Life & Small Moments</option>
+                <select id="input-category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                  <option value="School, Exams & Homework">🎒 School, Exams & Homework</option>
+                  <option value="Gaming, Coding & Hobbies">🎮 Gaming, Coding & Hobbies</option>
+                  <option value="Friends & Squad">🤝 Friends & Squad</option>
+                  <option value="Confidence & Dreams">🌟 Confidence & Future Dreams</option>
+                  <option value="Sports, Play & Energy">⚽ Sports, Play & Energy</option>
+                  <option value="Fun & Daily Adventures">🌈 Fun & Daily Adventures</option>
                 </select>
               </div>
 
@@ -1987,144 +2028,129 @@
   <!-- ========================================== -->
   <script>
     // --- Safe Storage & App State ---
-    const STORAGE_KEY = 'mindbloom_garden_v1';
+    const STORAGE_KEY = 'mindbloom_kids_youth_v4';
     
     // Seed Sample Data to populate the app immediately with a rich week of reflections
     const defaultGardenData = {
       user: {
-        name: "Sanctuary Seeker",
+        name: "Asif",
+        nickname: "Asif",
         level: 3,
         xp: 450,
         xpToNext: 600,
         streak: 5,
-        vitality: 88,
-        atmosphere: 'day', // day, sunset, night
+        vitality: 92,
+        atmosphere: 'day',
         soundActive: false
       },
       thoughts: [
         {
           id: 'th-1',
-          date: '2026-11-03T09:15:00',
+          date: '2026-11-08T09:15:00',
           mood: 'Anxious',
           emoji: '🌀',
-          energy: 4,
-          category: 'Work & Projects',
+          energy: 6,
+          category: 'School, Exams & Homework',
           plant: 'Bamboo',
           plantStage: 'blooming',
-          thought: 'I have so many unread messages and a presentation coming up. I feel like I am failing behind everyone else.',
-          distortion: 'Catastrophizing & Mind Reading',
-          reframe: 'An unread inbox does not mean I am behind. I will tackle the top 2 urgent items first, then review my deck calmly.',
-          gratitude: 'Morning hot green tea and quiet moments before logging on.',
+          thought: 'I have a big math & science test coming up and I feel like I cannot finish revising all chapters in time.',
+          distortion: 'All-or-Nothing Thinking',
+          reframe: 'I do not have to study the whole book in one hour! I will master 1 chapter in 25-minute focus blocks and take a fun break.',
+          gratitude: 'My best friend sharing neat class notes and hot masala chai!',
           bloomXp: 50,
           growthPoints: 4
         },
         {
           id: 'th-2',
-          date: '2026-11-04T13:30:00',
-          mood: 'Frustrated',
-          emoji: '⚡',
-          energy: 5,
-          category: 'Relationships',
-          plant: 'Bonsai',
-          plantStage: 'blooming',
-          thought: 'My coworker did not reply to my review request. They must be irritated with my work.',
-          distortion: 'Mind Reading & Personalization',
-          reframe: 'People have full calendars and priorities of their own. It has nothing to do with my worth or capability.',
-          gratitude: 'A lovely walk around the block during lunch.',
+          date: '2026-11-09T14:30:00',
+          mood: 'Hopeful',
+          emoji: '🚀',
+          energy: 9,
+          category: 'Gaming, Coding & Hobbies',
+          plant: 'Sunflower',
+          plantStage: 'radiant',
+          thought: 'Built a cool 3D game feature today after fixing a tricky JavaScript bug!',
+          distortion: 'Growth Mindset',
+          reframe: 'Every bug I solve levels up my coding superpowers and creativity!',
+          gratitude: 'Fun music playlist and learning something new every day.',
           bloomXp: 50,
-          growthPoints: 3
+          growthPoints: 5
         },
         {
           id: 'th-3',
-          date: '2026-11-05T08:45:00',
+          date: '2026-11-10T17:45:00',
           mood: 'Calm',
           emoji: '😌',
-          energy: 7,
-          category: 'Health & Rest',
+          energy: 8,
+          category: 'Sports, Play & Energy',
           plant: 'Lavender',
           plantStage: 'radiant',
-          thought: 'Slept 8 hours last night and stepped outside for fresh morning air before staring at a screen.',
-          distortion: 'Constructive Reflection',
-          reframe: 'Protecting my sleep schedule directly nourishes my mental balance and patience.',
-          gratitude: 'Comfortable bed and sunrise lighting across the room.',
+          thought: 'Played cricket and badminton outdoors in the evening breeze instead of scrolling on my phone.',
+          distortion: 'Healthy Anchor',
+          reframe: 'Playing outdoors with friends recharges my mind and makes me sleep great!',
+          gratitude: 'Golden sunset sky and laughing with my squad.',
           bloomXp: 50,
           growthPoints: 5
         },
         {
           id: 'th-4',
-          date: '2026-11-06T15:20:00',
-          mood: 'Overwhelmed',
-          emoji: '🌧️',
-          energy: 3,
-          category: 'Work & Projects',
-          plant: 'Aloe',
+          date: '2026-11-11T16:20:00',
+          mood: 'Frustrated',
+          emoji: '⚡',
+          energy: 5,
+          category: 'Friends & Squad',
+          plant: 'Gulmohar',
           plantStage: 'blooming',
-          thought: 'If I do not finish all five deliverables today, the whole project timeline will completely collapse.',
-          distortion: 'All-or-Nothing Thinking',
-          reframe: 'Missing a self-imposed buffer is not a collapse. Good enough is better than burnout. I will communicate transparently.',
-          gratitude: 'My teammate who sent a funny gif when things got tense.',
-          bloomXp: 50,
-          growthPoints: 3
-        },
-        {
-          id: 'th-5',
-          date: '2026-11-07T11:00:00',
-          mood: 'Hopeful',
-          emoji: '✨',
-          energy: 8,
-          category: 'Self-Image & Worth',
-          plant: 'Cherry Blossom',
-          plantStage: 'radiant',
-          thought: 'Received positive feedback from our client on the prototype. Maybe I am actually good at this.',
-          distortion: 'Discounting the Positive',
-          reframe: 'I earned this result through dedication and care. I can celebrate my skills without second-guessing myself.',
-          gratitude: 'Creative flow state and healthy snack break.',
+          thought: 'My friend did not reply to my message after school today—maybe they are upset with me.',
+          distortion: 'Mind Reading',
+          reframe: 'They are probably busy with homework, tuition, or family dinner. I will say hi tomorrow with a smile!',
+          gratitude: 'Evening samosa snack and playing with butterflies in the garden.',
           bloomXp: 50,
           growthPoints: 4
         },
         {
-          id: 'th-6',
-          date: '2026-11-08T09:00:00',
+          id: 'th-5',
+          date: '2026-11-12T11:00:00',
           mood: 'Joyful',
           emoji: '😄',
           energy: 9,
-          category: 'Daily Routine',
-          plant: 'Sunflower',
+          category: 'Confidence & Dreams',
+          plant: 'Cherry Blossom',
           plantStage: 'radiant',
-          thought: 'Went for a weekend jog in the park. Trees are glowing and the air is crisp.',
-          distortion: 'Healthy Anchor',
-          reframe: 'Moving my body in nature clears mental fog like nothing else.',
-          gratitude: 'Sunlight filtering through the canopy and birds chirping.',
+          thought: 'Answered a tough question in class today and the teacher praised my creative idea!',
+          distortion: 'Celebrating Growth',
+          reframe: 'Speaking up with confidence helps my ideas shine brighter every week!',
+          gratitude: 'Supportive teachers, family blessings, and my blooming 3D bonsai.',
           bloomXp: 50,
           growthPoints: 5
         },
         {
-          id: 'th-7',
-          date: '2026-11-08T19:30:00',
+          id: 'th-6',
+          date: '2026-11-13T19:30:00',
           mood: 'Grateful',
           emoji: '🥰',
-          energy: 7,
-          category: 'Relationships',
+          energy: 8,
+          category: 'Fun & Daily Adventures',
           plant: 'Lotus',
           plantStage: 'radiant',
-          thought: 'Cooked a warm nourishing dinner with my partner. Felt entirely present without checking phone notifications.',
+          thought: 'Listened to Dadi Maa stories and shared funny jokes with my family after finishing homework early.',
           distortion: 'Mindful Grounding',
-          reframe: 'True happiness is found in these simple, grounded moments of connection.',
-          gratitude: 'Shared laughter and good food.',
+          reframe: 'Finishing study goals early makes family time and gaming 10x more fun!',
+          gratitude: 'Homemade sweet treats and warm laughter at home.',
           bloomXp: 50,
           growthPoints: 5
         }
       ],
       customAlarms: [
-        { id: 'al-1', time: '16:00', label: 'Mid-Afternoon Tea & Unclench Jaw', active: true }
+        { id: 'al-1', time: '16:30', label: 'Study Break, Stretch & Snack Time 🍎🎮', active: true }
       ],
       badges: [
-        { id: 'b1', name: 'First Sprout', desc: 'Planted first thought in the garden', icon: '🌱', unlocked: true },
-        { id: 'b2', name: 'Cognitive Alchemist', desc: 'Reframed 3 cognitive distortions', icon: '🧠', unlocked: true },
-        { id: 'b3', name: 'Garden Caretaker', desc: 'Nurtured flowers 5 times', icon: '💧', unlocked: true },
-        { id: 'b4', name: 'Zen Master', desc: 'Completed 3 mindful breathing pauses', icon: '🧘', unlocked: true },
-        { id: 'b5', name: '7-Day Haven', desc: 'Maintained a 5+ day reflection streak', icon: '🔥', unlocked: true },
-        { id: 'b6', name: 'Golden Sage', desc: 'Attained Garden Level 5', icon: '🌟', unlocked: false }
+        { id: 'b1', name: 'First Sprout', desc: 'Planted your first thought seed in the 3D garden', icon: '🌱', unlocked: true },
+        { id: 'b2', name: 'Mind Magician', desc: 'Turned 3 worries into positive power thoughts', icon: '🪄', unlocked: true },
+        { id: 'b3', name: 'Garden Hero', desc: 'Watered & cared for blossoms 5 times', icon: '💧', unlocked: true },
+        { id: 'b4', name: 'Chill Ninja', desc: 'Completed 3 calm breathing quests', icon: '🧘', unlocked: true },
+        { id: 'b5', name: '5-Day Super Streak', desc: 'Kept a 5+ day reflection & bloom streak', icon: '🔥', unlocked: true },
+        { id: 'b6', name: 'Legend of MindBloom', desc: 'Reach Sanctuary Level 5', icon: '👑', unlocked: false }
       ]
     };
 
@@ -2700,7 +2726,7 @@
       en: [
         { badge: "🌧️ Badal's Tapri Wisdom", joke: "Brain at 3 PM: 'Let's finish work.' Brain at 3 AM: 'Remember in 2017 when you said You Too to the delivery guy?' 🤣", tip: "💡 Tip: 3 AM thoughts are 99% fake news. Drink water and sleep!" },
         { badge: "🌱 Gullu's Botany Comedy", joke: "Why did the anxious tomato turn red? Because it overthought what the salad dressing would say! 🍅😂", tip: "💡 Tip: Nobody is judging you as hard as your own inner critic." },
-        { badge: "☕ Adrak Chai Therapy", joke: "Doctor: 'You need peace and quiet.' Me: 'Okay, I'll mute my office WhatsApp group for 8 hours!' 📱🤣", tip: "💡 Tip: Boundaries are the best fertilizer for mental peace!" },
+        { badge: "☕ Adrak Chai Therapy", joke: "Doctor: 'You need peace and quiet.' Me: 'Okay, I'll mute my noisy group chat for 8 hours!' 📱🤣", tip: "💡 Tip: Boundaries are the best fertilizer for mental peace!" },
         { badge: "🧘 Desi Zen Master", joke: "My stress level was at 100%, then I had one samosa and realized 80% of my anxiety was just hunger! 🥟😄", tip: "💡 Tip: Always check if you are stressed or just need a snack & breath!" }
       ],
       hi: [
@@ -3678,7 +3704,7 @@
         title: { en: 'Festival of Colors Mood', hi: 'होली हुड़दंग ठहाका', bho: 'फगुआ रंग-गुलाल बवाल', ur: 'رنگِ بہار لطائف' },
         en: [
           "Biggest lie in Indian history: Friend standing with silver grease paint behind his back saying 'Bhai dar mat, sirf chhota sa herbal gulal ka tika lagaunga!' 🎨🤡🤣",
-          "Post-Holi Monday Zoom Call: Turning on your webcam with half-pink ears and telling your manager 'Sir, it's just a warm camera filter!' 💻🌸😂"
+          "Post-Holi Monday Zoom Call: Turning on your webcam with half-pink ears and telling your teacher 'Ma'am, it's just a colourful camera filter!' 💻🌸😂"
         ],
         hi: [
           "इतिहास का सबसे बड़ा झूठ: पीठ पीछे पक्का सिल्वर पेंट छुपाकर दोस्त का बोलना—'भाई कसम से, सिर्फ थोड़ा सा हर्बल गुलाल लगाऊँगा!' 🎨🤡🤣",
@@ -3739,13 +3765,13 @@
         avatar: '☕',
         bio: {
           en: 'Serves hot cutting chai & hypes up your exam prep, coding quests, gaming streaks, and youth dreams!',
-          hi: 'कड़क अदरक चाय पिलाता है और आपकी ऑफिस टेंशन व बॉस के ईमेल की मज़ेदार क्लास लगाता है!',
-          bho: 'गरमा-गरम कुल्हड़ चाय पियावेला आ तोहार ऑफिस के लफड़ा के हंस के गर्दा उड़ा देला!',
-          ur: 'کڑک الائچی چائے پیش کرتا ہے اور آپ کی دفتری پریشانیوں کو مسکراہٹ میں بدل دیتا ہے۔'
+          hi: 'गरमा-गरम चाय पिलाता है और आपकी पढ़ाई, कोडिंग, खेल व सपनों में जोश भरता है!',
+          bho: 'गरमा-गरम कुल्हड़ चाय पियावेला आ तोहार पढ़ाई, खेल-कूद आ सपना में जोश भर देला!',
+          ur: 'گرما گرم چائے پیش کرتا ہے اور آپ کی پڑھائی، کھیل اور خوابوں میں نیا جوش بھر دیتا ہے۔'
         },
         greeting: {
-          en: "Arre boss! Welcome to Raju's Tapri! ☕ Grab a hot cutting adrak chai and tell me—who is troubling your brain today? Boss, deadline, or 3 AM overthinking?",
-          hi: "अरे बॉस! राजू की टपरी पर स्वागत है! ☕ एक कड़क अदरक वाली चाय पकड़ो और बताओ—आज किसने दिमाग का दही किया? बॉस ने, काम ने या फालतू की ओवरथिंकिंग ने?",
+          en: "Yo Asif! Welcome to Raju's Youth & Kids Adda! ☕🚀 Grab a hot cutting chai or milkshake and tell me—what's on your mind today? Exams, coding, gaming, or big dreams?",
+          hi: "अरे दोस्त Asif! राजू के यूथ व किड्स अड्डे पर स्वागत है! ☕🚀 बताओ आज पढ़ाई, कोडिंग, गेमिंग या सपनों में क्या नया चल रहा है?",
           bho: "आवऽ हो राजा! राजू के चाय दुकान पर तोहार स्वागत बा! ☕ एक कुल्हड़ गरमा-गरम चाय पियऽ आ बतावऽ—केकरा चलते कपार पर हाथ धइले बाड़ऽ?",
           ur: "آئیے جناب! راجو کی چائے خانے پر خوش آمدید! ☕ ایک پیالی گرم الائچی والی چائے لیں اور بتائیں—آج کس فکر نے پریشان کر رکھا ہے؟"
         }
@@ -3932,9 +3958,33 @@
 
     function generateSinglePersonaReply(personaKey, userText, lang) {
       const nick = window.getUserNickname();
-      const topic = extractKeyPhrase(userText);
-      const intent = detectChatIntent(userText);
+      const rawText = (userText || '').trim();
+      const lower = rawText.toLowerCase();
+      const topic = extractKeyPhrase(rawText);
+      const intent = detectChatIntent(rawText);
       const memKey = `${personaKey}_${intent}_${lang}`;
+
+      // 0. If user asks a quick math calculation (e.g., "what is 12 * 8" or "25 + 75"), solve it playfully!
+      const mathMatch = rawText.match(/(\d+(?:\.\d+)?)\s*([\+\-\*\/x×÷])\s*(\d+(?:\.\d+)?)/);
+      if (mathMatch) {
+        const a = parseFloat(mathMatch[1]);
+        const op = mathMatch[2];
+        const b = parseFloat(mathMatch[3]);
+        let ans = null;
+        if (op === '+') ans = a + b;
+        else if (op === '-') ans = a - b;
+        else if (op === '*' || op === 'x' || op === '×') ans = a * b;
+        else if ((op === '/' || op === '÷') && b !== 0) ans = +(a / b).toFixed(2);
+        if (ans !== null) {
+          return `🧮⚡ Quick brain math for ${nick}: **${a} ${op} ${b} = ${ans}**! Boom—faster than a calculator! Got another math puzzle or homework question for me?`;
+        }
+      }
+
+      // 0.5 If user asks about their own nickname ("what is my name?" / "do you know my name?")
+      if (/what is my name|whats my name|know my name|mera naam kya hai|हमार नाम का ह|میرا نام کیا ہے/.test(lower)) {
+        return `🌟 Of course I know you, **${nick}**! ${window.getUserAvatar()} You're the star of ${nick}'s 3D Sanctuary! (You can change your nickname anytime using the ✎ Name box on the welcome card!)`;
+      }
+
 
       // If user explicitly tells their name in chat ("my name is Aarav" / "call me Priya"), auto-save it!
       if (intent === 'set_name') {
@@ -4652,9 +4702,9 @@
     }
 
 
-    Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"🌱 Fav Seed:": "🌱 पसंदीदा बीज:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी और सुकून AI चैट अड्डा", "Chai Tapri AI Companion Chat": "चाय टपरी AI साथी चैट", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 मज़ेदार साथियों से बात करें—दादी माँ के नुस्खे, राजू चायवाले की कॉर्पोरेट रोस्टिंग, मिर्ज़ा साहब की शायरी और मुन्ना भैया का स्वैग!", "🔄 Reset Chat": "🔄 चैट रीसेट करें", "Choose Who You Want to Chat With:": "चुनें आप किससे बात करना चाहते हैं:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "टपरी दार्शनिक", "Dadi Maa": "दादी माँ", "Pyaar & Chappal": "प्यार और देसी नुस्खे", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया स्वैग", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "लखनवी शायर", "Badal Bhai": "बादल भाई", "Mausam Comic": "मौसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून गुरु", "Group Chai Adda": "ग्रुप चाय अड्डा", "Everyone Replies!": "सब साथ बोलेंगे!", "● Online": "● ऑनलाइन", "Try asking:": "पूछ कर देखें:", "🚀 Hype me up for my exams & goals!": "😂 मेरी ऑफिस जॉब और बॉस को रोस्ट करो!", "🌦️ Tell me a funny weather joke!": "🌦️ मौसम पर एक मज़ेदार चुटकुला सुनाओ!", "🌀 I'm overthinking everything tonight": "🌀 आज मुझे बहुत ओवरथिंकिंग हो रही है", "🎮 Tell me a funny school & gaming joke!": "👵 मन की शांति का कोई देसी नुस्खा बताओ", "🔥 Hype me up like a king!": "🔥 मेरा जोश और आत्मविश्वास बढ़ाओ!", "Send": "भेजें", "Chai Adda Chat (6 Personas)": "चाय अड्डा AI चैट (6 साथी)"});
-    Object.assign(FULL_STATIC_PHRASE_DICT.bho, {"🌱 Fav Seed:": "🌱 मनपसंद बीया:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी कुल्हड़ चाय AI पंचायत", "Chai Tapri AI Companion Chat": "चाय दुकान AI संघतिया बतकही", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 गो ललनटॉप संघतिया से बतियाईं—आजी माई के दुलार, राजू चायवाला के ठहाका, मिर्ज़ा साहब के शायरी आ मुन्ना भैया के भोजपुरिया स्वैग!", "🔄 Reset Chat": "🔄 नया बतकही", "Choose Who You Want to Chat With:": "चुनीं रउआ केकरा से बतियावल चाहत बानी:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "कुल्हड़ उस्ताद", "Dadi Maa": "आजी माई", "Pyaar & Chappal": "दुलार आ आशीर्वाद", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया शेर", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "शायरी उस्ताद", "Badal Bhai": "बादल भैया", "Mausam Comic": "मउसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून बाबा", "Group Chai Adda": "ग्रुप चाय पंचायत", "Everyone Replies!": "सभे मिल के बोली!", "● Online": "● हाजिर बाड़न", "Try asking:": "ई पूछ के देखीं:", "🚀 Hype me up for my exams & goals!": "😂 हमार ऑफिस आ साहब पर चुटकुला सुनाईं!", "🌦️ Tell me a funny weather joke!": "🌦️ मउसम पर एगो बवाल ठहाका सुनाईं!", "🌀 I'm overthinking everything tonight": "🌀 आज कपार में बहुत टेंशन नाचत बा", "🎮 Tell me a funny school & gaming joke!": "👵 मन ठंडा रखे के देसी उपाय बताईं", "🔥 Hype me up like a king!": "🔥 हमरा के शेर जइसन जोश दिलाईं!", "Send": "भेजीं", "Chai Adda Chat (6 Personas)": "चाय पंचायत चैट (6 संघतिया)"});
-    Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"🌱 Fav Seed:": "🌱 پسندیدہ بیج:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ محفلِ چائے و گفتگو (AI)", "Chai Tapri AI Companion Chat": "چائے خانہ AI ہم نشیں چیٹ", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 دلچسپ شخصیات سے گفتگو کریں—دادی اماں کی دعائیں، راجو چائے والا کی ظرافت، مرزا صاحب کی شاعری اور منا بھیا کا جوش!", "🔄 Reset Chat": "🔄 گفتگو نئی کریں", "Choose Who You Want to Chat With:": "منتخب کریں آپ کس سے گفتگو کرنا چاہتے ہیں:", "Raju Chaiwala": "راجو چائے والا", "Tapri Roaster": "فلسفی دوست", "Dadi Maa": "دادی اماں", "Pyaar & Chappal": "شفقت اور نسخے", "Munna Bhaiya": "منا بھیا", "Bhojpuriya Swag": "باہمت دوست", "Mirza Sahab": "مرزا صاحب", "Urdu Shayar": "لکھنوی شاعر", "Badal Bhai": "بادل بھائی", "Mausam Comic": "موسمی ظریف", "Acharya Shanti": "آچاریہ شانتی", "Zen CBT Guru": "مرشدِ سکون", "Group Chai Adda": "محفلِ چائے (سب ایک ساتھ)", "Everyone Replies!": "سب جواب دیں گے!", "● Online": "● آن لائن", "Try asking:": "یہ پوچھ کر دیکھیں:", "🚀 Hype me up for my exams & goals!": "😂 میرے دفتر اور باس پر کوئی لطیفہ سنائیں!", "🌦️ Tell me a funny weather joke!": "🌦️ موسم پر کوئی دلچسپ لطیفہ سنائیں!", "🌀 I'm overthinking everything tonight": "🌀 آج ذہن میں بہت سی الجھنیں چل رہی ہیں", "🎮 Tell me a funny school & gaming joke!": "👵 ذہنی سکون کا کوئی گھریلو نسخہ بتائیں", "🔥 Hype me up like a king!": "🔥 میرا حوصلہ اور ولولہ بڑھائیں!", "Send": "ارسال کریں", "Chai Adda Chat (6 Personas)": "محفلِ چائے چیٹ (6 احباب)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"🌱 Fav Seed:": "🌱 पसंदीदा बीज:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी और सुकून AI चैट अड्डा", "Chai Tapri AI Companion Chat": "चाय टपरी AI साथी चैट", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's study & gaming hype to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 मज़ेदार साथियों से बात करें—दादी माँ के नुस्खे, राजू चायवाले की कॉर्पोरेट रोस्टिंग, मिर्ज़ा साहब की शायरी और मुन्ना भैया का स्वैग!", "🔄 Reset Chat": "🔄 चैट रीसेट करें", "Choose Who You Want to Chat With:": "चुनें आप किससे बात करना चाहते हैं:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "टपरी दार्शनिक", "Dadi Maa": "दादी माँ", "Pyaar & Chappal": "प्यार और देसी नुस्खे", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया स्वैग", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "लखनवी शायर", "Badal Bhai": "बादल भाई", "Mausam Comic": "मौसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून गुरु", "Group Chai Adda": "ग्रुप चाय अड्डा", "Everyone Replies!": "सब साथ बोलेंगे!", "● Online": "● ऑनलाइन", "Try asking:": "पूछ कर देखें:", "🚀 Hype me up for my exams & goals!": "😂 मेरी ऑफिस जॉब और बॉस को रोस्ट करो!", "🌦️ Tell me a funny weather joke!": "🌦️ मौसम पर एक मज़ेदार चुटकुला सुनाओ!", "🌀 I'm overthinking everything tonight": "🌀 आज मुझे बहुत ओवरथिंकिंग हो रही है", "🎮 Tell me a funny school & gaming joke!": "👵 मन की शांति का कोई देसी नुस्खा बताओ", "🔥 Hype me up like a king!": "🔥 मेरा जोश और आत्मविश्वास बढ़ाओ!", "Send": "भेजें", "Chai Adda Chat (6 Personas)": "चाय अड्डा AI चैट (6 साथी)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.bho, {"🌱 Fav Seed:": "🌱 मनपसंद बीया:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी कुल्हड़ चाय AI पंचायत", "Chai Tapri AI Companion Chat": "चाय दुकान AI संघतिया बतकही", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's study & gaming hype to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 गो ललनटॉप संघतिया से बतियाईं—आजी माई के दुलार, राजू चायवाला के ठहाका, मिर्ज़ा साहब के शायरी आ मुन्ना भैया के भोजपुरिया स्वैग!", "🔄 Reset Chat": "🔄 नया बतकही", "Choose Who You Want to Chat With:": "चुनीं रउआ केकरा से बतियावल चाहत बानी:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "कुल्हड़ उस्ताद", "Dadi Maa": "आजी माई", "Pyaar & Chappal": "दुलार आ आशीर्वाद", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया शेर", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "शायरी उस्ताद", "Badal Bhai": "बादल भैया", "Mausam Comic": "मउसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून बाबा", "Group Chai Adda": "ग्रुप चाय पंचायत", "Everyone Replies!": "सभे मिल के बोली!", "● Online": "● हाजिर बाड़न", "Try asking:": "ई पूछ के देखीं:", "🚀 Hype me up for my exams & goals!": "😂 हमार ऑफिस आ साहब पर चुटकुला सुनाईं!", "🌦️ Tell me a funny weather joke!": "🌦️ मउसम पर एगो बवाल ठहाका सुनाईं!", "🌀 I'm overthinking everything tonight": "🌀 आज कपार में बहुत टेंशन नाचत बा", "🎮 Tell me a funny school & gaming joke!": "👵 मन ठंडा रखे के देसी उपाय बताईं", "🔥 Hype me up like a king!": "🔥 हमरा के शेर जइसन जोश दिलाईं!", "Send": "भेजीं", "Chai Adda Chat (6 Personas)": "चाय पंचायत चैट (6 संघतिया)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"🌱 Fav Seed:": "🌱 پسندیدہ بیج:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ محفلِ چائے و گفتگو (AI)", "Chai Tapri AI Companion Chat": "چائے خانہ AI ہم نشیں چیٹ", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's study & gaming hype to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 دلچسپ شخصیات سے گفتگو کریں—دادی اماں کی دعائیں، راجو چائے والا کی ظرافت، مرزا صاحب کی شاعری اور منا بھیا کا جوش!", "🔄 Reset Chat": "🔄 گفتگو نئی کریں", "Choose Who You Want to Chat With:": "منتخب کریں آپ کس سے گفتگو کرنا چاہتے ہیں:", "Raju Chaiwala": "راجو چائے والا", "Tapri Roaster": "فلسفی دوست", "Dadi Maa": "دادی اماں", "Pyaar & Chappal": "شفقت اور نسخے", "Munna Bhaiya": "منا بھیا", "Bhojpuriya Swag": "باہمت دوست", "Mirza Sahab": "مرزا صاحب", "Urdu Shayar": "لکھنوی شاعر", "Badal Bhai": "بادل بھائی", "Mausam Comic": "موسمی ظریف", "Acharya Shanti": "آچاریہ شانتی", "Zen CBT Guru": "مرشدِ سکون", "Group Chai Adda": "محفلِ چائے (سب ایک ساتھ)", "Everyone Replies!": "سب جواب دیں گے!", "● Online": "● آن لائن", "Try asking:": "یہ پوچھ کر دیکھیں:", "🚀 Hype me up for my exams & goals!": "😂 میرے دفتر اور باس پر کوئی لطیفہ سنائیں!", "🌦️ Tell me a funny weather joke!": "🌦️ موسم پر کوئی دلچسپ لطیفہ سنائیں!", "🌀 I'm overthinking everything tonight": "🌀 آج ذہن میں بہت سی الجھنیں چل رہی ہیں", "🎮 Tell me a funny school & gaming joke!": "👵 ذہنی سکون کا کوئی گھریلو نسخہ بتائیں", "🔥 Hype me up like a king!": "🔥 میرا حوصلہ اور ولولہ بڑھائیں!", "Send": "ارسال کریں", "Chai Adda Chat (6 Personas)": "محفلِ چائے چیٹ (6 احباب)"});
 
 
     Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"7-Day Mood Positivity & Energy Trajectory": "7-दिन का मूड और ऊर्जा ग्राफ", "Dominant Emotional Climate": "प्रमुख भावनात्मक मौसम", "Sanctuary Milestones & Badges": "बगीचे की उपलब्धियाँ और मेडल", "Seed Species Nursery": "देसी फूलों की नर्सरी", "Beginner's Bloom Journey Checklist": "शुरुआती सुकून मिशन चेकलिस्ट", "Frequently Asked Questions": "अक्सर पूछे जाने वाले सवाल (FAQ)", "Garden Vitality": "बगीचे की ताज़गी", "Frustrated": "परेशान (Frustrated)", "Down": "उदास (Down)", "Overwhelmed": "बोझिल (Overwhelmed)", "Refreshed & Grounded": "तरोताज़ा और संतुलित", "🌺 Gulmohar": "🌺 गुलमोहर", "🌻 Sunflower": "🌻 सूरजमुखी", "🌼 Genda Phool (Marigold)": "🌼 गेंदा फूल", "🤍 Mogra (Jasmine)": "🤍 मोगरा", "🌹 Desi Gulab (Rose)": "🌹 देसी गुलाब", "🪷 Neelkamal Lotus": "🪷 नीलकमल", "🪻 Lavender": "🪻 लैवेंडर", "🎋 Bamboo": "🎋 बांस", "Next Reward: Midnight Lotus Seed": "अगला इनाम: नीलकमल बीज", "150 XP remaining": "150 XP बाकी", "0 / 6 Completed": "0 / 6 पूरे हुए", "Planted 2 days ago": "2 दिन पहले बोया गया", "Sanctuary Insight": "सुकून अंतर्दृष्टि", "Plant Action: Take 3 grounded breaths right now.": "अभ्यास: अभी 3 गहरी और शांत सांसें लें।", "\"You don't have to control your thoughts; you just have to stop letting them control you.\"": "\"आपको अपने विचारों को नियंत्रित करने की ज़रूरत नहीं है; बस उन्हें खुद पर हावी होने से रोकना है।\"", "- Switch to Water Can tool": "- पानी के लोटे पर स्विच करें", "- Switch to Sun Wand tool": "- धूप की छड़ी पर स्विच करें", "- Switch to Inspect mode": "- निरीक्षण मोड पर स्विच करें", "- Toggle Stress Cloud Buster mini-game": "- टेंशन बादल फोड़ खेल चालू/बंद करें", "- Close any active modal or inspector": "- कोई भी पॉपअप विंडो बंद करें", "Welcome to MindBloom": "माइंडब्लूम में आपका स्वागत है", "← Previous": "← पिछला", "Skip Tour": "टूर छोड़ें", "Next Step →": "अगला कदम →", "Step 1 of 5": "कदम 1 / 5", "🎉 Level Up!": "🎉 नया लेवल अनलॉक!", "Continue Sanctuary Journey 🌸": "बगीचे की यात्रा जारी रखें 🌸", "Badal & Gullu's Chai Tapri Comedy": "बादल और गुल्लू की चाय टपरी कॉमेडी", "100% Overthinking-Free Desi Laughter Therapy": "100% ओवरथिंकिंग-मुक्त देसी ठहाका थेरेपी", "Combo:": "कॉम्बो:", "Score:": "स्कोर:", "This is temporary, and I can take it one step at a time.": "यह वक्त भी गुज़र जाएगा, मैं एक बार में एक ही कदम उठाऊँगा।", "I only control my effort, not everyone's reaction.": "मेरे हाथ में सिर्फ मेरी मेहनत है, लोगों की राय नहीं।", "Progress matters much more than perfection.": "परफेक्ट होने से ज़्यादा ज़रूरी है आगे बढ़ना।", "Catastrophizing & All-or-Nothing thinking": "राई का पहाड़ बनाना (Catastrophizing)", "\"Everything is ruined\"": "\"सब कुछ खराब हो गया\"", "\"I can divide this into 3 priority blocks\"": "\"मैं इसे 3 आसान हिस्सों में बांट सकता हूँ\"", "into": "को बदलकर", "Go to": "जाएं"});
@@ -4772,6 +4822,10 @@
     window.syncAllNicknameUI = function() {
       const nick = window.getUserNickname();
       const av = window.getUserAvatar();
+      const inNick = document.getElementById('inline-nickname-input');
+      if (inNick && document.activeElement !== inNick) inNick.value = nick;
+      const inAv = document.getElementById('inline-nick-avatar');
+      if (inAv) inAv.textContent = av;
       const navAv = document.getElementById('nav-user-avatar');
       if (navAv) navAv.textContent = av;
       const badgeEl = document.getElementById('header-badge-pill');
@@ -5355,6 +5409,62 @@
             saveState(appState);
           }
           window.syncAllNicknameUI();
+
+      // Wire Inline Welcome Card Nickname Input & Kids/Youth Pill Buttons
+      const inlineNickInput = document.getElementById('inline-nickname-input');
+      const saveInlineNickBtn = document.getElementById('btn-save-inline-nickname');
+      const inlineNickAvatar = document.getElementById('inline-nick-avatar');
+
+      function syncInlineNickFields() {
+        if (inlineNickInput) inlineNickInput.value = window.getUserNickname();
+        if (inlineNickAvatar) inlineNickAvatar.textContent = window.getUserAvatar();
+      }
+      syncInlineNickFields();
+
+      function saveInlineNicknameNow() {
+        const val = (inlineNickInput?.value || '').trim();
+        if (!val) {
+          showToast('Please type a cool nickname first!', 'info');
+          return;
+        }
+        localStorage.setItem('mindbloom_nickname', val);
+        if (appState && appState.user) {
+          appState.user.name = val;
+          appState.user.nickname = val;
+          saveState(appState);
+        }
+        window.syncAllNicknameUI();
+        if (typeof window.refreshAIChatUI === 'function') window.refreshAIChatUI();
+        addXP(10);
+        playChime('harp');
+        showToast(`🌟 Saved! Welcome to your personalized sanctuary, ${val}! (+10 XP)`, 'success');
+      }
+
+      if (saveInlineNickBtn) {
+        saveInlineNickBtn.addEventListener('click', saveInlineNicknameNow);
+      }
+      if (inlineNickInput) {
+        inlineNickInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveInlineNicknameNow();
+          }
+        });
+      }
+
+      // Wire Welcome Card Kids/Youth Pills (.ky-mode-pill) to sync with #age-mode-select
+      document.querySelectorAll('.ky-mode-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const mode = pill.getAttribute('data-kymode') === 'kids' ? 'kids' : 'youth';
+          currentAgeMode = mode;
+          document.querySelectorAll('.ky-mode-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-kymode') === mode));
+          if (ageSelect) ageSelect.value = mode;
+          renderLivelihoodBar();
+          const label = mode === 'kids' ? '🧒 Kids Mode (Playful & Fun)' : '⚡ Youth Mode (Exams, Coding & Dreams)';
+          showToast(`${label} activated for ${window.getUserNickname()}!`, 'success');
+        });
+      });
+
           closeNicknameModal();
           addXP(10);
           playChime('harp');
@@ -5467,36 +5577,82 @@
     const pentatonicNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33]; // C, D, E, G, A, C', D'
     const CLOUD_DISTORTIONS_BY_LANG = {
       en: [
-        { text: 'Sharma Ji Comparison', antidote: 'You are your own hero! 🌟' },
-        { text: 'Log Kya Kahenge?', antidote: 'Let them talk, you bloom! 🌸' },
-        { text: '3 AM Overthinking', antidote: 'Fake news! Drink chai & chill ☕' },
-        { text: 'Imposter Syndrome', antidote: 'You earned your spot! 💖' },
-        { text: 'Monday Blues', antidote: 'One samosa at a time! 🥟✨' },
-        { text: 'Boss Unread Email', antidote: 'Breathe! It can wait 5 mins 🧘' }
+        { text: 'Exam Syllabus Panic', antidote: 'One chapter at a time! 📚🌟' },
+        { text: 'Comparison Trap', antidote: 'You are your own superhero! 🚀' },
+        { text: 'Late Night Overthinking', antidote: 'Sleep & recharge your brain! 🌙✨' },
+        { text: 'What If I Fail?', antidote: 'Every mistake levels up your XP! 🎮💖' },
+        { text: 'Homework Mountain', antidote: '20 mins focus + fun break! 🦋' },
+        { text: 'Stage / Class Fear', antidote: 'Your voice & ideas matter! 🦁🌟' }
+      ],
+      hing: [
+        { text: 'Exam Syllabus Tension', antidote: 'Ek-ek chapter karke फोड़ denge! 📚🔥' },
+        { text: 'Topper Comparison', antidote: 'Tu apni story ka hero hai bro! 🚀' },
+        { text: '2 AM Overthinking', antidote: 'So ja champ, kal naya level hai! 🌙✨' },
+        { text: 'Homework Ka Pahad', antidote: '20 min focus phir mast break! 🎮' },
+        { text: 'Log Kya Kahenge?', antidote: 'Chill kar yaar, khul ke muskurAo! 😎' },
+        { text: 'Result Ka Darr', antidote: 'Mehnat tera superpower hai! 🦁🌟' }
       ],
       hi: [
-        { text: 'शर्मा जी का बेटा', antidote: 'तुम अपनी कहानी के हीरो हो! 🌟' },
-        { text: 'लोग क्या कहेंगे?', antidote: 'लोगों का काम है कहना, तुम खिलो! 🌸' },
-        { text: 'रात 2 बजे की टेंशन', antidote: 'सब फर्जी है! चाय पियो और सो जाओ ☕' },
-        { text: 'बॉस का ईमेल', antidote: 'डरो मत, लंबी सांस लो उस्ताद! 🧘' },
-        { text: 'दिमाग का दही', antidote: 'चीनी डालो और मीठी लस्सी बना लो! 🥛😂' },
-        { text: 'हाय तौबा क्या होगा?', antidote: 'जो होगा देखा जाएगा, अभी मुस्कुराओ! 😄' }
+        { text: 'परीक्षा का डर', antidote: 'एक-एक अध्याय से जीत पक्की! 📚🌟' },
+        { text: 'दूसरों से तुलना', antidote: 'तुम अपनी कहानी के सुपरहीरो हो! 🚀' },
+        { text: 'देर रात ओवरथिंकिंग', antidote: 'शांत सांस लो और मीठी नींद सो जाओ! 🌙' },
+        { text: 'होमवर्क का पहाड़', antidote: '20 मिनट फोकस से सब आसान होगा! 🦋' },
+        { text: 'लोग क्या कहेंगे?', antidote: 'मुस्कुराओ और अपने सपनों पर ध्यान दो! 🌸' },
+        { text: 'अगर गलती हो गई तो?', antidote: 'हर गलती हमें कुछ नया सिखाती है! 💖' }
+      ],
+      gu: [
+        { text: 'પરીક્ષાનું ટેન્શન', antidote: 'એક-એક પ્રકરણથી સફળતા મળશે! 📚🌟' },
+        { text: 'બીજા સાથે સરખામણી', antidote: 'તમે પોતે જ સુપરહીરો છો! 🚀' },
+        { text: 'હોમવર્કનો ડર', antidote: '૨૦ મિનિટ ધ્યાન આપો, બધું સહેલું થશે! 🦋' },
+        { text: 'વધારે પડતા વિચારો', antidote: 'ઊંડો શ્વાસ લો અને હસો! 🌸' }
+      ],
+      bn: [
+        { text: 'পরীক্ষার টেনশন', antidote: 'একটি করে অধ্যায় পড়লেই জয় নিশ্চিত! 📚🌟' },
+        { text: 'অন্যের সাথে তুলনা', antidote: 'তুমি নিজেই একজন সুপারহিরো! 🚀' },
+        { text: 'হোমওয়ার্কের ভয়', antidote: '২০ মিনিট মন দাও, সব সহজ হবে! 🦋' },
+        { text: 'অতিরিক্ত দুশ্চিন্তা', antidote: 'লম্বা শ্বাস নাও এবং হাসো! 🌸' }
+      ],
+      or: [
+        { text: 'ପରୀକ୍ଷା ଚିନ୍ତା', antidote: 'ଗୋଟିଏ ଗୋଟିଏ ଅଧ୍ୟାୟ পଢ଼ిଲେ ଜୟ ନିଶ୍ଚିତ! 📚🌟' },
+        { text: 'ଅନ୍ୟ ସହ ତୁଳନା', antidote: 'ତୁମେ ନିଜେ ଜଣେ ସୁପରହିରୋ! 🚀' },
+        { text: 'ହୋମୱାର୍କ ଭୟ', antidote: '୨୦ ମିନିଟ୍ ଧ୍ୟାନ ଦିଅ, ସବୁ ସହଜ ହେବ! 🦋' },
+        { text: 'ଅଧିକ ଚିନ୍ତା', antidote: 'ଲମ୍ବା ନିଶ୍ୱାସ ନିଅ ଓ ହସ! 🌸' }
+      ],
+      te: [
+        { text: 'పరీక్షల టెన్షన్', antidote: 'ఒక్కో అధ్యాయం చదివితే విజయం నీదే! 📚🌟' },
+        { text: 'ఇతరులతో పోలిక', antidote: 'నీ కథకు నువ్వే సూపర్ హీరో! 🚀' },
+        { text: 'హోంవర్క్ భయం', antidote: '20 నిమిషాలు ఫోకస్ పెట్టు, అంతా ఈజీ! 🦋' },
+        { text: 'అతిగా ఆలోచించడం', antidote: 'ప్రశాంతంగా ఊపిరి పీల్చుకో & నవ్వు! 🌸' }
+      ],
+      ta: [
+        { text: 'தேர்வு பயம்', antidote: 'ทีละ பாடமாகப் পடித்தால் வெற்றி நிச்சயம்! 📚🌟' },
+        { text: 'மற்றவர்களுடன் ஒப்பீடு', antidote: 'நீயே உன் கதையின் சூப்பர் ஹீரோ! 🚀' },
+        { text: 'வீட்டுப்பாட கவலை', antidote: '20 நிமிடம் கவனம் செலுத்து, எல்லாம் எளிது! 🦋' },
+        { text: 'அதிக சிந்தனை', antidote: 'ஆழமாக மூச்சு விடு, புன்னகை செய்! 🌸' }
+      ],
+      ml: [
+        { text: 'പരീക്ഷാ പേടി', antidote: 'ഓരോ പാഠമായി പഠിച്ചാൽ വിജയം ഉറപ്പ്! 📚🌟' },
+        { text: 'മറ്റുള്ളവരുമായി താരതമ്യം', antidote: 'നീ തന്നെയാണ് നിന്റെ സൂപ്പർഹീറോ! 🚀' },
+        { text: 'ഹോംവർക്ക് ടെൻഷൻ', antidote: '20 മിനിറ്റ് ശ്രദ്ധിച്ചാൽ എല്ലാം എളുപ്പമാണ്! 🦋' },
+        { text: 'അമിത ചിന്ത', antidote: 'ശാന്തമായി ശ്വസിക്കൂ, പുഞ്ചിരിക്കൂ! 🌸' }
+      ],
+      mr: [
+        { text: 'परीक्षेचे टेन्शन', antidote: 'एक-एक धडा वाचून नक्की यश मिळेल! 📚🌟' },
+        { text: 'इतरांशी तुलना', antidote: 'तू स्वतःच तुझ्या कथेचा सुपरहिरो आहेस! 🚀' },
+        { text: 'गृहपाठाची भीती', antidote: '२० मिनिटे लक्ष दे, सगळं सोपं होईल! 🦋' },
+        { text: 'जास्त विचार करणे', antidote: 'दीर्घ श्वास घे आणि आनंदाने हस! 🌸' }
       ],
       bho: [
-        { text: 'का हो अब का होई?', antidote: 'जवन होई बढ़िया होई राजा! 🌶️🔥' },
-        { text: 'केहू का कही?', antidote: 'भाड़ में जाव पंचायत, मस्त रहऽ! 😎' },
-        { text: 'कपार के दरद', antidote: 'एक कुल्हड़ गरम चाय पियऽ! ☕' },
-        { text: 'फालतू के टेंशन', antidote: 'गर्दा उड़ा दऽ, डरऽ मत शेर! 🦁' },
-        { text: 'दिमाग के दही', antidote: 'लिट्टी-चोखा खा के भगा दऽ! 🥟😂' },
-        { text: 'सोमार के आलस', antidote: 'तनी ठुमका लगावऽ आ मुस्कुरा दऽ! 💃' }
+        { text: 'परीक्षा के टेंशन', antidote: 'एक-एक पन्ना पढ़ऽ, टॉप करबऽ राजा! 📚🔥' },
+        { text: 'केहू का कही?', antidote: 'मस्त रहऽ आ आपन हुनर देखावऽ! 😎' },
+        { text: 'होमवर्क के बोझ', antidote: '20 मिनट मन लगावऽ, गर्दा उड़ जाई! 🚀' },
+        { text: 'फालतू के सोच', antidote: 'लमहर सांस लऽ आ मुस्कुरा दऽ! 🌸' }
       ],
       ur: [
-        { text: 'لوگ کیا کہیں گے؟', antidote: 'لوگوں کی چھوڑیں، اپنی مسکراہٹ دیکھیں! 🌸' },
-        { text: 'بے وجہ کی فکر', antidote: 'ایک پیالی چائے اور سب ٹھیک! ☕✨' },
-        { text: 'کل کیا ہوگا؟', antidote: 'آج کا لمحہ खूबसूरत ہے جناب! 🌙' },
-        { text: 'دفتر کی پریشانی', antidote: 'گہرا سانس لیں، آپ باکمال ہیں! 💖' },
-        { text: 'دل کی اداسی', antidote: 'مسکرائیے کہ بہار آنے والی ہے! 🌺' },
-        { text: 'تھکن اور الجھن', antidote: 'آرام بھی عبادت ہے حضور! 🪷' }
+        { text: 'امتحان کی فکر', antidote: 'ایک ایک باب پڑھیں، کامیابی یقینی ہے! 📚🌟' },
+        { text: 'دوسروں سے موازنہ', antidote: 'آپ اپنی کہانی کے خود ہیرو ہیں! 🚀' },
+        { text: 'ہوم ورک کا بوجھ', antidote: '20 منٹ توجہ دیں، سب آسان ہو جائے گا! 🦋' },
+        { text: 'بے جا سوچ بچار', antidote: 'گہرا سانس لیں اور مسکرائیں! 🌸' }
       ]
     };
     const cloudDistortions = CLOUD_DISTORTIONS_BY_LANG.en;
@@ -7443,7 +7599,7 @@
         chip.addEventListener('click', () => {
           const text = chip.textContent;
           if (text.includes('workload')) {
-            thoughtInput.value = 'I am drowning under deadlines and if I do not finish everything before tonight, my manager will think I am slacking.';
+            thoughtInput.value = 'I am drowning under deadlines and if I do not finish everything before tonight, my teacher will think I did not prepare.';
           } else if (text.includes('thought')) {
             thoughtInput.value = 'Someone sounded brief on chat earlier, and now I keep thinking they are irritated with me.';
           } else if (text.includes('falling behind')) {
