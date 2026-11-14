@@ -429,7 +429,11 @@
           <div>
             <div class="flex items-center space-x-1.5">
               <h1 class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-emerald-700 via-teal-600 to-amber-500 dark:from-emerald-300 dark:via-teal-200 dark:to-amber-300 bg-clip-text text-transparent leading-tight">MindBloom</h1>
-              <span id="header-badge-pill" class="hidden xl:inline-block text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-400/30">Asif's Sanctuary</span>
+              <button type="button" id="btn-open-nickname-modal" class="inline-flex items-center space-x-1 text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full font-extrabold bg-gradient-to-r from-amber-400/25 via-pink-400/20 to-indigo-400/25 hover:from-amber-400/40 hover:to-indigo-400/40 text-slate-800 dark:text-amber-200 border border-amber-400/50 shadow-2xs transition-all active:scale-95" title="Set or change your custom nickname">
+                <span id="nav-user-avatar" aria-hidden="true">🌟</span>
+                <span id="header-badge-pill">Asif's Sanctuary</span>
+                <span class="text-[9px] opacity-80" aria-hidden="true">✎</span>
+              </button>
             </div>
             <!-- Compact Inline Status Pills (Vitality, Streak, Level) -->
             <div class="flex items-center space-x-2 text-[10px] sm:text-[11px] font-bold">
@@ -475,10 +479,9 @@
           
           <!-- Compact 'For Every Age' Dropdown Pill + 1-Tap Boost -->
           <div class="flex items-center bg-amber-50/90 dark:bg-slate-800/90 border border-amber-300/70 dark:border-slate-700 rounded-xl px-1.5 py-1 text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-2xs">
-            <select id="age-mode-select" aria-label="Select Age Mode (Kids, Adults, Seniors)" class="bg-transparent outline-none cursor-pointer pr-1 text-[11px] font-bold">
+            <select id="age-mode-select" aria-label="Select Mode (Kids or Youth)" class="bg-transparent outline-none cursor-pointer pr-1 text-[11px] font-extrabold text-indigo-950 dark:text-amber-200">
               <option value="kids">🧒 Kids</option>
-              <option value="adults" selected>💼 Adults</option>
-              <option value="seniors">👵 Seniors</option>
+              <option value="youth" selected>⚡ Youth</option>
             </select>
             <button type="button" id="btn-age-quick-boost" class="ml-1 px-1.5 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-extrabold transition-all active:scale-95" title="Trigger instant wellness boost for selected age group">
               ⚡
@@ -486,11 +489,19 @@
           </div>
 
           <!-- Multi-Language Selector -->
-          <select id="lang-selector" aria-label="Select Language" class="bg-emerald-50/90 dark:bg-slate-800 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-slate-700 rounded-xl px-1.5 py-1 text-[11px] font-bold outline-none cursor-pointer max-w-[92px] sm:max-w-[118px]">
-            <option value="en">🌐 EN</option>
-            <option value="hi">🇮🇳 हिन्दी</option>
-            <option value="bho">🌶️ भोजपुरी</option>
-            <option value="ur">🌙 اردو</option>
+          <select id="lang-selector" aria-label="Select Language" class="bg-emerald-50/90 dark:bg-slate-800 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-slate-700 rounded-xl px-1.5 py-1 text-[11px] font-bold outline-none cursor-pointer max-w-[105px] sm:max-w-[138px]">
+            <option value="en">🌐 English</option>
+            <option value="hing">🔥 Hinglish</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+            <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+            <option value="or">🇮🇳 ଓଡ଼ିଆ (Odia)</option>
+            <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="ml">🇮🇳 മലയാളം (Malayalam)</option>
+            <option value="mr">🇮🇳 मराठी (Marathi)</option>
+            <option value="bho">🌶️ भोजपुरी (Bhojpuri)</option>
+            <option value="ur">🌙 اردو (Urdu)</option>
           </select>
 
           <!-- Comfort Text Size Scaler (A+) -->
@@ -567,6 +578,9 @@
                 </span>
                 <button type="button" id="btn-speak-greeting" aria-label="Listen to greeting aloud" class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/30 text-white border border-white/25 transition-all" title="Read greeting aloud">
                   <span aria-hidden="true">🔊</span><span id="speak-greeting-label">Listen</span>
+                </button>
+                <button type="button" id="btn-hero-nickname" aria-label="Set custom nickname" class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/25 hover:bg-amber-400/40 text-amber-100 border border-amber-300/50 transition-all" title="Personalize your nickname">
+                  <span aria-hidden="true">✎</span><span id="hero-nickname-btn-label">Nickname</span>
                 </button>
               </div>
               <button type="button" id="btn-minimize-hero-card" aria-label="Minimize or expand greeting card" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/25 text-white text-xs font-bold flex items-center justify-center transition-all" title="Minimize / Expand Card">
@@ -873,7 +887,7 @@
                   Life Domain / Context
                 </label>
                 <select id="input-category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-                  <option value="Work & Projects">💼 Work & Career</option>
+                  <option value="Work & Projects">💼 School, Coding & Dreams</option>
                   <option value="Relationships">❤️ Relationships & Family</option>
                   <option value="Self-Image & Worth">🪞 Self-Image & Confidence</option>
                   <option value="Health & Rest">🌿 Physical & Mental Rest</option>
@@ -913,7 +927,7 @@
                   <span class="text-xs text-slate-400 hidden sm:inline">Write or speak freely</span>
                 </div>
               </div>
-              <textarea id="input-thought" rows="3" placeholder="e.g., I have so much to do before Friday, and if I mess up this presentation, my team will think I'm completely incompetent..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none"></textarea>
+              <textarea id="input-thought" rows="3" placeholder="e.g., I have a big science project and math test this week, and I want to do my best, my team will think I'm completely incompetent..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none"></textarea>
               
               <!-- Quick Sample Prompt Chips -->
               <div class="flex flex-wrap gap-1.5 mt-2 text-xs">
@@ -1800,7 +1814,7 @@
                     ● Online
                   </span>
                 </div>
-                <p id="ai-header-bio" class="text-xs text-slate-600 dark:text-slate-300">Serves cutting adrak chai & roasts your corporate stress, deadlines, and overthinking.</p>
+                <p id="ai-header-bio" class="text-xs text-slate-600 dark:text-slate-300">Serves hot cutting chai & hypes up your exam prep, coding quests, gaming streaks, and youth dreams!</p>
               </div>
             </div>
           </div>
@@ -1814,7 +1828,7 @@
           <div class="px-4 py-2.5 bg-white/50 dark:bg-slate-900/60 border-t border-slate-200/60 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Quick conversation prompts">
             <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex-shrink-0">Try asking:</span>
             <button type="button" class="ai-quick-prompt px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 flex-shrink-0 transition-all">
-              😂 Roast my corporate job & boss!
+              🚀 Hype me up for my exams & goals!
             </button>
             <button type="button" class="ai-quick-prompt px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 flex-shrink-0 transition-all">
               🌦️ Tell me a funny weather joke!
@@ -1823,7 +1837,7 @@
               🌀 I'm overthinking everything tonight
             </button>
             <button type="button" class="ai-quick-prompt px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 flex-shrink-0 transition-all">
-              👵 Give me a Desi ghar ka nuskha for peace
+              🎮 Tell me a funny school & gaming joke!
             </button>
             <button type="button" class="ai-quick-prompt px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 flex-shrink-0 transition-all">
               🔥 Hype me up like a king!
@@ -3388,7 +3402,7 @@
 
     // Extend FULL_STATIC_PHRASE_DICT with dropdown options, alarm texts, and guide paragraphs
     Object.assign(FULL_STATIC_PHRASE_DICT.hi, {
-      "💼 Work & Career": "💼 काम और करियर",
+      "💼 School, Coding & Dreams": "💼 काम और करियर",
       "❤️ Relationships & Family": "❤️ रिश्ते और परिवार",
       "🪞 Self-Image & Confidence": "🪞 आत्मविश्वास और छवि",
       "🌿 Physical & Mental Rest": "🌿 शारीरिक और मानसिक आराम",
@@ -3418,7 +3432,7 @@
     });
 
     Object.assign(FULL_STATIC_PHRASE_DICT.bho, {
-      "💼 Work & Career": "💼 ऑफिस आ काम-धंधा",
+      "💼 School, Coding & Dreams": "💼 ऑफिस आ काम-धंधा",
       "❤️ Relationships & Family": "❤️ घर-परिवार आ नाता",
       "🪞 Self-Image & Confidence": "🪞 आपन मान आ हिम्मत",
       "🌿 Physical & Mental Rest": "🌿 देह आ दिमाग के आराम",
@@ -3448,7 +3462,7 @@
     });
 
     Object.assign(FULL_STATIC_PHRASE_DICT.ur, {
-      "💼 Work & Career": "💼 دفتر اور روزگار",
+      "💼 School, Coding & Dreams": "💼 دفتر اور روزگار",
       "❤️ Relationships & Family": "❤️ خاندان اور تعلقات",
       "🪞 Self-Image & Confidence": "🪞 خود اعتمادی",
       "🌿 Physical & Mental Rest": "🌿 جسمانی و ذہنی آرام",
@@ -3724,7 +3738,7 @@
         name: { en: 'Raju Chaiwala (Tapri Philosopher)', hi: 'राजू चायवाला (टपरी दार्शनिक)', bho: 'राजू चायवाला (कुल्हड़ उस्ताद)', ur: 'راجو چائے والا (فلسفی دوست)' },
         avatar: '☕',
         bio: {
-          en: 'Serves cutting adrak chai & roasts your corporate stress, deadlines, and overthinking.',
+          en: 'Serves hot cutting chai & hypes up your exam prep, coding quests, gaming streaks, and youth dreams!',
           hi: 'कड़क अदरक चाय पिलाता है और आपकी ऑफिस टेंशन व बॉस के ईमेल की मज़ेदार क्लास लगाता है!',
           bho: 'गरमा-गरम कुल्हड़ चाय पियावेला आ तोहार ऑफिस के लफड़ा के हंस के गर्दा उड़ा देला!',
           ur: 'کڑک الائچی چائے پیش کرتا ہے اور آپ کی دفتری پریشانیوں کو مسکراہٹ میں بدل دیتا ہے۔'
@@ -3837,111 +3851,614 @@
     let currentAIPersona = 'raju';
     let aiChatHistories = {};
 
-    function generateSinglePersonaReply(personaKey, userText, lang) {
-      const lower = userText.toLowerCase();
-      const isWork = /boss|work|office|job|deadline|meeting|email|salary|manager|corporate|काम|ऑफिस|बॉस|دفتر|کام/.test(lower);
-      const isWeather = /weather|rain|monsoon|summer|winter|hot|cold|humid|mausam|joke|बारिश|गर्मी|ठंड|मौसम|मउसम|موسم|بارش|گرمی/.test(lower);
-      const isStress = /stress|anxious|overthink|worry|sad|tired|fear|sleep|night|टेंशन|चिंता|नींद|परेशान|परेसान|پریشان|فکر|نیند/.test(lower);
+    // === USER NICKNAME & AVATAR STATE ===
+    window.getUserNickname = function() {
+      const saved = (localStorage.getItem('mindbloom_nickname') || '').trim();
+      return saved || (appState && appState.user && appState.user.nickname) || 'Asif';
+    };
+    window.getUserAvatar = function() {
+      return localStorage.getItem('mindbloom_avatar') || '🌟';
+    };
 
-      if (isWeather) {
-        const mKey = WEATHER_JOKES_BY_MAUSAM[currentMausam] ? currentMausam : 'monsoon';
-        const wJokes = WEATHER_JOKES_BY_MAUSAM[mKey][lang] || WEATHER_JOKES_BY_MAUSAM[mKey].en;
-        const pick = wJokes[Math.floor(Math.random() * wJokes.length)];
-        if (personaKey === 'dadi') {
-          return lang === 'hi'
-            ? `बेटा, इस मौसम में तो बस गरमा-गरम अदरक-तुलसी का काढ़ा पियो! और सुनो: "${pick}" 👵☕`
-            : lang === 'bho'
-            ? `बबुआ, एह मउसम में तुलसी-अदरक के काढ़ा पियऽ! आ सुनऽ: "${pick}" 👵☕`
-            : lang === 'ur'
-            ? `میرے بچے، اس موسم میں ادرک والی چائے پیو! اور سنو: "${pick}" 👵☕`
-            : `Beta, in this weather first wear socks and drink tulsi kadha! Also listen to this: "${pick}" 👵☕`;
+    // Track used replies per persona+intent so chat NEVER repeats the same message
+    const chatReplyMemory = {};
+
+    function pickNonRepeating(key, arr) {
+      if (!arr || arr.length === 0) return '';
+      if (arr.length === 1) return arr[0];
+      const lastIdx = chatReplyMemory[key];
+      let idx = Math.floor(Math.random() * arr.length);
+      if (idx === lastIdx) {
+        idx = (idx + 1) % arr.length;
+      }
+      chatReplyMemory[key] = idx;
+      return arr[idx];
+    }
+
+    function extractKeyPhrase(text) {
+      const cleaned = (text || '').replace(/[?!.,;:"'()]/g, ' ').replace(/\s+/g, ' ').trim();
+      const stopWords = new Set(['i', 'am', 'im', 'is', 'are', 'the', 'a', 'an', 'to', 'for', 'of', 'in', 'on', 'at', 'my', 'me', 'you', 'please', 'can', 'tell', 'about', 'what', 'how', 'why', 'feeling', 'feel', 'today', 'tonight', 'very', 'so', 'really', 'just', 'want', 'need', 'have', 'had', 'with', 'and', 'but', 'or']);
+      const words = cleaned.split(' ').filter(w => w.length > 2 && !stopWords.has(w.toLowerCase()));
+      if (words.length === 0) return cleaned.slice(0, 28);
+      return words.slice(0, 4).join(' ');
+    }
+
+    function detectChatIntent(userText) {
+      const lower = (userText || '').toLowerCase().trim();
+      if (/^(hi|hello|hey|yo|sup|namaste|namaskar|salam|salaam|adaab|kem cho|nomoshkar|vanakkam|namaskaram|pranam|ka haal|kaise ho|kaisa hai|how are you|good morning|good afternoon|good evening|good night)\b/.test(lower) || lower.length <= 6 && /hi|hey|yo|hello|हाय|हेलो|नमस्ते|प्रणाम|سلام/.test(lower)) {
+        return 'greeting';
+      }
+      if (/who are you|your name|what do you do|kon ho|kaun ho|tum kaun|aap kaun|तुम कौन|आप कौन|کون ہو/.test(lower)) {
+        return 'identity';
+      }
+      if (/my name is|call me|mera naam|हमार नाम|میرا نام/.test(lower)) {
+        return 'set_name';
+      }
+      if (/exam|study|studies|homework|test|school|college|class|syllabus|marks|grade|result|math|science|physics|chemistry|assignment|tuition|padhai|पढ़ाई|परीक्षा|स्कूल|कॉलेज|होमवर्क|امتحان|پڑھائی/.test(lower)) {
+        return 'study';
+      }
+      if (/code|coding|program|bug|project|hack|game|gaming|bgmi|minecraft|valorant|free fire|roblox|chess|cricket|football|sport|match|gym|workout|क्रिकेट|गेम|कोडिंग|کھیل/.test(lower)) {
+        return 'gaming_hobby';
+      }
+      if (/friend|bestie|crush|dost|yaar|lonely|alone|ignored|fight|argued|breakup|दोस्त|यार|अकेला|دوست|تنہا/.test(lower)) {
+        return 'friends';
+      }
+      if (/sad|cry|crying|depressed|anxious|anxiety|overthink|overthinking|scared|worry|worried|tension|nervous|fear|stress|stressed|upset|hurt|टेंशन|चिंता|परेशान|उदास|डर|پریشان|اداس|فکر/.test(lower)) {
+        return 'stress';
+      }
+      if (/tired|sleep|sleepy|insomnia|awake|bored|boring|lazy|exhausted|नींद|थक|बोर|نیند|تھکن/.test(lower)) {
+        return 'tired_bored';
+      }
+      if (/happy|won|win|excited|awesome|great|yay|passed|topper|hype|king|queen|champion|proud|खुश|जीत|मजा|خوش|جیت/.test(lower)) {
+        return 'hype_happy';
+      }
+      if (/hungry|food|eat|snack|chai|tea|coffee|maggi|samosa|pizza|burger|momos|biryani|chocolate|ice cream|sweet|भूख|चाय|खाना|समोसा|मैगी|چائے|کھانا/.test(lower)) {
+        return 'food_chai';
+      }
+      if (/weather|rain|monsoon|summer|winter|hot|cold|humid|mausam|cloud|sun|बारिश|गर्मी|ठंड|मौसम|मउसम|موسم|بارش/.test(lower)) {
+        return 'weather';
+      }
+      if (/joke|funny|laugh|roast|comedy|meme|chutkula|मजाक|जोक|चुटकुला|हंसाओ|لطیفہ|مذاق/.test(lower)) {
+        return 'joke';
+      }
+      if (/shayari|poem|poetry|quote|ghazal|sher|lines|शायरी|कविता|غزل|شاعری/.test(lower)) {
+        return 'shayari';
+      }
+      if (lower.includes('?') || /^(how|what|why|when|where|should|can|could|kya|kaise|kyu|kab|बताओ|क्या|कैसे)/.test(lower)) {
+        return 'question';
+      }
+      return 'open_reflection';
+    }
+
+    function generateSinglePersonaReply(personaKey, userText, lang) {
+      const nick = window.getUserNickname();
+      const topic = extractKeyPhrase(userText);
+      const intent = detectChatIntent(userText);
+      const memKey = `${personaKey}_${intent}_${lang}`;
+
+      // If user explicitly tells their name in chat ("my name is Aarav" / "call me Priya"), auto-save it!
+      if (intent === 'set_name') {
+        const m = userText.match(/(?:my name is|call me|mera naam)\s+([A-Za-z0-9_\u0900-\u0DFF\u0600-\u06FF]{2,18})/i);
+        if (m && m[1]) {
+          const newNick = m[1].trim();
+          localStorage.setItem('mindbloom_nickname', newNick);
+          if (typeof window.syncAllNicknameUI === 'function') window.syncAllNicknameUI();
+        if (typeof window.refreshAIChatUI === 'function') window.refreshAIChatUI();
+          return `🌟 Awesome to meet you, ${newNick}! I've saved "${newNick}" as your sanctuary nickname! Tell me, what's on your mind today?`;
         }
-        return `${pick}`;
       }
 
+      // Weather Joke intent uses live weather comedy + personal follow-up
+      if (intent === 'weather') {
+        const mKey = WEATHER_JOKES_BY_MAUSAM[currentMausam] ? currentMausam : 'monsoon';
+        const wJokes = WEATHER_JOKES_BY_MAUSAM[mKey][lang] || WEATHER_JOKES_BY_MAUSAM[mKey].en;
+        const pick = pickNonRepeating(`weather_${mKey}_${lang}`, wJokes);
+        const weatherFollowUp = {
+          en: `🌧️☕ Hey ${nick}, speaking of "${topic}": ${pick} How's the weather outside your window right now?`,
+          hing: `🌧️☕ Arre ${nick} yaar, "${topic}" ki baat pe सुनो: ${pick} Tumhare yahan abhi kaisa mausam hai?`,
+          hi: `🌧️☕ अरे ${nick}, मौसम की बात पर सुनो: "${pick}" वैसे अभी तुम्हारे वहाँ कैसा मौसम हो रहा है?`,
+          gu: `🌧️☕ અરે ${nick}! હવામાનની વાત પર સાંભળો: "${pick}" અત્યારે તમારે ત્યાં કેવું વાતાવરણ છે?`,
+          bn: `🌧️☕ আরে ${nick}! আবহাওয়ার কথায় বলি: "${pick}" अभी তোমার ওখানে আবহাওয়া কেমন?`,
+          or: `🌧️☕ ଆରେ ${nick}! ପାଗ ବିଷୟରେ ଶୁଣ: "${pick}" ଏବେ ତୁମ ସେଠାରେ ପାଗ କେମିତି ଅଛି?`,
+          te: `🌧️☕ అరె ${nick}! వాతావరణం గురించి విను: "${pick}" ఇప్పుడు మీ దగ్గర వాతావరణం ఎలా ఉంది?`,
+          ta: `🌧️☕ அட ${nick}! வானிலை பற்றி கேள்: "${pick}" இப்போது உங்கள் ஊரில் வானிலை எப்படி இருக்கிறது?`,
+          ml: `🌧️☕ ഹേയ് ${nick}! കാലാവസ്ഥയെക്കുറിച്ച് കേൾക്കൂ: "${pick}" ഇപ്പോൾ അവിടെ കാലാവസ്ഥ എങ്ങനെയുണ്ട്?`,
+          mr: `🌧️☕ अरे ${nick}! हवामानाबद्दल ऐक: "${pick}" सध्या तुझ्याकडे कसं वातावरण आहे?`,
+          bho: `🌧️☕ अरे ${nick} राजा! मउसम के बात पर सुनऽ: "${pick}" अभी रउआ किहाँ कइसन मउसम बा?`,
+          ur: `🌧️☕ ارے ${nick} دوست! موسم کی بات پر سنو: "${pick}" ویسے ابھی آپ کے ہاں کیسا موسم ہے؟`
+        };
+        return weatherFollowUp[lang] || weatherFollowUp.en;
+      }
+
+      // Multi-language natural localized response builder for all 12 languages
+      const LOCALIZED_DYNAMIC_REPLIES = {
+        gu: {
+          greeting: [
+            `નમસ્તે ${nick}! ☕🌟 તમારી વાત "${userText}" સાંભળીને ખૂબ આનંદ થયો! આજે સ્કૂલ, કોલેજ કે ગેમિંગમાં શું નવું ચાલી રહ્યું છે?`,
+            `કેમ છો ${nick} દોસ્ત! 🌸 હું તમારી સાથે વાત કરવા તૈયાર છું. આજે вашей મનમાં કયો વિચાર ચાલી રહ્યો છે?`
+          ],
+          study: [
+            `અરે ${nick}! 📚 "${topic}" વિશે બિલકુલ ટેન્શન ન લો! ૨૫ મિનિટ ધ્યાનથી વાંચો અને પછી ૫ મિનિટનો બ્રેક લો—તમે જરૂર ટોપ કરશો! કયો વિષય સૌથી અઘરો લાગે છે?`,
+            `શાબાશ ${nick}! 🌟 ભણતર અને પરીક્ષામાં એક-એક નાનું પગલું જ મોટી સફળતા અપાવે છે. ચાલો આજે સૌથી પહેલા એક નાનો ટોપિક પૂરો કરીએ!`
+          ],
+          stress: [
+            `અરે મારા વહાલા ${nick}! 👵💖 "${topic}" વિશે વધારે વિચારીને મન ભારે ન કરો. એક ઊંડો શ્વાસ લો, પાણી પીઓ અને યાદ રાખો કે તમે ખૂબ હિંમતવાન છો!`,
+            `સાંભળો ${nick} દોસ્ત 🧘🪷 વિચારો તો આકાશના વાદળો જેવા છે જે આવે છે અને જાય છે. "${topic}" પણ જલ્દી ઉકેલાઈ જશે—મને કહો, હું તમને કેવી રીતે મદદ કરું?`
+          ],
+          default: [
+            `વાહ ${nick}! ✨ તમે "${topic}" વિશે જે કહ્યું તે ખરેખર રસપ્રદ છે! એના વિશે મને થોડું વધારે જણાવશો?`,
+            `અરે વાહ ${nick} દોસ્ત! ☕🌟 "${userText}"—તમારી વાતમાં દમ છે! ચાલો આ વિચારને આપણા બગીચામાં એક સુંદર ફૂલ તરીકે વાવીએ! બીજું શું ચાલે છે?`
+          ]
+        },
+        bn: {
+          greeting: [
+            `নমস্কার ${nick}! ☕🌟 তোমার মেসেজ "${userText}" পেয়ে দারুণ লাগলো! আজ পড়াশোনা, খেলাধুলা বা কোডিং কেমন চলছে?`,
+            `হ্যালো ${nick} বন্ধু! 🌸 আমাদের আড্ডায় তোমাকে স্বাগতম! আজ তোমার মন কেমন আছে বলো?`
+          ],
+          study: [
+            `আরে ${nick}! 📚 "${topic}" নিয়ে একদম চিন্তা করো না! ছোট ছোট অংশে ভাগ করে পড়ো, দেখবে সব সহজ হয়ে গেছে! কোন বিষয়টা পড়ছো এখন?`,
+            `দারুণ ${nick}! 🚀 পরীক্ষা বা হোমওয়ার্ক যাই হোক, তুমি নিজের সেরাটা দাও। ২৫ মিনিট ফোকাস করো আর তারপর একটু বিরতি নাও!`
+          ],
+          stress: [
+            `ওরে আমার সোনা ${nick}! 👵💖 "${topic}" নিয়ে এত মন খারাপ করতে নেই। একটু জল খাও আর লম্বা শ্বাস নাও—সব ঠিক হয়ে যাবে!`,
+            `শোনো ${nick} বন্ধু 🧘🪷 দুশ্চিন্তা হলো আকাশের মেঘের মতো, একটু পরেই কেটে যাবে। "${topic}" নিয়ে তোমার মনে सबसे বেশি কী ঘুরছে আমাকে খুলে বলো!`
+          ],
+          default: [
+            `দারুণ বলেছো ${nick}! ✨ "${topic}" নিয়ে তোমার ভাবনাটা বেশ সুন্দর! এ ব্যাপারে আমাকে আরও একটু বলবে?`,
+            `বাহ ${nick} বন্ধু! ☕🌟 "${userText}"—তোমার কথাটা শুনে খুব ভালো লাগলো! বলো, আজ আর কী কী প্ল্যান আছে তোমার?`
+          ]
+        },
+        or: {
+          greeting: [
+            `ନମସ୍କାର ${nick}! ☕🌟 ତୁମର ବାର୍ତ୍ତା "${userText}" পাই ବହୁତ ଖୁସି ଲାଗିଲା! ଆଜି ପାଠପଢ଼ା କିମ୍ବା ଖେଳକୁଦ କେମିତି ଚାଲିଛି?`,
+            `হ্যালো ${nick} ବନ୍ଧୁ! 🌸 ଆମ ବଗିଚା ଆড্ডାକୁ ସ୍ୱାଗତ! ଆଜି ତୁମ ମନରେ କ’ଣ ଚାଲିଛି କୁହ?`
+          ],
+          study: [
+            `ଆରେ ${nick}! 📚 "${topic}" କୁ ନେଇ ଜମା ଟେନସନ୍ ନିଅ ନାହିଁ! ଗୋଟିଏ ଗୋଟିଏ ଅଧ୍ୟାୟ କରି ପଢ଼, ଦେଖିବ ସବୁ ସହଜ ଲାଗିବ!`,
+            `ବହୁତ ବଢ଼ିଆ ${nick}! 🚀 ପରିଶ୍ରମ କଲେ ସଫଳତା ନିଶ୍ଚୟ ମିଳିବ। ୨୫ ମିନିଟ୍ মন ଦେଇ ପଢ଼ ଏବଂ ତା’ପରେ ଟିକେ ବିଶ୍ରାମ ନିଅ!`
+          ],
+          stress: [
+            `ଆରେ ମୋ ସୁନା ${nick}! 👵💖 "${topic}" ବିଷୟରେ ଏତେ ଭାବি ମନ ଦୁଃଖ କର ନାହିଁ। ଲମ୍ବା ନିଶ୍ୱାସ ନିଅ, ସବୁ ଠିକ୍ ହୋଇଯିବ!`,
+            `ଶୁଣ ${nick} ବନ୍ଧୁ 🧘🪷 ଚିନ୍ତା ତ ଆକାଶର ବାଦଲ ପରି ଚାଲିযିବ। "${topic}" ବିଷୟରେ ମୋତେ ଖୋଲି କୁହ, ଆମେ ମିଶି ସମାଧାନ କରିବା!`
+          ],
+          default: [
+            `ବାଃ ${nick}! ✨ "${topic}" ବିଷୟରେ ତୁମେ ଯାହା କହିଲ ବହୁତ ଭଲ ଲାଗିଲା! ଏହା ବିଷୟରେ ଆଉ ଟିକେ କହିବ କି?`,
+            `ଚମତ୍କାର ${nick} ବନ୍ଧୁ! ☕🌟 "${userText}"—ତୁମ କଥା ଶୁଣି ମନ ଖୁସି ହୋଇଗଲା! ଆଜିର ଆଉ କ’ଣ ଯୋଜନା ଅଛି?`
+          ]
+        },
+        te: {
+          greeting: [
+            `నమస్కారం ${nick}! ☕🌟 నీ మెసేజ్ "${userText}" చూసి చాలా సంతోషంగా ఉంది! ఈరోజు నీ స్టడీస్, గేమింగ్ లేదా హాబీస్ ఎలా సాగుతున్నాయి?`,
+            `హాయ్ ${nick} మిత్రమా! 🌸 మన గార్డెన్ అడ్డాకు స్వాగతం! ఈరోజు నీ మనసులో ఏముందో చెప్పు?`
+          ],
+          study: [
+            `అరె ${nick}! 📚 "${topic}" గురించి అస్సలు టెన్షన్ పడకు! ఒక్కో టాపిక్ నెమ్మదిగా చదువు, నువ్వు కచ్చితంగా సూపర్ గా రాస్తావు! ఏ సబ్జెక్ట్ చదువుతున్నావు?`,
+            `శభాష్ ${nick}! 🚀 25 నిమిషాలు ఫోకస్ పెట్టి చదువు, ఆపై 5 నిమిషాలు రిలాక్స్ అవ్వు. నీపై నీకు నమ్మకం ఉంచు!`
+          ],
+          stress: [
+            `అయ్యో నా బంగారు ${nick}! 👵💖 "${topic}" గురించి ఎక్కువగా ఆలోచించి దిగులు పడకు. కాసేపు ప్రశాంతంగా ఊపిరి పీల్చుకో, అంతా మంచే జరుగుతుంది!`,
+            `విను ${nick} మిత్రమా 🧘🪷 ఆలోచనలు ఆకాశంలో మేఘాల లాంటివి, అవి వచ్చి వెళ్ళిపోతాయి. "${topic}" గురించి నీకు ఏమనిపిస్తోందో నాతో పంచుకో!`
+          ],
+          default: [
+            `వావ్ ${nick}! ✨ "${topic}" గురించి నువ్వు చెప్పింది చాలా బాగుంది! దీని గురించి ఇంకాస్త చెప్తావా?`,
+            `సూపర్ ${nick} బ్రో! ☕🌟 "${userText}"—నీ మాటలు వింటుంటే చాలా ఉత్సాహంగా ఉంది! ఇంకా ఏంటి విశేషాలు?`
+          ]
+        },
+        ta: {
+          greeting: [
+            `வணக்கம் ${nick}! ☕🌟 உன்னுடைய "${userText}" மெசேஜ் দেখে ரொம்ப மகிழ்ச்சி! இன்று படிப்பு, விளையாட்டு எல்லாம் எப்படிப் போகிறது?`,
+            `ஹாய் ${nick} நண்பா! 🌸 நமது தோட்டத்திற்கு நல்வரவு! இன்று உன் மனதில் என்ன ஓடுகிறது என்று சொல்?`
+          ],
+          study: [
+            `அட ${nick}! 📚 "${topic}" பற்றி கொஞ்சமும் கவலைப்படாதே! ஒவ்வொரு பாடமாகப் படி, நீ நிச்சயம் சாதனை படைப்பாய்! இப்போது எந்தப் பாடம் படிக்கிறாய்?`,
+            `சூப்பர் ${nick}! 🚀 25 நிமிடம் கவனமாகப் படி, பிறகு 5 நிமிடம் ஓய்வு எடு. உன்னால் நிச்சயம் முடியும்!`
+          ],
+          stress: [
+            `என் செல்லமே ${nick}! 👵💖 "${topic}" நினைத்து மனதைக் குழப்பிக்கொள்ளாதே. ஆழமாக மூச்சு விடு, எல்லாம் சீக்கிரம் சரியாகிவிடும்!`,
+            `கேள் ${nick} நண்பா 🧘🪷 கவலைகள் வானில் செல்லும் மேகங்கள் போன்றவை. "${topic}" பற்றி உன் மனதில் உள்ளதை தயங்காமல் என்னிடம் சொல்!`
+          ],
+          default: [
+            `அருமை ${nick}! ✨ "${topic}" பற்றி நீ சொன்னது ரொம்ப சுவாரஸ்யமாக இருக்கிறது! அதைப் பற்றி இன்னும் கொஞ்சம் சொல்லேன்?`,
+            `கலக்கல் ${nick} நண்பா! ☕🌟 "${userText}"—உன்னுடன் பேசுவது ரொம்ப உற்சாகமாக இருக்கிறது! அடுத்து என்ன பிளான்?`
+          ]
+        },
+        ml: {
+          greeting: [
+            `നമസ്കാരം ${nick}! ☕🌟 നിന്റെ "${userText}" എന്ന സന്ദേശം കണ്ടതിൽ ഒത്തിരി സന്തോഷം! ഇന്ന് പഠനവും കളികളുമൊക്കെ എങ്ങനെ പോകുന്നു?`,
+            `ഹായ് ${nick} കൂട്ടുകാരാ! 🌸 നമ്മുടെ പൂന്തോട്ടത്തിലേക്ക് സ്വാഗതം! ഇന്ന് നിന്റെ മനസ്സിലുള്ള വിശേഷങ്ങൾ എന്തൊക്കെയാണ്?`
+          ],
+          study: [
+            `അरे ${nick}! 📚 "${topic}" ഓർത്ത് ഒട്ടും ടെൻഷൻ അടിക്കേണ്ട! ഓരോ ചെറിയ ഭാഗങ്ങളായി പഠിച്ചു തുടങ്ങാം, നിനക്ക് തീർച്ചയായും വിജയിക്കാൻ കഴിയും!`,
+            `മിടുക്കൻ ${nick}! 🚀 25 മിനിറ്റ് ശ്രദ്ധയോടെ പഠിക്കുക, എന്നിട്ട് 5 മിനിറ്റ് വിശ്രമിക്കുക. നിന്റെ കഴിവിൽ വിശ്വസിക്കൂ!`
+          ],
+          stress: [
+            `എന്റെ പൊന്നുമോനേ ${nick}! 👵💖 "${topic}" ഓർത്ത് വിഷമിക്കേണ്ട കേട്ടോ. ദീർഘമായി ഒന്ന് ശ്വാസം എടുക്കൂ, എല്ലാം നല്ലതായി വരും!`,
+            `കേൾക്കൂ ${nick} സുഹൃത്തേ 🧘🪷 ചിന്തകൾ ആകാശത്തിലെ മേഘങ്ങളെപ്പോലെയാണ്, അവ മാഞ്ഞുപോകും. "${topic}" നെക്കുറിച്ച് എന്നോട് തുറന്നു പറയൂ!`
+          ],
+          default: [
+            `കൊള്ളാം ${nick}! ✨ "${topic}" നെക്കുറിച്ച് നീ പറഞ്ഞത് വളരെ രസകരമാണ്! അതിനെക്കുറിച്ച് കൂടുതൽ പറയാമോ?`,
+            `സൂപ്പർ ${nick} കൂട്ടുകാരാ! ☕🌟 "${userText}"—നിന്റെ വാക്കുകൾ കേൾക്കാൻ തന്നെ നല്ല ഉന്മേഷമാണ്! വേറെന്തൊക്കെയുണ്ട് വിശേഷം?`
+          ]
+        },
+        mr: {
+          greeting: [
+            `नमस्कार ${nick}! ☕🌟 तुझा "${userText}" मेसेज पाहून खूप आनंद झाला! आज अभ्यास, कॉलेज किंवा खेळ कसा सुरू आहे?`,
+            `हाय ${nick} मित्रा! 🌸 आपल्या बागेत तुझं स्वागत आहे! आज तुझ्या मनात काय सुरू आहे सांग बरं?`
+          ],
+          study: [
+            `अरे ${nick}! 📚 "${topic}" बद्दल अजिबात टेन्शन घेऊ नकोस! एक-एक धडा शांतपणे वाच, तू नक्कीच छान यश मिळवशील! कोणता विषय वाचतोयस?`,
+            `शाब्बास ${nick}! 🚀 २५ मिनिटे पूर्ण लक्ष देऊन अभ्यास कर आणि मग ५ मिनिटे ब्रेक घे. तुझ्यात खूप ताकद आहे!`
+          ],
+          stress: [
+            `अरे माझ्या बाळा ${nick}! 👵💖 "${topic}" चा जास्त विचार करून काळजी करू नकोस. एक दीर्घ श्वास घे, सगळं अगदी छान होईल!`,
+            `ऐक ${nick} मित्रा 🧘🪷 विचार हे आकाशातील ढगांसारखे असतात, ते येतात आणि जातात. "${topic}" बद्दल तुला काय वाटतंय ते मला नक्की सांग!`
+          ],
+          default: [
+            `क्या बात है ${nick}! ✨ "${topic}" बद्दल तू जे सांगितलंस ते खूपच छान आहे! याबद्दल अजून थोडं सांगशील का?`,
+            `एकदम भारी ${nick} मित्रा! ☕🌟 "${userText}"—तुझ्याशी बोलून खूप छान वाटलं! आज अजून काय नवीन प्लॅन आहे?`
+          ]
+        }
+      };
+
+      // If user selected one of the 7 new regional script languages, use its rich context-aware pool!
+      if (LOCALIZED_DYNAMIC_REPLIES[lang]) {
+        const lGroup = LOCALIZED_DYNAMIC_REPLIES[lang];
+        const bucket = (intent === 'greeting' || intent === 'identity') ? lGroup.greeting
+                     : (intent === 'study' || intent === 'gaming_hobby') ? lGroup.study
+                     : (intent === 'stress' || intent === 'tired_bored' || intent === 'friends') ? lGroup.stress
+                     : lGroup.default;
+        return pickNonRepeating(memKey, bucket);
+      }
+
+      // Detailed Persona-Specific Context-Aware Engine for EN, Hinglish, HI, BHO, UR
       if (personaKey === 'raju') {
-        if (isWork) {
-          return lang === 'hi'
-            ? "अरे बॉस! कॉर्पोरेट की अर्जेंट ईमेल और मेरी टपरी की उबलती चाय में एक ही फर्क है—चाय ठंडी होने पर बेकार लगती है, और बॉस की ईमेल ठंडी होने के बाद अपने आप सॉल्व हो जाती है! लो एक बिस्कुट डुबोओ और चिल करो! ☕🍪😂"
-            : lang === 'bho'
-            ? "अरे राजा! ऑफिस के लफड़ा के गोली मारऽ! साहब के ईमेल आ चाय के उबाल दू मिनट में शांत हो जाला! एक कुल्हड़ कड़क चाय पियऽ आ मस्त रहऽ! ☕🔥🤣"
-            : lang === 'ur'
-            ? "ارے جناب! دفتر کی فائلیں تو چلتی رہیں گی، پہلے یہ کڑک الائچی والی چائے نوش فرمائیں! باس بھی انسان ہے، دو گھنٹے بعد خود بھول جائے گا! ☕😄"
-            : "Arre boss! Corporate 'Urgent' emails and boiling tea have one thing in common—if you just wait 5 minutes, both settle down on their own! Dip a Parle-G in this adrak chai and relax! ☕🍪😂";
-        }
-        if (isStress) {
-          return lang === 'hi'
-            ? "सुनो भाई, ओवरथिंकिंग करने से अगर पैसे मिलते तो आज तुम अंबानी होते! दिमाग के स्टोव को कम आंच पर रखो और ये गरमा-गरम कटिंग चाय पियो! ☕✨"
-            : lang === 'bho'
-            ? "काहे एतना सोचत बाड़ऽ भैया? खाली पुलाव पकावला से पेट ना भरे! लमहर सांस लऽ आ चाय के चुस्की लगावऽ! ☕🌸"
-            : lang === 'ur'
-            ? "حضور، زیادہ سوچنے سے مسائل حل ہوتے تو دنیا میں کوئی پریشان نہ ہوتا! چائے کی چسکی لیں اور مسکرا دیں! ☕🌙"
-            : "Bro, if overthinking burned calories, we'd all have six-pack abs by now! Turn the mental stove to low flame and sip this hot cutting chai! ☕😎";
-        }
-        return lang === 'hi'
-          ? "वाह उस्ताद! आपकी बात सुनकर मैंने चाय में एक चम्मच अदरक और बढ़ा दी है! बस ऐसे ही मुस्कुराते रहो, बाकी दुनियादारी मैं संभाल लूँगा! ☕😄"
-          : lang === 'bho'
-          ? "वाह गुरु! तोहार बात सुन के मन गदगद हो गइल! ले लऽ एक कुल्हड़ स्पेशल मलाई मार के चाय! ☕🔥"
-          : lang === 'ur'
-          ? "واہ جناب! آپ کی بات سن کر دل خوش ہو گیا! لیجیے، خاص الائچی اور زعفران والی چائے حاضر ہے! ☕✨"
-          : "Wah boss! Hearing that, I just added extra crushed ginger to your chai! Keep that smile intact, you're doing great! ☕🌟";
+        const rajuPools = {
+          greeting: {
+            en: [
+              `☕ Yo ${nick}! Fresh ginger-cardamom chai is pouring right now! How's your day going—crushing your goals or just chilling?`,
+              `☕ Welcome back to the tapri, ${nick}! I saved a special kulhad for you. Tell me, what's the biggest thing on your mind today?`
+            ],
+            hing: [
+              `☕ Arre ${nick} bro! Garma-garam adrak wali chai ready hai! Batao aaj school, college ya gaming mein kya scene chal raha hai?`,
+              `☕ Swagat hai ${nick} ustaad! Kulhad pakdo aur batao aaj dimaag mein kya naya plan pak raha hai?`
+            ],
+            hi: [
+              `☕ अरे ${nick} दोस्त! गरमा-गरम इलायची वाली चाय तैयार है! बताओ आज पढ़ाई, खेल या ज़िंदगी में क्या नया चल रहा है?`,
+              `☕ स्वागत है ${nick}! तुम्हारे लिए स्पेशल कुल्हड़ रखा है। बताओ आज मन कैसा है?`
+            ],
+            bho: [
+              `☕ का हो ${nick} राजा! गरमा-गरम कुल्हड़ चाय छनात बा! बताईं आज पढ़ाई-लिखाई आ खेल-कूद कइसन चलत बा?`,
+              `☕ प्रणाम ${nick} भैया! रउआ खातिर स्पेशल मलाई मार के चाय बनवले बानी! बोलीं आज मन में का विचार बा?`
+            ],
+            ur: [
+              `☕ ارے ${nick} دوست! گرما گرم الائچی والی چائے تیار ہے! بتائیے آج پڑھائی یا مشاغل میں کیا نیا چل رہا ہے؟`,
+              `☕ خوش آمدید ${nick}! آپ کے لیے خاص کلہڑ رکھا ہے۔ فرمائیے آج مزاج کیسا ہے؟`
+            ]
+          },
+          study: {
+            en: [
+              `☕📚 Listen ${nick}, "${topic}" looks tough only until you break it into 20-minute chunks! Finish one small topic now, and the next kulhad chai is on me! Which chapter are you starting with?`,
+              `☕🚀 Bro ${nick}, exams and assignments are just like boiling tea—give them steady heat for 25 minutes and you'll ace it! Don't cram everything at once, pick your #1 topic right now!`
+            ],
+            hing: [
+              `☕📚 Arre ${nick} yaar, "${topic}" ka tension mat lo! Syllabus ko chhote pieces mein todo—25 minute full focus karo phir 5 minute chai break! Abhi kaunsa chapter utha rahe ho?`,
+              `☕🚀 सुनो ${nick} bro! Exam aur chai ka ek hi rule hai—sahi time pe gas on karo toh result kadak aata hai! Aaj bas 2 main topics khatam karo, baaki kal dekhenge!`
+            ],
+            hi: [
+              `☕📚 सुनो ${nick}, "${topic}" से घबराने का नहीं! सिलेबस को छोटे-छोटे हिस्सों में बांटो—25 मिनट मन लगाकर पढ़ो और फिर 5 मिनट का ब्रेक लो! अभी कौन-सा विषय शुरू कर रहे हो?`,
+              `☕🚀 अरे ${nick} चैंपियन! परीक्षा और मेरी चाय का एक ही नियम है—थोड़ा धैर्य और सही फोकस रखो, रिज़ल्ट एकदम कड़क आएगा!`
+            ],
+            bho: [
+              `☕📚 सुनऽ ${nick} राजा, "${topic}" से डेराए के नइखे! एक-एक पन्ना आराम से पढ़ऽ, रउआ पक्का टॉप करब! अभी कवन विषय पढ़त बानी?`,
+              `☕🚀 अरे ${nick} भाई! पढ़ाई आ चाय में तनी धैर्य चाहीं—25 मिनट मन लगा के पढ़ीं, पूरा सिलेबस आसान हो जाई!`
+            ],
+            ur: [
+              `☕📚 سنو ${nick} دوست، "${topic}" سے گھبرانے کی ضرورت نہیں! نصاب کو چھوٹے حصوں میں بانٹ کر 25 منٹ توجہ سے پڑھیں، کامیابی آپ کے قدم چومے گی!`,
+              `☕🚀 ارے ${nick} چیمپئن! محنت اور چائے کا مزہ تبھی آتا ہے جب حوصلہ بلند ہو۔ آج سب سے پہلے کون سا مضمون پڑھیں گے؟`
+            ]
+          },
+          gaming_hobby: {
+            en: [
+              `☕🎮 Whoa ${nick}, talking about "${topic}"! Whether it's coding a cool project, winning a match, or leveling up your garden, focus + calm reflexes always win! What's your high score or next milestone?`,
+              `☕⚡ "${topic}" sounds super fun, ${nick}! Play hard, build cool things, and remember to stretch your wrists and hydrate between rounds!`
+            ],
+            hing: [
+              `☕🎮 Oho ${nick} gamer/coder! "${topic}" ki baat hi alag hai! Jab dimaag शांत hota hai toh reflexes aur logic 2x fast kaam karte hain! Abhi next target kya hai?`,
+              `☕⚡ Kya baat hai ${nick}! "${topic}" mein full pro banne wale ho! Bas beech-beech mein aankhon ko rest dena mat bhoolna!`
+            ],
+            hi: [
+              `☕🎮 वाह ${nick}! "${topic}" की बात सुनकर मज़ा आ गया! जब मन शांत और खुश हो, तो खेल और कोडिंग दोनों में इंसान चैंपियन बनता है!`,
+              `☕⚡ बहुत बढ़िया ${nick}! "${topic}" में ऐसे ही आगे बढ़ते रहो, बस बीच में थोड़ा पानी पीना और आँखों को आराम देना मत भूलना!`
+            ],
+            bho: [
+              `☕🎮 वाह ${nick} राजा! "${topic}" में तऽ रउआ एकदम कमाल करत बानी! मन शांत रखीं आ गर्दा उड़ा दीं!`,
+              `☕⚡ जियऽ शेर ${nick}! खेल-कूद आ हुनर में हमेशा आगे रहीं!`
+            ],
+            ur: [
+              `☕🎮 واہ ${nick} دوست! "${topic}" کا شوق تو لاجواب ہے! جب ذہن پرسکون ہو تو انسان ہر کھیل اور ہنر میں بازی لے جاتا ہے!`,
+              `☕⚡ بہت خوب ${nick}! اپنے شوق کو ایسے ہی نکھارتے رہیں!`
+            ]
+          },
+          stress: {
+            en: [
+              `☕💛 Hey ${nick}, I hear you about "${topic}". Overthinking is like boiling tea for 30 minutes—it only makes things bitter! Turn the mental flame down, take 3 deep breaths with me, and tell me what part feels heaviest.`,
+              `☕🌈 Listen ${nick}, even the biggest storm cloud runs out of rain! "${topic}" won't last forever. You've handled tough days before, and I'm right here with you.`
+            ],
+            hing: [
+              `☕💛 सुनो ${nick} यार, "${topic}" के बारे में इतना overthink मत करो! ज़िंदगी में उतार-चढ़ाव तो चाय के उबाल जैसे हैं—थोड़ी देर में शांत हो जाते हैं! गहरी सांस लो, सब ठीक होगा!`,
+              `☕🌈 अरे ${nick} dost, अगर overthinking से प्रॉब्लम सॉल्व होती तो सब वही करते! "${topic}" को थोड़ा वक्त दो और खुद पर भरोसा रखो!`
+            ],
+            hi: [
+              `☕💛 सुनो ${nick} दोस्त, "${topic}" को लेकर इतना बोझ मत लो! ज़्यादा सोचने से केवल मन थकता है। एक गहरी सांस लो—हम मिलकर इसका आसान रास्ता निकालेंगे!`,
+              `☕🌈 अरे ${nick}, हर बादल के पीछे धूप छुपी होती है! "${topic}" की चिंता छोड़ो और बताओ आज तुम्हें किस चीज़ से थोड़ी खुशी मिलेगी?`
+            ],
+            bho: [
+              `☕💛 अरे ${nick} भाई, "${topic}" खातिर कपार पर टेंशन मत लऽ! जादे सोचला से खाली माथा दुखेला। लमहर सांस लऽ, सब ठीक हो जाई!`,
+              `☕🌈 सुनऽ ${nick} राजा, हर अँजोरिया से पहिले तनी अँधेरा रहेला, हिम्मत मत हारऽ!`
+            ],
+            ur: [
+              `☕💛 سنو ${nick} دوست، "${topic}" کے بارے میں زیادہ سوچ کر دل چھوٹا نہ کریں! گہرا سانس لیں، ہر مشکل کے بعد آسانی ہے!`,
+              `☕🌈 ارے ${nick}، پریشانی تو بادل کی طرح ہے جو گزر جائے گی۔ اپنے حوصلے کو مضبوط رکھیں!`
+            ]
+          },
+          open_reflection: {
+            en: [
+              `☕✨ That's a real point, ${nick}—especially what you said about "${topic}". If you could change one small thing about it today, what would you pick?`,
+              `☕🌟 I love how thoughtfully you put that, ${nick} ("${topic}")! Every time you share what's on your mind, your sanctuary grows brighter. Tell me more!`,
+              `☕🍪 Interesting thought on "${topic}", ${nick}! Here, grab a biscuit with chai and tell me—what made you think of this today?`
+            ],
+            hing: [
+              `☕✨ Sahi baat boli ${nick} yaar! "${topic}" ke baare mein tera point ekdum solid hai. Waise aaj iske liye tera next step kya hoga?`,
+              `☕🌟 Kya baat hai ${nick}! "${topic}" wali baat sunke maza aa gaya. Aur batao, aaj din bhar mein sabse achha kya hua?`
+            ],
+            hi: [
+              `☕✨ बहुत सही बात कही ${nick}! "${topic}" के बारे में तुम्हारा यह विचार वाकई खास है। इसके बारे में थोड़ा और बताओ!`,
+              `☕🌟 वाह ${nick} दोस्त! "${topic}" पर तुम्हारी सोच सुनकर दिल खुश हो गया। आज का तुम्हारा अगला प्लान क्या है?`
+            ],
+            bho: [
+              `☕✨ एकदम सही बात कहलऽ ${nick} राजा! "${topic}" पर तोहार सोच ललनटॉप बा! अउरी बतावऽ का हाल-चाल बा?`,
+              `☕🌟 वाह गुरु ${nick}! तोहार बात सुन के मन खुश हो गइल!`
+            ],
+            ur: [
+              `☕✨ بہت خوب بات کہی ${nick} دوست! "${topic}" کے بارے میں آپ کا خیال واقعی قابلِ تعریف ہے۔ مزید بتائیے!`,
+              `☕🌟 واہ ${nick}! آپ کی بات سن کر دل خوش ہو گیا۔ آج کا اگلا ارادہ کیا ہے؟`
+            ]
+          }
+        };
+        const pMap = rajuPools[intent] || rajuPools.open_reflection;
+        const list = pMap[lang] || pMap.en;
+        return pickNonRepeating(memKey, list);
       }
 
       if (personaKey === 'dadi') {
-        if (isWork || isStress) {
-          return lang === 'hi'
-            ? "हाय राम! मेरे बच्चे को किसी की बुरी नज़र लग गई है! 👵🧿 अभी रुक, मैं राई और नमक से तेरी नज़र उतारती हूँ, और रात को केसर-बादाम वाला गरम दूध पीकर चुपचाप सो जाना! कोई टेंशन नहीं लेनी!"
-            : lang === 'bho'
-            ? "अरे हमार राजा बेटा! केहू के नजर लागल बा तोहरा के! 👵🧿 रुकऽ अभी मिरचाई से परछ के नजर उतारत बानी, आ राति के हरदी वाला गरम दूध पी के सुत जाईहऽ!"
-            : lang === 'ur'
-            ? "صدقے جاؤں میرے لال! لگتا ہے کسی کی نظر لگ گئی ہے! 👵🧿 ابھی صدقہ اتارتی ہوں، اور رات کو بادام والا گرم دودھ پی کر آرام سے سو جانا!"
-            : "Haye Ram! Someone has cast evil eye (Nazar) on my child! 👵🧿 Wait right there, let me do Rai-Namak nazar utarna, and tonight drink warm Haldi-Badam milk and sleep 8 hours! Tell your boss Dadi scolded him!";
-        }
-        return lang === 'hi'
-          ? "जीते रहो मेरे लाल! सदा खुश रहो! 👵💖 और सुनो—कल सुबह से 5 भीगे बादाम और 2 अखरोट खाना शुरू कर दो, चेहरे पर चाँद जैसी रौनक आ जाएगी!"
-          : lang === 'bho'
-          ? "जुग-जुग जियऽ हमार बबुआ! 👵💖 सुबेरे उठ के भींजल बादाम आ देसी घी के रोटी खइल करऽ, एकदम पहलवान हो जइबऽ!"
-          : lang === 'ur'
-          ? "جیتے رہو میرے چاند! اللّٰہ تمہیں ہمیشہ خوش و خرم رکھے! 👵💖 صبح نہار منہ پانچ بادام ضرور کھایا کرو!"
-          : "Jeete raho mere bache! May your garden always bloom! 👵💖 And don't forget to eat 5 soaked almonds tomorrow morning and oil your hair with champi!";
+        const dadiPools = {
+          greeting: {
+            en: [
+              `👵💖 Jeete raho my dear ${nick}! Come sit near Dadi! Did you eat properly today and drink enough water?`,
+              `👵🌸 Blessings to you, ${nick} beta! Seeing your smiling face makes Dadi's whole day bright! How was your day today?`
+            ],
+            hing: [
+              `👵💖 Jeete raho mere pyare ${nick}! Aao Dadi ke paas baitho! Batao aaj time pe khana khaya aur paani piya ki nahi?`,
+              `👵🌸 Sada khush raho ${nick} beta! Aaj school/college aur padhai kaisi rahi mere bache ki?`
+            ],
+            hi: [
+              `👵💖 जीते रहो मेरे प्यारे ${nick}! आओ दादी के पास बैठो! बताओ आज समय पर खाना खाया और पानी पिया कि नहीं?`,
+              `👵🌸 सदा खुश रहो ${nick} बेटा! आज का दिन कैसा रहा मेरे लाल का?`
+            ],
+            bho: [
+              `👵💖 जुग-जुग जियऽ हमार दुलरुआ ${nick}! आवऽ दादी लगे बइठऽ! आज ठीक से खाना खइलऽ हऽ कि ना?`,
+              `👵🌸 भगवान हमेशा खुश रखस ${nick} बबुआ! आज के दिन कइसन बीतल?`
+            ],
+            ur: [
+              `👵💖 جیتے رہو میرے پیارے ${nick}! آؤ دادی کے پاس بیٹھو! بتاؤ آج وقت پر کھانا کھایا یا نہیں؟`,
+              `👵🌸 سدا خوش رہو ${nick} بیٹا! آج کا دن کیسا گزرا میرے لال کا؟`
+            ]
+          },
+          study: {
+            en: [
+              `👵🥛 Oh my hardworking ${nick}! Worried about "${topic}"? First eat 5 soaked almonds and drink warm milk! Study with a calm mind for 30 minutes at a time—Dadi's blessings are with you, you will shine!`,
+              `👵🌟 Beta ${nick}, marks never define how precious you are! Give your honest effort on "${topic}" and leave the rest—you are already Dadi's champion!`
+            ],
+            hing: [
+              `👵🥛 Mere mehnati bache ${nick}! "${topic}" ki chinta mat kar! Subah 5 bheege badam khana aur aaram se ek-ek chapter padhna—Dadi ka aashirwad hai, tu zaroor top karega!`,
+              `👵🌟 Beta ${nick}, padhai zaroori hai par صحت aur muskaan sabse pehle! Thoda paani piyo aur shant man se padho!`
+            ],
+            hi: [
+              `👵🥛 मेरे मेहनती बच्चे ${nick}! "${topic}" की बिल्कुल चिंता मत करो! सुबह 5 भीगे बादाम खाओ और शांत मन से एक-एक अध्याय पढ़ो—दादी का आशीर्वाद तुम्हारे साथ है!`,
+              `👵🌟 बेटा ${nick}, मेहनत कभी बेकार नहीं जाती! थोड़ा गुनगुना दूध पियो और मुस्कुराते हुए पढ़ाई करो!`
+            ],
+            bho: [
+              `👵🥛 हमार मेहनती बबुआ ${nick}! "${topic}" के चिंता मत करऽ! सुबेरे भींजल बादाम खा आ मन लगा के पढ़ऽ—दादी के आशीर्वाद से रउआ सबसे आगे रहब!`,
+              `👵🌟 बबुआ ${nick}, मेहनत कइला से सब आसान हो जाला!`
+            ],
+            ur: [
+              `👵🥛 میرے محنتی بچے ${nick}! "${topic}" کی بالکل فکر نہ کرو! صبح پانچ بھیگے بادام کھاؤ اور پرسکون ہو کر پڑھو—دادی کی دعائیں تمہارے ساتھ ہیں!`,
+              `👵🌟 بیٹا ${nick}، محنت کا پھل ہمیشہ میٹھا ہوتا ہے!`
+            ]
+          },
+          stress: {
+            en: [
+              `👵🧿 Haye Ram! Who made my ${nick} worry about "${topic}"?! Let Dadi do nazar-utarna right now! Take a deep breath, wash your face with cool water, and remember Dadi loves you unconditionally!`,
+              `👵💛 Come here ${nick} beta. Whenever "${topic}" feels heavy, put your hand on your heart and breathe slowly. No storm can shake my brave child!`
+            ],
+            hing: [
+              `👵🧿 Haye Ram! Mere ${nick} ko "${topic}" ki wajah se kis ki nazar lag gayi! Ruko abhi nazar utarti hoon! Bilkul ghabrana mat, Dadi hamesha tumhare saath hai!`,
+              `👵💛 Mere bache ${nick}, "${topic}" se man chhota mat karo. Thanda paani piyo aur lambi saans lo, sab mangal hoga!`
+            ],
+            hi: [
+              `👵🧿 हाय राम! मेरे ${nick} को "${topic}" की वजह से किसकी नज़र लग गई! रुको अभी नज़र उतारती हूँ! बिल्कुल घबराना मत, सब बहुत अच्छा हो जाएगा!`,
+              `👵💛 मेरे लाल ${nick}, "${topic}" से मन छोटा मत करो। दादी का प्यार और दुआएं हमेशा तुम्हारे साथ हैं!`
+            ],
+            bho: [
+              `👵🧿 अरे हमार राजा बेटा ${nick}! "${topic}" के चलते केहू के नजर लागल बा का! रुकऽ अभी परछ के नजर उतारत बानी, एकदम खुश रहऽ!`,
+              `👵💛 चिंता मत करऽ ${nick} बबुआ, दादी के आशीर्वाद तोहरा संघे बा!`
+            ],
+            ur: [
+              `👵🧿 صدقے جاؤں میرے لال ${nick}! "${topic}" کی وجہ سے دل پریشان نہ کرو! دادی ابھی نظر اتارتی ہیں، اللّٰہ سب آسان کرے گا!`,
+              `👵💛 میرے بچے ${nick}، ہمت رکھو، دادی کی دعائیں تمہارے ساتھ ہیں!`
+            ]
+          },
+          open_reflection: {
+            en: [
+              `👵🌺 How sweet of you to share "${topic}" with Dadi, ${nick}! Keep a pure heart, be kind to your friends, and don't stay up too late on your phone tonight, okay?`,
+              `👵🍯 Aww ${nick} beta! Hearing you talk about "${topic}" warms my heart. Here, have a spoon of homemade desi ghee laddoo and tell Dadi what else happened today!`
+            ],
+            hing: [
+              `👵🌺 Kitni pyari baat batayi mere ${nick} ne ("${topic}")! Bas aise hi khush raho aur raat ko time pe sona, phone zyada der mat chalana!`,
+              `👵🍯 वाह मेरे लाल ${nick}! "${topic}" सुनकर दादी का दिल खुश हो गया! लो एक देसी घी का लड्डू खाओ!`
+            ],
+            hi: [
+              `👵🌺 मेरे प्यारे ${nick}, "${topic}" के बारे में तुम्हारी बात सुनकर बहुत अच्छा लगा! बस ऐसे ही मुस्कुराते रहो और समय पर खाना-सोना करना!`,
+              `👵🍯 जीते रहो ${nick} बेटा! दादी से अपने मन की हर बात ऐसे ही साझा किया करो!`
+            ],
+            bho: [
+              `👵🌺 हमार दुलरुआ ${nick}, "${topic}" के बात सुन के मन गदगद हो गइल! हमेशा खुश रहऽ बबुआ!`,
+              `👵🍯 जुग-जुग जियऽ ${nick} राजा! ले लऽ एक ठो देसी घी के लड्डू खा लऽ!`
+            ],
+            ur: [
+              `👵🌺 میرے پیارے ${nick}، "${topic}" کے بارے میں آپ کی بات سن کر بہت خوشی ہوئی! ہمیشہ مسکراتے رہو!`,
+              `👵🍯 جیتے رہو ${nick} بیٹا! دادی سے اپنے دل کی ہر بات ایسے ہی کیا کرو!`
+            ]
+          }
+        };
+        const pMap = dadiPools[intent] || dadiPools.open_reflection;
+        const list = pMap[lang] || pMap.en;
+        return pickNonRepeating(memKey, list);
       }
 
       if (personaKey === 'munna') {
-        return lang === 'hi'
-          ? "अरे सुनो राजा! 🌶️🦁 मुन्ना भैया की एक बात गांठ बांध लो—तुम कोई मामूली इंसान नहीं हो, तुम अपने बगीचे के सुल्तान हो! जो भी मुश्किल आएगी उसका मिलकर गर्दा उड़ा देंगे! चलो इसी बात पर ठोको ताली!"
-          : lang === 'bho'
-          ? "सुनऽ हो राजा! 🌶️🦁 मुन्ना भैया के बात कान खोल के सुन लऽ—तोहरा आगे कवनो टेंशन के औकात नइखे! सीना तान के चलऽ, पूरा जमाना तोहार सलाम करी! गर्दा उड़ा दऽ!"
-          : lang === 'ur'
-          ? "سنو راجا بھائی! 🌶️🦁 آپ شیر دل انسان ہیں، چھوٹی موٹی پریشانیوں سے گھبرانا ہماری شان کے خلاف ہے! حوصلہ بلند رکھیں!"
-          : "Arre Raja! 🌶️🦁 Listen to Munna Bhaiya—no problem in this universe is bigger than your jigra (courage)! Walk like a king, smile like a boss, and let's smash your goals today! Garda uda denge!";
+        const munnaPools = {
+          greeting: [
+            `🌶️🦁 Kya haal hai ${nick} Raja! Munna Bhaiya darbar mein swagat hai! Batao aaj kis goal ya challenge ka garda udana hai?`,
+            `🌶️🔥 Yo ${nick} Champion! Jab tum entry maarte ho toh poora garden chamak uthta hai! Bolo aaj kya tufani plan hai?`
+          ],
+          study: [
+            `🌶️🚀 सुनो ${nick} Raja! "${topic}" हो या कोई भी exam—तुम्हारे जिगरे के आगे सब छोटे हैं! अभी 30 मिनट फुल शेर की तरह फोकस करो, टॉप करके दिखाएंगे!`,
+            `🌶️🦁 अरे ${nick} बॉस! किताब खोलो और "${topic}" पर सीधा अटैक करो! डरने का नहीं, गर्दा उड़ाने का! कौन-सा चैप्टर आज खत्म करना है?`
+          ],
+          stress: [
+            `🌶️💪 अरे ${nick} राजा! "${topic}" की इतनी हिम्मत कि मेरे भाई को टेंशन दे?! सीना तान के खड़े हो जाओ—जो भी मुश्किल है, एक-एक करके उसका गर्दा उड़ा देंगे!`,
+            `🌶️🔥 सुनो ${nick}, शेर कभी छोटी-मोटी रुकावट से नहीं घबराता! "${topic}" तो बस एक छोटा सा स्पीडब्रेकर है, तुम अपने बगीचे के सुल्तान हो!`
+          ],
+          open_reflection: [
+            `🌶️🌟 वाह ${nick} राजा! "${topic}" वाली बात एकदम ललनटॉप बोली तुमने! तुम्हारा यही स्वैग और आत्मविश्वास तुम्हें सबसे आगे ले जाएगा!`,
+            `🌶️🔥 क्या बात है ${nick} भाई! "${topic}" पर तुम्हारी सोच सुनकर मुन्ना भैया खुश हुए! चलो इसी बात पर ठोको ताली और बताओ अगला मिशन क्या है?`
+          ]
+        };
+        const bucket = (intent === 'greeting' || intent === 'identity') ? munnaPools.greeting
+                     : (intent === 'study' || intent === 'gaming_hobby') ? munnaPools.study
+                     : (intent === 'stress' || intent === 'tired_bored' || intent === 'friends') ? munnaPools.stress
+                     : munnaPools.open_reflection;
+        return pickNonRepeating(memKey, bucket);
       }
 
       if (personaKey === 'mirza') {
-        return lang === 'hi'
-          ? "अर्ज़ किया है हुज़ूर: 🌙🌹\n'परेशानियों से कह दो कि अपना रास्ता बदल लें,\nहम तो वो गुलशन हैं जो तूफानों में भी खिल उठते हैं!' वाह-वाह कीजिए जनाब! 😄✨"
-          : lang === 'bho'
-          ? "अर्ज कइले बानी राजा जी: 🌙🌹\n'टेंशन से कह दऽ कि आपन बोरिया-बिस्तर समेट लेव,\nहम तऽ उ बगिया हईं जे आंधी में भी महक उठेला!' वाह-वाह करीं! 😄✨"
-          : lang === 'ur'
-          ? "عرض کیا ہے حضور والا: 🌙🌹\n'مشکلوں سے کہہ دو کہ اپنا راستہ بدل لیں،\nہم وہ گلستاں ہیں جو طوفانوں میں بھی مسکرا کر کھلتے ہیں!' آداب عرض ہے! ✨"
-          : "Arz kiya hai Huzoor: 🌙🌹\n'Tell your worries to pack their bags and depart,\nFor a garden of resilience blooms inside your heart!'\nSip some rose sherbet and smile, Janab! ✨";
+        const mirzaPools = {
+          greeting: [
+            `🌙🌹 Adaab arz hai, ${nick}! Welcome to our poetic mehfil:\n"When a bright soul like ${nick} steps into the garden,\nEven the stars lean down to listen!"\nHow is your heart feeling today?`,
+            `🌙✨ Khush-amdeed ${nick} dost!\n"हज़ारों फूल खिलते हैं जब आप मुस्कुराते हैं,\nआइए बैठिए, आज दिल का हाल सुनाते हैं!"\nWhat thoughts bring you here today?`
+          ],
+          study: [
+            `🌙📚 Arz kiya hai for ${nick}'s quest on "${topic}":\n"मेहनत की स्याही से जो अपनी तक़दीर लिखते हैं,\nवही सितारे एक दिन आसमान में चमकते हैं!" ✨\nKeep going, your hard work will bloom!`,
+            `🌙🌟 Listen ${nick}, regarding "${topic}":\n"Every page you read is a petal of wisdom,\nSoon you shall rule your own bright kingdom!"\nWhich subject are you conquering today?`
+          ],
+          stress: [
+            `🌙🌸 Take heart, dear ${nick}, about "${topic}":\n"परेशानियों से कह दो कि अपना रास्ता बदल लें,\n${nick} तो वो गुलशन है जो तूफानों में भी खिल उठे!"\nBreathe gently, this cloud shall pass!`,
+            `🌙💫 For your peace of mind on "${topic}", ${nick}:\n"रात कितनी भी गहरी हो, सवेरा ज़रूर आता है,\nजो सब्र और हिम्मत रखे, वही मुकाम पाता है!"\nTell me what's weighing on your heart?`
+          ],
+          open_reflection: [
+            `🌙🌹 Subhanallah ${nick}! Upon hearing "${topic}", a verse comes to mind:\n"हर एक ख्याल आपका गुलशन में रंग भरता है,\nआपकी सादगी पर तो चाँद भी रश्क करता है!"\nTell me more about what inspired this thought!`,
+            `🌙✨ Wah ${nick}! Your reflection on "${topic}" is pure poetry:\n"Keep planting dreams beneath the golden sky,\nWatch your courage and wings soar high!"\nWhat else is in your heart today?`
+          ]
+        };
+        const bucket = (intent === 'greeting' || intent === 'identity') ? mirzaPools.greeting
+                     : (intent === 'study' || intent === 'gaming_hobby') ? mirzaPools.study
+                     : (intent === 'stress' || intent === 'tired_bored' || intent === 'friends') ? mirzaPools.stress
+                     : mirzaPools.open_reflection;
+        return pickNonRepeating(memKey, bucket);
       }
 
       if (personaKey === 'badal') {
-        const mKey = WEATHER_JOKES_BY_MAUSAM[currentMausam] ? currentMausam : 'monsoon';
-        const wJokes = WEATHER_JOKES_BY_MAUSAM[mKey][lang] || WEATHER_JOKES_BY_MAUSAM[mKey].en;
-        const pick = wJokes[Math.floor(Math.random() * wJokes.length)];
-        return `🌧️😎 ${pick}`;
+        const badalPools = [
+          `🌧️😎 Yo ${nick}! You mentioned "${topic}"—did you know clouds never stress about exams or homework? We just float, thunder a little, and make rainbows! Want to hear a weather joke or pop some clouds?`,
+          `🌧️⚡ Arre ${nick} buddy! Hearing about "${topic}" made me do a happy cloud-spin in the sky! Remember: whenever life feels sunny or stormy, I've got your back with cool breeze!`,
+          `🌧️🌈 Hey ${nick}! "${topic}" reminds me—every raindrop helps a new flower bloom in your garden! Drag me across the 3D sky anytime you want to water your bonsai tree!`
+        ];
+        return pickNonRepeating(memKey, badalPools);
       }
 
-      // Acharya Shanti
-      return lang === 'hi'
-        ? "एक शांत सांस लें मित्र 🧘🪷 याद रखें—विचार केवल आकाश में आते-जाते बादलों की तरह हैं, आप खुद वो अनंत आकाश हैं। आज अपने प्रति करुणा रखें और एक छोटा कदम ही उठाएं।"
-        : lang === 'bho'
-        ? "मन के शांत रखीं रउआ 🧘🪷 चिंता तऽ आवत-जात बदरी जइसन हऽ, रउआ आपन कर्म पर भरोसा रखीं आ धीरे-धीरे आगे बढ़ीं। सब मंगल होई।"
-        : lang === 'ur'
-        ? "ایک گہرا سانس لیں دوست 🧘🪷 خیالات تو آتے جاتے بادلوں کی مانند ہیں، اصل حقیقت آپ کا اپنا اندرونی سکون ہے۔ آج اپنے ساتھ نرمی برتیں۔"
-        : "Take a slow, grounding breath with me 🧘🪷 Notice how thoughts are just passing clouds in the sky—you are the vast, steady sky itself. What is one tiny, gentle step you can take in the next 10 minutes?";
+      // Acharya Shanti (Mindful Youth & Kid Guide)
+      const acharyaPools = {
+        greeting: [
+          `🧘🪷 Namaste ${nick}! Peace and clarity to you. It is wonderful to connect with you today. How is your energy feeling on a scale of 1 to 10?`,
+          `🧘🌿 Welcome, dear ${nick}. Take one slow, relaxing breath as you read this. What thought or goal would you like to explore together today?`
+        ],
+        study: [
+          `🧘📚 Dear ${nick}, when working on "${topic}", remember the Zen rule of single-tasking: "When studying, just study; when resting, just rest." Focus on just 1 page for the next 15 minutes without judging yourself.`,
+          `🧘🌟 Great focus, ${nick}! For "${topic}", curiosity is stronger than pressure. Ask yourself: "What is one interesting thing I can learn from this topic right now?"`
+        ],
+        stress: [
+          `🧘🪷 Breathe with me, ${nick}. Notice that "${topic}" is a thought passing through your mind—it is not who you are. Inhale calm for 4 seconds, hold for 4, and exhale slowly. What is one small step that feels manageable right now?`,
+          `🧘💚 Be kind to yourself about "${topic}", ${nick}. Just as a seed takes time to sprout, you don't have to solve everything in one hour. Let's reframe this worry into a gentle action step.`
+        ],
+        open_reflection: [
+          `🧘🌸 Thank you for sharing "${topic}" with me, ${nick}. Reflecting on your thoughts with awareness is how inner wisdom grows. How does saying that out loud make you feel?`,
+          `🧘✨ Mindful observation, ${nick}! Regarding "${topic}", what is one thing you are grateful for in this very moment?`
+        ]
+      };
+      const aBucket = (intent === 'greeting' || intent === 'identity') ? acharyaPools.greeting
+                    : (intent === 'study' || intent === 'gaming_hobby') ? acharyaPools.study
+                    : (intent === 'stress' || intent === 'tired_bored' || intent === 'friends') ? acharyaPools.stress
+                    : acharyaPools.open_reflection;
+      return pickNonRepeating(memKey, aBucket);
     }
+
+
+    // Enrich AI_COMPANIONS_DATA with all 12 languages & Youth/Kids friendly bios
+    (function enrichCompanions12Langs() {
+      if (typeof AI_COMPANIONS_DATA === 'undefined') return;
+      const youthBios = {
+        raju: {
+          en: 'Serves hot cutting chai & hypes up your exam prep, coding quests, gaming streaks, and youth dreams!',
+          hing: 'Garma-garam cutting chai पिलाता है aur exam, coding, gaming aur youth goals ke liye full hype karta hai!',
+          hi: 'गरमा-गरम चाय पिलाता है और आपकी पढ़ाई, कोडिंग, खेल व सपनों में जोश भरता है!',
+          gu: 'ગરમાગરમ ચા પીવડાવે છે અને તમારા અભ્યાસ, રમતગમત તથા સપનાઓમાં ઉત્સાહ ભરે છે!',
+          bn: 'গরম চা খাওয়ায় আর তোমার পড়াশোনা, কোডিং, গেমিং ও স্বপ্নে উৎসাহ জোগায়!',
+          or: 'ଗରମ ଚା’ ପିଆଏ ଏବଂ ତୁମ ପାଠପଢ଼ା, ଖେଳ ଓ ସ୍ୱପ୍ନ ପାଇଁ ଉତ୍ସାହ ବଢ଼ାଏ!',
+          te: 'వేడివేడి చాయ్ అందిస్తూ మీ చదువు, కోడింగ్, గేమింగ్ మరియు కలలకు ఉత్సాహాన్ని ఇస్తాడు!',
+          ta: 'சூடான தேநீர் பரிமாறி உங்கள் படிப்பு, விளையாட்டு மற்றும் கனவுகளுக்கு உற்சாகம் தருவார்!',
+          ml: 'ചൂടുള്ള ചായ നൽകി നിങ്ങളുടെ പഠനത്തിനും കളികൾക്കും സ്വപ്നങ്ങൾക്കും ഉന്മേഷം പകരുന്നു!',
+          mr: 'गरमागरम चहा देतो आणि तुमच्या अभ्यास, कोडिंग, खेळ व स्वप्नांमध्ये उत्साह भरतो!'
+        },
+        dadi: {
+          en: 'Unconditional grandma love, almond-milk brain boosters, and warm blessings for kids & youth!',
+          hing: 'Dadi Maa ka dher saara pyaar, bheege badam ke nuskhe aur exam/life ke liye pyara aashirwad!',
+          gu: 'દાદીમાનો અપાર પ્રેમ, પલાળેલા બદામના નુસખા અને બાળકો માટે મીઠા આશીર્વાદ!',
+          bn: 'ঠাকুমার অফুরন্ত ভালোবাসা, ভেজানো বাদামের টিপস আর মিষ্টি আশীর্বাদ!',
+          or: 'ଜେଜେমা’ଙ୍କ ଅসীম ସ୍ନେହ, ବାଦାମ-କ୍ଷୀର ଟିପ୍ସ ଏବଂ ମିଠା ଆଶୀର୍ବାଦ!',
+          te: 'బామ్మ గారి అపారమైన ప్రేమ, బాదం-పాల చిట్కాలు మరియు చల్లని ఆశీస్సులు!',
+          ta: 'பாட்டியின் அன்பு, பாதாம் பால் குறிப்புகள் மற்றும் இனிய ஆசிர்வாதங்கள்!',
+          ml: 'മുത്തശ്ശിയുടെ വാത്സല്യവും ബദാം-പാൽ നുറുങ്ങുകളും അനുഗ്രഹങ്ങളും!',
+          mr: 'आजीचे अमाप प्रेम, भिजवलेल्या बदामाचे उपाय आणि गोड आशीर्वाद!'
+        }
+      };
+      if (AI_COMPANIONS_DATA.raju) Object.assign(AI_COMPANIONS_DATA.raju.bio, youthBios.raju);
+      if (AI_COMPANIONS_DATA.dadi) Object.assign(AI_COMPANIONS_DATA.dadi.bio, youthBios.dadi);
+
+      const greetings12 = {
+        hing: "☕ Yo Asif dost! Tapri pe swagat hai! Batao aaj school, college, coding ya gaming mein kya naya chal raha hai?",
+        gu: "☕ નમસ્તે Asif દોસ્ત! આપણા બગીચા અડ્ડામાં સ્વાગત છે! આજે ભણતર, રમત કે નવું શું ચાલી રહ્યું છે?",
+        bn: "☕ নমস্কার Asif বন্ধু! আমাদের আড্ডায় স্বাগতম! আজ পড়াশোনা, খেলা বা নতুন কী চলছে বলো?",
+        or: "☕ ନମସ୍କାର Asif ବନ୍ଧୁ! ଆମ ବଗିଚା ଆଡ୍ଡାକୁ ସ୍ୱାଗତ! ଆଜି ପାଠପଢ଼ା କିମ୍ବା ଖେଳକୁଦ କେମିତି ଚାଲିଛି?",
+        te: "☕ నమస్కారం Asif మిత్రమా! మన గార్డెన్ అడ్డాకు స్వాగతం! ఈరోజు నీ స్టడీస్ లేదా గేమ్స్ ఎలా సాగుతున్నాయి?",
+        ta: "☕ வணக்கம் Asif நண்பா! நமது தோட்டத்திற்கு நல்வரவு! இன்று படிப்பு, விளையாட்டு எல்லாம் எப்படிப் போகிறது?",
+        ml: "☕ നമസ്കാരം Asif കൂട്ടുകാരാ! നമ്മുടെ പൂന്തോട്ടത്തിലേക്ക് സ്വാഗതം! ഇന്ന് പഠനവും കളികളുമൊക്കെ എങ്ങനെ പോകുന്നു?",
+        mr: "☕ नमस्कार Asif मित्रा! आपल्या बागेत तुझे स्वागत आहे! आज अभ्यास, खेळ किंवा काय नवीन सुरू आहे सांग?"
+      };
+      Object.keys(AI_COMPANIONS_DATA).forEach(pk => {
+        Object.assign(AI_COMPANIONS_DATA[pk].greeting, greetings12);
+      });
+    })();
 
     function initAICompanionChat() {
       const personaBtns = document.querySelectorAll('.ai-persona-btn');
@@ -3959,7 +4476,8 @@
       function ensurePersonaHistory(pKey) {
         if (!aiChatHistories[pKey] || aiChatHistories[pKey].length === 0) {
           const pData = AI_COMPANIONS_DATA[pKey] || AI_COMPANIONS_DATA.raju;
-          const greet = pData.greeting[currentLang] || pData.greeting.en;
+          const rawG = pData.greeting[currentLang] || pData.greeting.en;
+          const greet = rawG.replace(/Asif|आसिफ|آصف/g, window.getUserNickname());
           aiChatHistories[pKey] = [
             {
               sender: 'ai',
@@ -4025,7 +4543,13 @@
           text: text.trim(),
           time: nowStr
         });
+        window.refreshAIChatUI = function() {
+        if (aiChatHistories[currentAIPersona] && aiChatHistories[currentAIPersona].length === 1 && aiChatHistories[currentAIPersona][0].sender === 'ai') {
+          delete aiChatHistories[currentAIPersona];
+        }
         renderChatFeed();
+      };
+      renderChatFeed();
         playChime('wind');
 
         // Generate reply (or multi-companion replies in Group Adda mode!)
@@ -4128,9 +4652,9 @@
     }
 
 
-    Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"🌱 Fav Seed:": "🌱 पसंदीदा बीज:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी और सुकून AI चैट अड्डा", "Chai Tapri AI Companion Chat": "चाय टपरी AI साथी चैट", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 मज़ेदार साथियों से बात करें—दादी माँ के नुस्खे, राजू चायवाले की कॉर्पोरेट रोस्टिंग, मिर्ज़ा साहब की शायरी और मुन्ना भैया का स्वैग!", "🔄 Reset Chat": "🔄 चैट रीसेट करें", "Choose Who You Want to Chat With:": "चुनें आप किससे बात करना चाहते हैं:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "टपरी दार्शनिक", "Dadi Maa": "दादी माँ", "Pyaar & Chappal": "प्यार और देसी नुस्खे", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया स्वैग", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "लखनवी शायर", "Badal Bhai": "बादल भाई", "Mausam Comic": "मौसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून गुरु", "Group Chai Adda": "ग्रुप चाय अड्डा", "Everyone Replies!": "सब साथ बोलेंगे!", "● Online": "● ऑनलाइन", "Try asking:": "पूछ कर देखें:", "😂 Roast my corporate job & boss!": "😂 मेरी ऑफिस जॉब और बॉस को रोस्ट करो!", "🌦️ Tell me a funny weather joke!": "🌦️ मौसम पर एक मज़ेदार चुटकुला सुनाओ!", "🌀 I'm overthinking everything tonight": "🌀 आज मुझे बहुत ओवरथिंकिंग हो रही है", "👵 Give me a Desi ghar ka nuskha for peace": "👵 मन की शांति का कोई देसी नुस्खा बताओ", "🔥 Hype me up like a king!": "🔥 मेरा जोश और आत्मविश्वास बढ़ाओ!", "Send": "भेजें", "Chai Adda Chat (6 Personas)": "चाय अड्डा AI चैट (6 साथी)"});
-    Object.assign(FULL_STATIC_PHRASE_DICT.bho, {"🌱 Fav Seed:": "🌱 मनपसंद बीया:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी कुल्हड़ चाय AI पंचायत", "Chai Tapri AI Companion Chat": "चाय दुकान AI संघतिया बतकही", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 गो ललनटॉप संघतिया से बतियाईं—आजी माई के दुलार, राजू चायवाला के ठहाका, मिर्ज़ा साहब के शायरी आ मुन्ना भैया के भोजपुरिया स्वैग!", "🔄 Reset Chat": "🔄 नया बतकही", "Choose Who You Want to Chat With:": "चुनीं रउआ केकरा से बतियावल चाहत बानी:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "कुल्हड़ उस्ताद", "Dadi Maa": "आजी माई", "Pyaar & Chappal": "दुलार आ आशीर्वाद", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया शेर", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "शायरी उस्ताद", "Badal Bhai": "बादल भैया", "Mausam Comic": "मउसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून बाबा", "Group Chai Adda": "ग्रुप चाय पंचायत", "Everyone Replies!": "सभे मिल के बोली!", "● Online": "● हाजिर बाड़न", "Try asking:": "ई पूछ के देखीं:", "😂 Roast my corporate job & boss!": "😂 हमार ऑफिस आ साहब पर चुटकुला सुनाईं!", "🌦️ Tell me a funny weather joke!": "🌦️ मउसम पर एगो बवाल ठहाका सुनाईं!", "🌀 I'm overthinking everything tonight": "🌀 आज कपार में बहुत टेंशन नाचत बा", "👵 Give me a Desi ghar ka nuskha for peace": "👵 मन ठंडा रखे के देसी उपाय बताईं", "🔥 Hype me up like a king!": "🔥 हमरा के शेर जइसन जोश दिलाईं!", "Send": "भेजीं", "Chai Adda Chat (6 Personas)": "चाय पंचायत चैट (6 संघतिया)"});
-    Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"🌱 Fav Seed:": "🌱 پسندیدہ بیج:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ محفلِ چائے و گفتگو (AI)", "Chai Tapri AI Companion Chat": "چائے خانہ AI ہم نشیں چیٹ", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 دلچسپ شخصیات سے گفتگو کریں—دادی اماں کی دعائیں، راجو چائے والا کی ظرافت، مرزا صاحب کی شاعری اور منا بھیا کا جوش!", "🔄 Reset Chat": "🔄 گفتگو نئی کریں", "Choose Who You Want to Chat With:": "منتخب کریں آپ کس سے گفتگو کرنا چاہتے ہیں:", "Raju Chaiwala": "راجو چائے والا", "Tapri Roaster": "فلسفی دوست", "Dadi Maa": "دادی اماں", "Pyaar & Chappal": "شفقت اور نسخے", "Munna Bhaiya": "منا بھیا", "Bhojpuriya Swag": "باہمت دوست", "Mirza Sahab": "مرزا صاحب", "Urdu Shayar": "لکھنوی شاعر", "Badal Bhai": "بادل بھائی", "Mausam Comic": "موسمی ظریف", "Acharya Shanti": "آچاریہ شانتی", "Zen CBT Guru": "مرشدِ سکون", "Group Chai Adda": "محفلِ چائے (سب ایک ساتھ)", "Everyone Replies!": "سب جواب دیں گے!", "● Online": "● آن لائن", "Try asking:": "یہ پوچھ کر دیکھیں:", "😂 Roast my corporate job & boss!": "😂 میرے دفتر اور باس پر کوئی لطیفہ سنائیں!", "🌦️ Tell me a funny weather joke!": "🌦️ موسم پر کوئی دلچسپ لطیفہ سنائیں!", "🌀 I'm overthinking everything tonight": "🌀 آج ذہن میں بہت سی الجھنیں چل رہی ہیں", "👵 Give me a Desi ghar ka nuskha for peace": "👵 ذہنی سکون کا کوئی گھریلو نسخہ بتائیں", "🔥 Hype me up like a king!": "🔥 میرا حوصلہ اور ولولہ بڑھائیں!", "Send": "ارسال کریں", "Chai Adda Chat (6 Personas)": "محفلِ چائے چیٹ (6 احباب)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"🌱 Fav Seed:": "🌱 पसंदीदा बीज:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी और सुकून AI चैट अड्डा", "Chai Tapri AI Companion Chat": "चाय टपरी AI साथी चैट", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 मज़ेदार साथियों से बात करें—दादी माँ के नुस्खे, राजू चायवाले की कॉर्पोरेट रोस्टिंग, मिर्ज़ा साहब की शायरी और मुन्ना भैया का स्वैग!", "🔄 Reset Chat": "🔄 चैट रीसेट करें", "Choose Who You Want to Chat With:": "चुनें आप किससे बात करना चाहते हैं:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "टपरी दार्शनिक", "Dadi Maa": "दादी माँ", "Pyaar & Chappal": "प्यार और देसी नुस्खे", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया स्वैग", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "लखनवी शायर", "Badal Bhai": "बादल भाई", "Mausam Comic": "मौसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून गुरु", "Group Chai Adda": "ग्रुप चाय अड्डा", "Everyone Replies!": "सब साथ बोलेंगे!", "● Online": "● ऑनलाइन", "Try asking:": "पूछ कर देखें:", "🚀 Hype me up for my exams & goals!": "😂 मेरी ऑफिस जॉब और बॉस को रोस्ट करो!", "🌦️ Tell me a funny weather joke!": "🌦️ मौसम पर एक मज़ेदार चुटकुला सुनाओ!", "🌀 I'm overthinking everything tonight": "🌀 आज मुझे बहुत ओवरथिंकिंग हो रही है", "🎮 Tell me a funny school & gaming joke!": "👵 मन की शांति का कोई देसी नुस्खा बताओ", "🔥 Hype me up like a king!": "🔥 मेरा जोश और आत्मविश्वास बढ़ाओ!", "Send": "भेजें", "Chai Adda Chat (6 Personas)": "चाय अड्डा AI चैट (6 साथी)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.bho, {"🌱 Fav Seed:": "🌱 मनपसंद बीया:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ देसी कुल्हड़ चाय AI पंचायत", "Chai Tapri AI Companion Chat": "चाय दुकान AI संघतिया बतकही", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 गो ललनटॉप संघतिया से बतियाईं—आजी माई के दुलार, राजू चायवाला के ठहाका, मिर्ज़ा साहब के शायरी आ मुन्ना भैया के भोजपुरिया स्वैग!", "🔄 Reset Chat": "🔄 नया बतकही", "Choose Who You Want to Chat With:": "चुनीं रउआ केकरा से बतियावल चाहत बानी:", "Raju Chaiwala": "राजू चायवाला", "Tapri Roaster": "कुल्हड़ उस्ताद", "Dadi Maa": "आजी माई", "Pyaar & Chappal": "दुलार आ आशीर्वाद", "Munna Bhaiya": "मुन्ना भैया", "Bhojpuriya Swag": "भोजपुरिया शेर", "Mirza Sahab": "मिर्ज़ा साहब", "Urdu Shayar": "शायरी उस्ताद", "Badal Bhai": "बादल भैया", "Mausam Comic": "मउसम कॉमेडियन", "Acharya Shanti": "आचार्य शांति", "Zen CBT Guru": "सुकून बाबा", "Group Chai Adda": "ग्रुप चाय पंचायत", "Everyone Replies!": "सभे मिल के बोली!", "● Online": "● हाजिर बाड़न", "Try asking:": "ई पूछ के देखीं:", "🚀 Hype me up for my exams & goals!": "😂 हमार ऑफिस आ साहब पर चुटकुला सुनाईं!", "🌦️ Tell me a funny weather joke!": "🌦️ मउसम पर एगो बवाल ठहाका सुनाईं!", "🌀 I'm overthinking everything tonight": "🌀 आज कपार में बहुत टेंशन नाचत बा", "🎮 Tell me a funny school & gaming joke!": "👵 मन ठंडा रखे के देसी उपाय बताईं", "🔥 Hype me up like a king!": "🔥 हमरा के शेर जइसन जोश दिलाईं!", "Send": "भेजीं", "Chai Adda Chat (6 Personas)": "चाय पंचायत चैट (6 संघतिया)"});
+    Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"🌱 Fav Seed:": "🌱 پسندیدہ بیج:", "☕ Multi-Persona Desi & Zen AI Adda": "☕ محفلِ چائے و گفتگو (AI)", "Chai Tapri AI Companion Chat": "چائے خانہ AI ہم نشیں چیٹ", "Chat with 6 distinct personalities—from Dadi Maa's home remedies and Raju Chaiwala's corporate roasts to Mirza Sahab's shayari and Munna Bhaiya's Bhojpuriya swag!": "6 دلچسپ شخصیات سے گفتگو کریں—دادی اماں کی دعائیں، راجو چائے والا کی ظرافت، مرزا صاحب کی شاعری اور منا بھیا کا جوش!", "🔄 Reset Chat": "🔄 گفتگو نئی کریں", "Choose Who You Want to Chat With:": "منتخب کریں آپ کس سے گفتگو کرنا چاہتے ہیں:", "Raju Chaiwala": "راجو چائے والا", "Tapri Roaster": "فلسفی دوست", "Dadi Maa": "دادی اماں", "Pyaar & Chappal": "شفقت اور نسخے", "Munna Bhaiya": "منا بھیا", "Bhojpuriya Swag": "باہمت دوست", "Mirza Sahab": "مرزا صاحب", "Urdu Shayar": "لکھنوی شاعر", "Badal Bhai": "بادل بھائی", "Mausam Comic": "موسمی ظریف", "Acharya Shanti": "آچاریہ شانتی", "Zen CBT Guru": "مرشدِ سکون", "Group Chai Adda": "محفلِ چائے (سب ایک ساتھ)", "Everyone Replies!": "سب جواب دیں گے!", "● Online": "● آن لائن", "Try asking:": "یہ پوچھ کر دیکھیں:", "🚀 Hype me up for my exams & goals!": "😂 میرے دفتر اور باس پر کوئی لطیفہ سنائیں!", "🌦️ Tell me a funny weather joke!": "🌦️ موسم پر کوئی دلچسپ لطیفہ سنائیں!", "🌀 I'm overthinking everything tonight": "🌀 آج ذہن میں بہت سی الجھنیں چل رہی ہیں", "🎮 Tell me a funny school & gaming joke!": "👵 ذہنی سکون کا کوئی گھریلو نسخہ بتائیں", "🔥 Hype me up like a king!": "🔥 میرا حوصلہ اور ولولہ بڑھائیں!", "Send": "ارسال کریں", "Chai Adda Chat (6 Personas)": "محفلِ چائے چیٹ (6 احباب)"});
 
 
     Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"7-Day Mood Positivity & Energy Trajectory": "7-दिन का मूड और ऊर्जा ग्राफ", "Dominant Emotional Climate": "प्रमुख भावनात्मक मौसम", "Sanctuary Milestones & Badges": "बगीचे की उपलब्धियाँ और मेडल", "Seed Species Nursery": "देसी फूलों की नर्सरी", "Beginner's Bloom Journey Checklist": "शुरुआती सुकून मिशन चेकलिस्ट", "Frequently Asked Questions": "अक्सर पूछे जाने वाले सवाल (FAQ)", "Garden Vitality": "बगीचे की ताज़गी", "Frustrated": "परेशान (Frustrated)", "Down": "उदास (Down)", "Overwhelmed": "बोझिल (Overwhelmed)", "Refreshed & Grounded": "तरोताज़ा और संतुलित", "🌺 Gulmohar": "🌺 गुलमोहर", "🌻 Sunflower": "🌻 सूरजमुखी", "🌼 Genda Phool (Marigold)": "🌼 गेंदा फूल", "🤍 Mogra (Jasmine)": "🤍 मोगरा", "🌹 Desi Gulab (Rose)": "🌹 देसी गुलाब", "🪷 Neelkamal Lotus": "🪷 नीलकमल", "🪻 Lavender": "🪻 लैवेंडर", "🎋 Bamboo": "🎋 बांस", "Next Reward: Midnight Lotus Seed": "अगला इनाम: नीलकमल बीज", "150 XP remaining": "150 XP बाकी", "0 / 6 Completed": "0 / 6 पूरे हुए", "Planted 2 days ago": "2 दिन पहले बोया गया", "Sanctuary Insight": "सुकून अंतर्दृष्टि", "Plant Action: Take 3 grounded breaths right now.": "अभ्यास: अभी 3 गहरी और शांत सांसें लें।", "\"You don't have to control your thoughts; you just have to stop letting them control you.\"": "\"आपको अपने विचारों को नियंत्रित करने की ज़रूरत नहीं है; बस उन्हें खुद पर हावी होने से रोकना है।\"", "- Switch to Water Can tool": "- पानी के लोटे पर स्विच करें", "- Switch to Sun Wand tool": "- धूप की छड़ी पर स्विच करें", "- Switch to Inspect mode": "- निरीक्षण मोड पर स्विच करें", "- Toggle Stress Cloud Buster mini-game": "- टेंशन बादल फोड़ खेल चालू/बंद करें", "- Close any active modal or inspector": "- कोई भी पॉपअप विंडो बंद करें", "Welcome to MindBloom": "माइंडब्लूम में आपका स्वागत है", "← Previous": "← पिछला", "Skip Tour": "टूर छोड़ें", "Next Step →": "अगला कदम →", "Step 1 of 5": "कदम 1 / 5", "🎉 Level Up!": "🎉 नया लेवल अनलॉक!", "Continue Sanctuary Journey 🌸": "बगीचे की यात्रा जारी रखें 🌸", "Badal & Gullu's Chai Tapri Comedy": "बादल और गुल्लू की चाय टपरी कॉमेडी", "100% Overthinking-Free Desi Laughter Therapy": "100% ओवरथिंकिंग-मुक्त देसी ठहाका थेरेपी", "Combo:": "कॉम्बो:", "Score:": "स्कोर:", "This is temporary, and I can take it one step at a time.": "यह वक्त भी गुज़र जाएगा, मैं एक बार में एक ही कदम उठाऊँगा।", "I only control my effort, not everyone's reaction.": "मेरे हाथ में सिर्फ मेरी मेहनत है, लोगों की राय नहीं।", "Progress matters much more than perfection.": "परफेक्ट होने से ज़्यादा ज़रूरी है आगे बढ़ना।", "Catastrophizing & All-or-Nothing thinking": "राई का पहाड़ बनाना (Catastrophizing)", "\"Everything is ruined\"": "\"सब कुछ खराब हो गया\"", "\"I can divide this into 3 priority blocks\"": "\"मैं इसे 3 आसान हिस्सों में बांट सकता हूँ\"", "into": "को बदलकर", "Go to": "जाएं"});
@@ -4143,9 +4667,9 @@
     Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"📖 Quick Sanctuary Guide": "📖 مختصر رہنمائی", "How MindBloom Works": "مائنڈ بلوم کیسے کام کرتا ہے", "Turn daily thoughts into living flowers, reframe stress, and chat with 6 AI companions.": "روزانہ کے خیالات کو پھولوں میں بدلیں، تناؤ کم کریں اور 6 AI احباب سے گفتگو کریں۔", "✨ Start Interactive Tour": "✨ انٹرایکٹو ٹور شروع کریں", "🌿 Open Garden": "🌿 چمن کھولیں", "🎯 Beginner's Quest Checklist": "🎯 ابتدائی مراحل کی فہرست", "2. Tap the Sky Cloud": "2. آسمان کے بادل کو چھوئیں", "Get a quote (+15 XP)": "قولِ زریں سنیں (+15 XP)", "3. Tap the Dancing Sprout": "3. رقص کرتی کونپل کو چھوئیں", "Get a cheer (+15 XP)": "حوصلہ پائیں (+15 XP)", "4. Dig, Water & Sun": "4. کھدائی، آبپاشی اور دھوپ", "Tend the garden (+20 XP)": "باغ کی دیکھ بھال کریں (+20 XP)", "5. Pop Stress Clouds": "5. پریشانی کے بادل ہٹائیں", "Burst worries (+25 XP)": "فکریں دور کریں (+25 XP)", "6. Visit Pond Lotus": "6. تالاب کا کنول دیکھیں", "Daily wisdom card (+25 XP)": "آج کی حکمت (+25 XP)", "✍️ 1. Reflect & Plant Thoughts": "✍️ 1. خیالات لکھیں اور پھول بوئیں", "⛏️ 2. Dig, Water, Sun & Wildlife": "⛏️ 2. کھدائی، پانی، دھوپ اور تتلیاں", "☁️ 3. Weather Modes & Stress Clouds": "☁️ 3. موسم اور بادل ہٹانے کا کھیل", "💬 4. AI Companion Chat & Privacy": "💬 4. AI گفتگو اور رازداری", "Living Sanctuary Canvas": "زندہ گلستانِ سکون کینوس", "Tap clouds, blossoms, or the pond to interact": "گفتگو اور موسیقی کے لیے بادل، پھول یا تالاب پر کلک کریں", "Send Sunlight": "سنہری دھوپ بھیجیں", "Tea & Joke (+20 XP)": "چائے اور لطائف (+20 XP)", "AI Chat (6)": "AI چیٹ (6)"});
 
 
-    // === TIME-OF-DAY GREETING, VOLUMETRIC SKY, 3D SPRING PHYSICS & ALL-AGES ENGINE ===
+    // === TIME-OF-DAY GREETING, VOLUMETRIC SKY, NICKNAME & KIDS/YOUTH 12-LANGUAGE ENGINE ===
     let manualTodOverride = 'auto';
-    let currentAgeMode = 'adults';
+    let currentAgeMode = 'youth';
 
     function getTimeOfDayKey() {
       if (manualTodOverride && manualTodOverride !== 'auto') return manualTodOverride;
@@ -4156,63 +4680,130 @@
       return 'night';
     }
 
-    const TIME_GREETINGS = {
+    const TIME_GREETING_TEMPLATES = {
       morning: {
-        en: '☀️ Good Morning, Asif',
-        hi: '☀️ सुप्रभात, आसिफ',
-        bho: '☀️ सुबेरे के प्रणाम, आसिफ राजा',
-        ur: '☀️ صبح بخیر، آصف',
-        heroEn: "Good Morning, Asif 🌸 — Welcome to Your Sanctuary",
-        heroHi: "सुप्रभात, आसिफ! 🌸 — आपकी सुकून बगिया में स्वागत है",
-        heroBho: "सुबेरे के प्रणाम, आसिफ राजा! 🌸 — आसिफ के दुनिया में राउर स्वागत बा",
-        heroUr: "صبح بخیر، آصف! 🌸 — آصف کی دنیا میں خوش آمدید"
+        en: '☀️ Good Morning, {name}',
+        hing: '☀️ Good Morning, {name} Yaar',
+        hi: '☀️ सुप्रभात, {name}',
+        gu: '☀️ സുപ്രഭാതം / सुप्रभात, {name}'.replace('സുപ്രഭാതം / सुप्रभात', 'સુપ્રભાત'),
+        bn: '☀️ সুপ্রভাত, {name}',
+        or: '☀️ ସୁପ୍ରଭାତ, {name}',
+        te: '☀️ శుభోదయం, {name}',
+        ta: '☀️ காலை வணக்கம், {name}',
+        ml: '☀️ സുപ്രഭാതം, {name}',
+        mr: '☀️ सुप्रभात, {name}',
+        bho: '☀️ सुबेरे के प्रणाम, {name}',
+        ur: '☀️ صبح بخیر، {name}'
       },
       afternoon: {
-        en: '🌤️ Good Afternoon, Asif',
-        hi: '🌤️ शुभ दोपहर, आसिफ',
-        bho: '🌤️ दुपहरिया के प्रणाम, आसिफ राजा',
-        ur: '🌤️ دوپہر بخیر، آصف',
-        heroEn: "Good Afternoon, Asif 🌸 — Welcome to Your Sanctuary",
-        heroHi: "शुभ दोपहर, आसिफ! 🌸 — आपकी सुकून बगिया में स्वागत है",
-        heroBho: "दुपहरिया के प्रणाम, आसिफ राजा! 🌸 — आसिफ के दुनिया में राउर स्वागत बा",
-        heroUr: "دوپہر بخیر، آصف! 🌸 — آصف کی دنیا میں خوش آمدید"
+        en: '🌤️ Good Afternoon, {name}',
+        hing: '🌤️ Good Afternoon, {name} Bro',
+        hi: '🌤️ शुभ दोपहर, {name}',
+        gu: '🌤️ શુભ બપોર, {name}',
+        bn: '🌤️ শুভ অপরাহ্ন, {name}',
+        or: '🌤️ ଶୁଭ ଅପରାହ୍ন, {name}',
+        te: '🌤️ శుభ మధ్యాహ్నం, {name}',
+        ta: '🌤️ மதிய வணக்கம், {name}',
+        ml: '🌤️ ശുഭ মധ്യാഹ്നം, {name}'.replace('মധ്യാഹ്നം', 'മധ്യാഹ്നം'),
+        mr: '🌤️ शुभ दुपार, {name}',
+        bho: '🌤️ दुपहरिया के प्रणाम, {name}',
+        ur: '🌤️ دوپہر بخیر، {name}'
       },
       evening: {
-        en: '🌇 Good Evening, Asif',
-        hi: '🌇 शुभ संध्या, आसिफ',
-        bho: '🌇 संझिया के प्रणाम, आसिफ राजा',
-        ur: '🌇 شام بخیر، آصف',
-        heroEn: "Good Evening, Asif 🌸 — Welcome to Your Sanctuary",
-        heroHi: "शुभ संध्या, आसिफ! 🌸 — आपकी सुकून बगिया में स्वागत है",
-        heroBho: "संझिया के प्रणाम, आसिफ राजा! 🌸 — आसिफ के दुनिया में राउर स्वागत बा",
-        heroUr: "شام بخیر، آصف! 🌸 — آصف کی دنیا میں خوش آمدید"
+        en: '🌇 Good Evening, {name}',
+        hing: '🌇 Good Evening, {name} Dost',
+        hi: '🌇 शुभ संध्या, {name}',
+        gu: '🌇 શુભ સાંજ, {name}',
+        bn: '🌇 শুভ সন্ধ্যা, {name}',
+        or: '🌇 ଶୁଭ ସନ୍ଧ୍ୟା, {name}',
+        te: '🌇 శుభ సాయంత్రం, {name}',
+        ta: '🌇 மாலை வணக்கம், {name}',
+        ml: '🌇 ശുഭ സായാഹ്നം, {name}',
+        mr: '🌇 शुभ संध्याकाळ, {name}',
+        bho: '🌇 संझिया के प्रणाम, {name}',
+        ur: '🌇 شام بخیر، {name}'
       },
       night: {
-        en: '🌙 Good Night, Asif',
-        hi: '🌙 शुभ रात्रि, आसिफ',
-        bho: '🌙 शुभ रात्रि, आसिफ राजा',
-        ur: '🌙 شب بخیر، آصف',
-        heroEn: "Good Night, Asif 🌸 — Rest & Reflect in Peace",
-        heroHi: "शुभ रात्रि, आसिफ! 🌸 — शांत मन से विश्राम करें",
-        heroBho: "शुभ रात्रि, आसिफ राजा! 🌸 — आसिफ के दुनिया में राउर स्वागत बा",
-        heroUr: "شب بخیر، آصف! 🌸 — آصف کی دنیا میں خوش آمدید"
+        en: '🌙 Good Night, {name}',
+        hing: '🌙 Good Night, {name} Champ',
+        hi: '🌙 शुभ रात्रि, {name}',
+        gu: '🌙 શુભ રાત્રિ, {name}',
+        bn: '🌙 শুভ রাত্রি, {name}',
+        or: '🌙 ଶୁଭ ରାତ୍ରି, {name}',
+        te: '🌙 శుభ రాత్రి, {name}',
+        ta: '🌙 இனிய இரவு, {name}',
+        ml: '🌙 ശുഭ രാത്രി, {name}',
+        mr: '🌙 शुभ रात्री, {name}',
+        bho: '🌙 शुभ रात्रि, {name}',
+        ur: '🌙 شب بخیر، {name}'
       }
+    };
+
+    const HERO_WELCOME_TEMPLATES = {
+      en: "{greet} 🌸 — Welcome to {name}'s Sanctuary",
+      hing: "{greet} 🌸 — {name} ke 3D Sanctuary mein Swagat hai!",
+      hi: "{greet} 🌸 — {name} की सुकून बगिया में स्वागत है!",
+      gu: "{greet} 🌸 — {name} ના સુંદર બગીચામાં સ્વાગત છે!",
+      bn: "{greet} 🌸 — {name}-এর শান্তির বাগানে স্বাগতম!",
+      or: "{greet} 🌸 — {name} ଙ୍କର ସୁନ୍ଦର ବଗିଚାକୁ ସ୍ୱାଗତ!",
+      te: "{greet} 🌸 — {name} యొక్క శాంతి వనానికి స్వాగతం!",
+      ta: "{greet} 🌸 — {name}-இன் அமைதித் தோட்டத்திற்கு நல்வரவு!",
+      ml: "{greet} 🌸 — {name}-ന്റെ ശാന്തി പൂന്തോട്ടത്തിലേക്ക് സ്വാഗതം!",
+      mr: "{greet} 🌸 — {name} च्या सुंदर बागेत स्वागत आहे!",
+      bho: "{greet} 🌸 — {name} के सुकून बगिया में राउर स्वागत बा!",
+      ur: "{greet} 🌸 — {name} کے گلستانِ سکون میں خوش آمدید!"
+    };
+
+    const SANCTUARY_BADGE_TEMPLATES = {
+      en: "{name}'s Sanctuary",
+      hing: "{name}'s Adda",
+      hi: "{name} की बगिया",
+      gu: "{name} નો બગીચો",
+      bn: "{name}-এর বাগান",
+      or: "{name} ଙ୍କ ବଗିଚା",
+      te: "{name} తోట",
+      ta: "{name} தோட்டம்",
+      ml: "{name}-ന്റെ തോട്ടം",
+      mr: "{name} ची बाग",
+      bho: "{name} के बगिया",
+      ur: "{name} کی دنیا"
+    };
+
+    window.syncAllNicknameUI = function() {
+      const nick = window.getUserNickname();
+      const av = window.getUserAvatar();
+      const navAv = document.getElementById('nav-user-avatar');
+      if (navAv) navAv.textContent = av;
+      const badgeEl = document.getElementById('header-badge-pill');
+      if (badgeEl) {
+        const bTpl = SANCTUARY_BADGE_TEMPLATES[currentLang] || SANCTUARY_BADGE_TEMPLATES.en;
+        badgeEl.textContent = bTpl.replace(/\{name\}/g, nick);
+      }
+      updateTimeOfDayAtmosphere(false);
     };
 
     function updateTimeOfDayAtmosphere(syncCanvasMausam = false) {
       const tod = getTimeOfDayKey();
+      const nick = window.getUserNickname();
       document.body.classList.remove('tod-morning', 'tod-afternoon', 'tod-evening', 'tod-night');
       document.body.classList.add('tod-' + tod);
 
-      const gMap = TIME_GREETINGS[tod] || TIME_GREETINGS.evening;
+      const gMap = TIME_GREETING_TEMPLATES[tod] || TIME_GREETING_TEMPLATES.evening;
+      const rawGreet = (gMap[currentLang] || gMap.en).replace(/\{name\}/g, nick);
+
       const pill = document.getElementById('time-greeting-pill');
-      if (pill) {
-        pill.textContent = gMap[currentLang] || gMap.en;
-      }
+      if (pill) pill.textContent = rawGreet;
 
       const hTitle = document.getElementById('hero-title-text');
       if (hTitle) {
-        hTitle.textContent = currentLang === 'hi' ? gMap.heroHi : currentLang === 'bho' ? gMap.heroBho : currentLang === 'ur' ? gMap.heroUr : gMap.heroEn;
+        const wTpl = HERO_WELCOME_TEMPLATES[currentLang] || HERO_WELCOME_TEMPLATES.en;
+        hTitle.textContent = wTpl.replace(/\{greet\}/g, rawGreet).replace(/\{name\}/g, nick);
+      }
+
+      const badgeEl = document.getElementById('header-badge-pill');
+      if (badgeEl) {
+        const bTpl = SANCTUARY_BADGE_TEMPLATES[currentLang] || SANCTUARY_BADGE_TEMPLATES.en;
+        badgeEl.textContent = bTpl.replace(/\{name\}/g, nick);
       }
 
       const atmoIcon = document.getElementById('atmosphere-icon');
@@ -4227,94 +4818,166 @@
       }
     }
 
-    // Universal Speech Synthesis (Read Aloud for Kids & Seniors)
+    // Universal Speech Synthesis (Supports all 12 Indian & English locales)
+    const SPEECH_LANG_MAP = {
+      en: 'en-IN', hing: 'hi-IN', hi: 'hi-IN', gu: 'gu-IN', bn: 'bn-IN',
+      or: 'or-IN', te: 'te-IN', ta: 'ta-IN', ml: 'ml-IN', mr: 'mr-IN',
+      bho: 'hi-IN', ur: 'ur-PK'
+    };
+
     window.speakTextAloud = function(textToSpeak) {
       if (!('speechSynthesis' in window)) {
         showToast('Speech synthesis is not supported on this browser.', 'info');
         return;
       }
       window.speechSynthesis.cancel();
-      const cleanText = textToSpeak.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
+      const cleanText = (textToSpeak || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
       const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = currentLang === 'hi' || currentLang === 'bho' ? 'hi-IN' : currentLang === 'ur' ? 'ur-PK' : 'en-IN';
-      utter.rate = 0.95;
-      utter.pitch = 1.02;
+      utter.lang = SPEECH_LANG_MAP[currentLang] || 'en-IN';
+      utter.rate = 0.96;
+      utter.pitch = 1.04;
       window.speechSynthesis.speak(utter);
     };
 
+    // Strictly Kids & Youth Presets (Removed Adult & Senior modes completely!)
     const LIVELIHOOD_PRESETS = {
       kids: {
         en: [
-          { icon: '🦋', label: 'Butterfly Joy (+15 XP)', action: 'butterfly' },
-          { icon: '📚', label: 'Homework Calm Seed', thought: 'I have a lot of homework today, but I can finish one small page at a time!', reframe: 'Every question I solve makes my brain stronger!', mood: 'Calm', plant: 'Sunflower' },
+          { icon: '🦋', label: 'Butterfly Magic (+15 XP)', action: 'butterfly' },
+          { icon: '📚', label: 'Homework Hero Seed (+25 XP)', thought: 'I have homework today, and I can finish it one fun step at a time!', reframe: 'Every page I finish makes my brain super strong!', mood: 'Calm', plant: 'Sunflower' },
+          { icon: '☁️', label: 'Pop Worry Clouds', action: 'clouds' }
+        ],
+        hing: [
+          { icon: '🦋', label: 'Butterfly Magic (+15 XP)', action: 'butterfly' },
+          { icon: '📚', label: 'Homework Hero Seed (+25 XP)', thought: 'Aaj homework zyada hai, par main ek-ek page aaram se finish kar lunga!', reframe: 'Har question solve karne se mera brain aur sharp hota hai!', mood: 'Calm', plant: 'Sunflower' },
           { icon: '☁️', label: 'Pop Worry Clouds', action: 'clouds' }
         ],
         hi: [
-          { icon: '🦋', label: 'तितलियों का खेल (+15 XP)', action: 'butterfly' },
-          { icon: '📚', label: 'पढ़ाई का आत्मविश्वास बीज', thought: 'आज होमवर्क ज़्यादा है, पर मैं एक-एक पन्ना आसानी से पूरा कर लूँगा!', reframe: 'हर कदम मुझे और समझदार बनाता है!', mood: 'Calm', plant: 'Sunflower' },
-          { icon: '☁️', label: 'टेंशन बादल फोड़ें', action: 'clouds' }
-        ],
-        bho: [
-          { icon: '🦋', label: 'तितली उड़ाईं (+15 XP)', action: 'butterfly' },
-          { icon: '📚', label: 'पढ़ाई में मन लगाईं', thought: 'आज पढ़ाई ढेर बा, बाकिर हम एक-एक पन्ना आराम से निपटा लेब!', reframe: 'मेहनत कइला से दिमाग तेज होला!', mood: 'Calm', plant: 'Sunflower' },
-          { icon: '☁️', label: 'बदरी फोड़ खेल', action: 'clouds' }
-        ],
-        ur: [
-          { icon: '🦋', label: 'تتلیوں کا کھیل (+15 XP)', action: 'butterfly' },
-          { icon: '📚', label: 'پڑھائی کا حوصلہ', thought: 'آج سبق زیادہ ہے، مگر میں ایک ایک صفحہ شوق سے مکمل کروں گا!', reframe: 'محنت سے ہر مشکل آسان ہو جاتی ہے!', mood: 'Calm', plant: 'Sunflower' },
-          { icon: '☁️', label: 'بادل ہٹائیں', action: 'clouds' }
+          { icon: '🦋', label: 'तितलियों का जादू (+15 XP)', action: 'butterfly' },
+          { icon: '📚', label: 'होमवर्क हीरो बीज (+25 XP)', thought: 'आज होमवर्क ज़्यादा है, पर मैं एक-एक पन्ना खेल-खेल में पूरा कर लूँगा!', reframe: 'हर सवाल हल करने से मेरा दिमाग और तेज़ बनता है!', mood: 'Calm', plant: 'Sunflower' },
+          { icon: '☁️', label: 'चिंता बादल फोड़ें', action: 'clouds' }
         ]
       },
-      adults: {
+      youth: {
         en: [
-          { icon: '💼', label: 'Reset Work Stress (+25 XP)', thought: 'My inbox and tasks feel overwhelming today.', reframe: 'I will focus on the top 2 priorities and let go of perfectionism.', mood: 'Anxious', plant: 'Bamboo' },
-          { icon: '🧘', label: '60s Desk Breath Reset', action: 'breathe' },
-          { icon: '☕', label: 'Chai & Laughter Break', action: 'humour' }
+          { icon: '🚀', label: 'Exam & Goal Focus (+25 XP)', thought: 'I have big exams and projects ahead, and I will master them one topic at a time!', reframe: 'Consistent 25-minute focus sessions build unstoppable momentum!', mood: 'Hopeful', plant: 'Bamboo' },
+          { icon: '🧘', label: '60s Chill Breath', action: 'breathe' },
+          { icon: '😂', label: 'Youth Adda Joke (+20 XP)', action: 'humour' }
+        ],
+        hing: [
+          { icon: '🚀', label: 'Exam & Coding Boost (+25 XP)', thought: 'Exams aur projects ka pressure hai, par main 25-min focus se sab ফोड़ dunga!', reframe: 'Step-by-step mehnat se har goal achieve hota hai!', mood: 'Hopeful', plant: 'Bamboo' },
+          { icon: '🧘', label: '60s Chill Breath', action: 'breathe' },
+          { icon: '😂', label: 'Youth Adda Joke (+20 XP)', action: 'humour' }
         ],
         hi: [
-          { icon: '💼', label: 'ऑफिस तनाव घटाएं (+25 XP)', thought: 'आज काम और ज़िम्मेदारियाँ बहुत ज़्यादा लग रही हैं।', reframe: 'मैं सबसे ज़रूरी 2 काम पहले करूँगा और खुद पर भरोसा रखूँगा।', mood: 'Anxious', plant: 'Bamboo' },
-          { icon: '🧘', label: '60s गहरी सांस ब्रेक', action: 'breathe' },
-          { icon: '☕', label: 'चाय और मुस्कान ब्रेक', action: 'humour' }
-        ],
-        bho: [
-          { icon: '💼', label: 'काम के बोझ हल्का करीं (+25 XP)', thought: 'आज ऑफिस आ काम के टेंशन ढेर बुझात बा।', reframe: 'पहिले 2 गो जरूरी काम निपटा के एक कुल्हड़ चाय पियब, सब ठीक हो जाई!', mood: 'Anxious', plant: 'Bamboo' },
-          { icon: '🧘', label: '60s लमहर सांस', action: 'breathe' },
-          { icon: '☕', label: 'चाय आ ठहाका', action: 'humour' }
-        ],
-        ur: [
-          { icon: '💼', label: 'دفتر کا تناؤ کم کریں (+25 XP)', thought: 'آج کام اور ذمہ داریوں کا بوجھ زیادہ محسوس ہو رہا ہے۔', reframe: 'میں سب سے اہم دو کام پہلے مکمل کروں گا اور پرسکون رہوں گا۔', mood: 'Anxious', plant: 'Bamboo' },
-          { icon: '🧘', label: '60s پرسکون سانس', action: 'breathe' },
-          { icon: '☕', label: 'چائے اور مسکراہٹ', action: 'humour' }
-        ]
-      },
-      seniors: {
-        en: [
-          { icon: '🪷', label: 'Morning Peace & Gratitude (+25 XP)', thought: 'Taking a peaceful moment to bless my family and enjoy the fresh breeze.', reframe: 'Each new day is a gentle gift of peace and wisdom.', mood: 'Grateful', plant: 'Lotus' },
-          { icon: '👵', label: 'Chat with Dadi & Acharya', action: 'senior_chat' },
-          { icon: '🔊', label: 'Read Daily Wisdom Aloud', action: 'lotus_speak' }
-        ],
-        hi: [
-          { icon: '🪷', label: 'सुबह की शांति और आशीर्वाद (+25 XP)', thought: 'आज सुबह की ताज़ी हवा और परिवार की खुशहाली के लिए मन से शुक्रगुज़ार हूँ।', reframe: 'हर नया दिन सुकून और अनुभव का सुंदर उपहार है।', mood: 'Grateful', plant: 'Lotus' },
-          { icon: '👵', label: 'दादी माँ और आचार्य जी से बात', action: 'senior_chat' },
-          { icon: '🔊', label: 'आज का सुविचार सुनें', action: 'lotus_speak' }
-        ],
-        bho: [
-          { icon: '🪷', label: 'सुबेरे के सुकून आ आशीर्वाद (+25 XP)', thought: 'सुबेरे के ठंडा हवा आ घर-परिवार के कुशल-मंगल खातिर भगवान के प्रणाम बा।', reframe: 'जिनगी के हर दिन आनंद आ आशीर्वाद के बगिया हऽ।', mood: 'Grateful', plant: 'Lotus' },
-          { icon: '👵', label: 'दादी माई आ गुरु जी से बतकही', action: 'senior_chat' },
-          { icon: '🔊', label: 'आज के ज्ञान बोल के सुनीं', action: 'lotus_speak' }
-        ],
-        ur: [
-          { icon: '🪷', label: 'صبح کا سکون اور شکرگزاری (+25 XP)', thought: 'صبح کی تازہ ہوا اور خاندان کی سلامتی کے لیے دل سے شکر گزار ہوں۔', reframe: 'ہر نیا دن سکون اور حکمت کا خوبصورت تحفہ ہے۔', mood: 'Grateful', plant: 'Lotus' },
-          { icon: '👵', label: 'دادی ماں اور آچاریہ سے گفتگو', action: 'senior_chat' },
-          { icon: '🔊', label: 'آج کی حکمت سنیں', action: 'lotus_speak' }
+          { icon: '🚀', label: 'परीक्षा व लक्ष्य फोकस (+25 XP)', thought: 'आगे बड़ी परीक्षा और प्रोजेक्ट्स हैं, मैं एक-एक टॉपिक कर के शानदार सफलता पाऊँगा!', reframe: '25 मिनट का निरंतर फोकस हर बड़े लक्ष्य को आसान बना देता है!', mood: 'Hopeful', plant: 'Bamboo' },
+          { icon: '🧘', label: '60s कूल ब्रीदिंग', action: 'breathe' },
+          { icon: '😂', label: 'युवा अड्डा जोक (+20 XP)', action: 'humour' }
         ]
       }
     };
 
+
+    Object.assign(LIVELIHOOD_PRESETS.kids, {
+      gu: [
+        { icon: '🦋', label: 'પતંગિયાનો જાદુ (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'હોમવર્ક હીરો બીજ (+25 XP)', thought: 'આજે મારે હોમવર્ક છે અને હું એક પછી એક પાનું આનંદથી પૂરું કરીશ!', reframe: 'દરેક પ્રશ્ન ઉકેલવાથી મારું મગજ વધુ તેજ બને છે!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'ચિંતાના વાદળ ફોડો', action: 'clouds' }
+      ],
+      bn: [
+        { icon: '🦋', label: 'প্রজাপতির জাদু (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'হোমওয়ার্ক হিরো বীজ (+25 XP)', thought: 'আজ আমার হোমওয়ার্ক আছে, আমি আনন্দের সাথে এক পাতা করে শেষ করব!', reframe: 'প্রতিটি প্রশ্ন সমাধান করলে আমার বুদ্ধি আরও বাড়ে!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'দুশ্চিন্তার মেঘ ফাটাও', action: 'clouds' }
+      ],
+      or: [
+        { icon: '🦋', label: 'ପ୍ରଜାପତି ଯାଦୁ (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'ହୋମୱାର୍କ ହିରୋ ବିହନ (+25 XP)', thought: 'ଆଜି ମୋର ହୋମୱାର୍କ ଅଛି, ମୁଁ ଗୋଟିଏ ଗୋଟିଏ ପୃଷ୍ଠା ଖୁସିରେ ଶେଷ କରିବି!', reframe: 'ପ୍ରତିଟି ପ୍ରଶ୍ନ ମୋ ବୁଦ୍ଧିକୁ ଆହୁରି ତୀକ୍ଷ୍ଣ କରେ!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'ଚିନ୍ତା ବାଦଲ ଫୁଟାନ୍ତୁ', action: 'clouds' }
+      ],
+      te: [
+        { icon: '🦋', label: 'సీతాకోకచిలుక మ్యాజిక్ (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'హోంవర్క్ హీరో విత్తనం (+25 XP)', thought: 'ఈరోజు నాకు హోంవర్క్ ఉంది, ఒక్కో పేజీ ఆనందంగా పూర్తి చేస్తాను!', reframe: 'ప్రతి ప్రశ్న నా మెదడును మరింత చురుకుగా చేస్తుంది!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'టెన్షన్ మేఘాలు పేల్చు', action: 'clouds' }
+      ],
+      ta: [
+        { icon: '🦋', label: 'பட்டாம்பூச்சி மேஜிக் (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'வீட்டுப்பாடம் ஹீரோ விதை (+25 XP)', thought: 'இன்று எனக்கு வீட்டுப்பாடம் உள்ளது, ஒவ்வொரு பக்கமாக மகிழ்ச்சியுடன் முடிப்பேன்!', reframe: 'ஒவ்வொரு முயற்சியும் என் அறிவை வளர்க்கிறது!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'கவலை மேகங்களை உடை', action: 'clouds' }
+      ],
+      ml: [
+        { icon: '🦋', label: 'പൂമ്പാറ്റ മാജിക് (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'ഹോംവർക്ക് ഹീറോ വിത്ത് (+25 XP)', thought: 'ഇന്ന് എനിക്ക് ഹോംവർക്ക് ഉണ്ട്, ഓരോ പേജായി ഞാൻ സന്തോഷത്തോടെ പൂർത്തിയാക്കും!', reframe: 'ഓരോ ചോദ്യവും എന്റെ ബുദ്ധിশക്തി കൂട്ടുന്നു!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'ടെൻഷൻ മേഘങ്ങൾ പൊട്ടിക്കുക', action: 'clouds' }
+      ],
+      mr: [
+        { icon: '🦋', label: 'फुलपाखरांची जादू (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'होमवर्क हिरो बियाणे (+25 XP)', thought: 'आज माझा गृहपाठ आहे आणि मी एक-एक पान आनंदाने पूर्ण करेन!', reframe: 'प्रत्येक प्रश्नामुळे माझी बुद्धी अधिक तल्लख होते!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'ताणाचे ढग फोडा', action: 'clouds' }
+      ],
+      bho: [
+        { icon: '🦋', label: 'तितली उड़ाईं (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'पढ़ाई हीरो बिया (+25 XP)', thought: 'आज स्कूल के होमवर्क बा, हम एक-एक पन्ना खुशी से पूरा कर लेब!', reframe: 'मेहनत कइला से दिमाग तेज होला!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'बदरी फोड़ खेल', action: 'clouds' }
+      ],
+      ur: [
+        { icon: '🦋', label: 'تتلیوں کا جادو (+15 XP)', action: 'butterfly' },
+        { icon: '📚', label: 'ہوم ورک ہیرو بیج (+25 XP)', thought: 'آج میرا ہوم ورک ہے اور میں ایک ایک صفحہ شوق سے مکمل کروں گا!', reframe: 'ہر سوال حل کرنے سے میرا ذہن تیز ہوتا ہے!', mood: 'Calm', plant: 'Sunflower' },
+        { icon: '☁️', label: 'بادل ہٹائیں', action: 'clouds' }
+      ]
+    });
+
+    Object.assign(LIVELIHOOD_PRESETS.youth, {
+      gu: [
+        { icon: '🚀', label: 'પરીક્ષા અને લક્ષ્ય ફોકસ (+25 XP)', thought: 'મારી પરીક્ષા અને પ્રોજેક્ટ્સ માટે હું ૨૫ મિનિટ પૂરા ધ્યાનથી મહેનત કરીશ!', reframe: 'નિયમિત નાના પગલાં મોટી સફળતા અપાવે છે!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s શાંત શ્વાસ', action: 'breathe' },
+        { icon: '😂', label: 'યુથ જોક્સ (+20 XP)', action: 'humour' }
+      ],
+      bn: [
+        { icon: '🚀', label: 'পরীক্ষা ও লক্ষ্য ফোকাস (+25 XP)', thought: 'সামনে পরীক্ষা ও প্রজেক্ট আছে, আমি ২৫ মিনিট মন দিয়ে প্রস্তুতি নেব!', reframe: 'প্রতিদিনের ছোট প্রচেষ্টাই বড় সাফল্য নিয়ে আসে!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s শান্ত শ্বাস', action: 'breathe' },
+        { icon: '😂', label: 'ইয়ুথ আড্ডা জোকস (+20 XP)', action: 'humour' }
+      ],
+      or: [
+        { icon: '🚀', label: 'ପରୀକ୍ଷା ଓ ଲକ୍ଷ୍ୟ ଫୋକସ୍ (+25 XP)', thought: 'ଆଗକୁ ପରୀକ୍ଷା ଓ ପ୍ରୋଜେକ୍ଟ ଅଛି, ମୁଁ ୨୫ ମିନିଟ୍ ଧ୍ୟାନ ଦେଇ ପଢ଼ିବି!', reframe: 'ନିୟମିତ ପରିଶ୍ରମ ଦ୍ୱାରା ସବୁ ଲକ୍ଷ୍ୟ ପୂରଣ ହୁଏ!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s ଶାନ୍ତ ନିଶ୍ୱାସ', action: 'breathe' },
+        { icon: '😂', label: 'ୟୁଥ୍ କୌତୁକ (+20 XP)', action: 'humour' }
+      ],
+      te: [
+        { icon: '🚀', label: 'పరీక్ష & లక్ష్య ఫోకస్ (+25 XP)', thought: 'నా పరీక్షలు & ప్రాజెక్టుల కోసం 25 నిమిషాలు పూర్తి ఏకాగ్రతతో కృషి చేస్తాను!', reframe: 'స్థిరమైన ప్రయత్నమే గొప్ప విజయానికి పునాది!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s ప్రశాంత శ్వాస', action: 'breathe' },
+        { icon: '😂', label: 'యూత్ జోక్స్ (+20 XP)', action: 'humour' }
+      ],
+      ta: [
+        { icon: '🚀', label: 'தேர்வு & இலக்கு கவனம் (+25 XP)', thought: 'என் தேர்வுகள் மற்றும் இலக்குகளுக்காக 25 நிமிடம் முழு கவனத்துடன் படிப்பேன்!', reframe: 'தொடர் முயற்சியே மாபெரும் வெற்றியைத் தரும்!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s அமைதி மூச்சு', action: 'breathe' },
+        { icon: '😂', label: 'யூத் ஜோக்ஸ் (+20 XP)', action: 'humour' }
+      ],
+      ml: [
+        { icon: '🚀', label: 'പരീക്ഷ & ലക്ഷ്യ ഫോക്കസ് (+25 XP)', thought: 'എന്റെ പരീക്ഷകൾക്കും പ്രോജക്ടുകൾക്കുമായി 25 മിനിറ്റ് ശ്രദ്ധയോടെ ഞാൻ പഠിക്കും!', reframe: 'സ്ഥിരമായ പരിശ്രമം വലിയ വിജയത്തിലേക്ക് നയിക്കും!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s ശാന്ത ശ്വാസം', action: 'breathe' },
+        { icon: '😂', label: 'യൂത്ത് തമാശകൾ (+20 XP)', action: 'humour' }
+      ],
+      mr: [
+        { icon: '🚀', label: 'परीक्षा आणि ध्येय फोकस (+25 XP)', thought: 'माझ्या परीक्षा आणि प्रोजेक्टसाठी मी २५ मिनिटे पूर्ण एकाग्रतेने अभ्यास करेन!', reframe: 'सातत्यपूर्ण प्रयत्नांमुळे कोणतेही ध्येय गाठता येते!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s शांत श्वास', action: 'breathe' },
+        { icon: '😂', label: 'युथ कट्टा विनोद (+20 XP)', action: 'humour' }
+      ],
+      bho: [
+        { icon: '🚀', label: 'परीक्षा आ लक्ष्य फोकस (+25 XP)', thought: 'आगे परीक्षा आ प्रोजेक्ट बा, हम 25 मिनट मन लगा के तैयारी करब!', reframe: 'लगातार मेहनत कइला से हर सपना पूरा होला!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s लमहर सांस', action: 'breathe' },
+        { icon: '😂', label: 'चाय आ ठहाका (+20 XP)', action: 'humour' }
+      ],
+      ur: [
+        { icon: '🚀', label: 'امتحان اور مقصد فوکس (+25 XP)', thought: 'آگے امتحانات اور پروجیکٹس ہیں، میں 25 منٹ پوری توجہ سے تیاری کروں گا!', reframe: 'مسلسل محنت سے ہر بڑی کامیابی حاصل ہوتی ہے!', mood: 'Hopeful', plant: 'Bamboo' },
+        { icon: '🧘', label: '60s پرسکون سانس', action: 'breathe' },
+        { icon: '😂', label: 'چائے اور لطائف (+20 XP)', action: 'humour' }
+      ]
+    });
+
     function renderLivelihoodBar() {
       const box = document.getElementById('livelihood-quick-actions');
       if (!box) return;
-      const modeGroup = LIVELIHOOD_PRESETS[currentAgeMode] || LIVELIHOOD_PRESETS.adults;
+      const modeGroup = LIVELIHOOD_PRESETS[currentAgeMode] || LIVELIHOOD_PRESETS.youth;
       const items = modeGroup[currentLang] || modeGroup.en;
       box.innerHTML = '';
       items.forEach(item => {
@@ -4325,35 +4988,23 @@
         btn.addEventListener('click', () => {
           if (item.action === 'butterfly') {
             document.getElementById('tool-btn-butterfly')?.click();
-            showToast('🦋 Fluttering butterflies spawned in your garden!', 'success');
+            showToast('🦋 Fluttering butterflies spawned in your sanctuary!', 'success');
           } else if (item.action === 'clouds') {
             document.getElementById('btn-toggle-clouds')?.click();
           } else if (item.action === 'breathe') {
             document.getElementById('btn-care-breathe')?.click();
           } else if (item.action === 'humour') {
             document.getElementById('btn-care-humour')?.click();
-          } else if (item.action === 'senior_chat') {
-            document.getElementById('tab-nav-chat')?.click();
-            const dadiBtn = document.querySelector('.ai-persona-btn[data-persona="dadi"]');
-            if (dadiBtn) dadiBtn.click();
-          } else if (item.action === 'lotus_speak') {
-            openLotusWisdomModal();
-            setTimeout(() => {
-              const q = document.getElementById('lotus-oracle-quote')?.textContent || '';
-              const a = document.getElementById('lotus-oracle-action')?.textContent || '';
-              window.speakTextAloud(q + ' ' + a);
-            }, 250);
           } else if (item.thought) {
-            // Instant 1-Click Seed Planting for Kids, Adults, or Seniors!
             const newEntry = {
               id: 'th-' + Date.now(),
               date: new Date().toISOString(),
-              mood: item.mood || 'Calm',
-              emoji: item.mood === 'Grateful' ? '🥰' : '🌿',
-              energy: 8,
+              mood: item.mood || 'Hopeful',
+              emoji: '🚀',
+              energy: 9,
               category: 'Daily Routine',
               plant: item.plant || 'Sunflower',
-              distortion: 'Healthy Perspective',
+              distortion: 'Growth Mindset',
               thought: item.thought,
               reframe: item.reframe,
               gratitude: item.label,
@@ -4365,7 +5016,7 @@
             addXP(25);
             playChime('harp');
             renderAll();
-            showToast(`🌱 Planted "${item.plant}" in your sanctuary! (+25 XP)`, 'success');
+            showToast(`🌱 ${window.getUserNickname()} planted "${item.plant}"! (+25 XP)`, 'success');
           }
         });
         box.appendChild(btn);
@@ -4630,17 +5281,88 @@
         }, { passive: true });
       });
 
-      // Compact Header Age Selector & 1-Tap Quick Boost
+      // Compact Header Kids & Youth Mode Selector & 1-Tap Quick Boost
       const ageSelect = document.getElementById('age-mode-select');
       const ageBoostBtn = document.getElementById('btn-age-quick-boost');
       if (ageSelect) {
         ageSelect.addEventListener('change', (e) => {
-          currentAgeMode = e.target.value || 'adults';
+          currentAgeMode = e.target.value === 'kids' ? 'kids' : 'youth';
           renderLivelihoodBar();
-          const modeNames = { kids: '🧒 Kids & Students Mode', adults: '💼 Adults & Career Mode', seniors: '👵 Seniors & Elders Mode' };
-          showToast((modeNames[currentAgeMode] || 'Mode') + ' activated! Tap ⚡ for a tailored boost.', 'success');
+          const modeNames = { kids: '🧒 Kids Mode (Fun & Playful)', youth: '⚡ Youth Mode (Study, Coding & Dreams)' };
+          showToast((modeNames[currentAgeMode] || 'Youth Mode') + ' activated for ' + window.getUserNickname() + '!', 'success');
         });
       }
+
+      // Custom User Nickname Modal Wiring
+      const nickModal = document.getElementById('nickname-modal');
+      const openNickBtn1 = document.getElementById('btn-open-nickname-modal');
+      const openNickBtn2 = document.getElementById('btn-hero-nickname');
+      const closeNickBtn = document.getElementById('btn-close-nickname-modal');
+      const cancelNickBtn = document.getElementById('btn-cancel-nickname');
+      const nickForm = document.getElementById('nickname-form');
+      const nickInput = document.getElementById('input-custom-nickname');
+      const modalAvatarPreview = document.getElementById('modal-avatar-preview');
+      let selectedTempAvatar = window.getUserAvatar();
+
+      function openNicknameModal() {
+        if (!nickModal) return;
+        selectedTempAvatar = window.getUserAvatar();
+        if (nickInput) nickInput.value = window.getUserNickname();
+        if (modalAvatarPreview) modalAvatarPreview.textContent = selectedTempAvatar;
+        document.querySelectorAll('.nick-avatar-btn').forEach(b => {
+          const isMatch = b.getAttribute('data-avatar') === selectedTempAvatar;
+          b.classList.toggle('border-amber-500', isMatch);
+          b.classList.toggle('bg-amber-100', isMatch);
+        });
+        nickModal.classList.remove('hidden');
+        setTimeout(() => nickInput?.focus(), 60);
+      }
+
+      function closeNicknameModal() {
+        if (nickModal) nickModal.classList.add('hidden');
+      }
+
+      if (openNickBtn1) openNickBtn1.addEventListener('click', openNicknameModal);
+      if (openNickBtn2) openNickBtn2.addEventListener('click', openNicknameModal);
+      if (closeNickBtn) closeNickBtn.addEventListener('click', closeNicknameModal);
+      if (cancelNickBtn) cancelNickBtn.addEventListener('click', closeNicknameModal);
+
+      document.querySelectorAll('.nick-avatar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTempAvatar = btn.getAttribute('data-avatar') || '🌟';
+          if (modalAvatarPreview) modalAvatarPreview.textContent = selectedTempAvatar;
+          document.querySelectorAll('.nick-avatar-btn').forEach(b => {
+            b.classList.remove('border-amber-500', 'bg-amber-100');
+            b.classList.add('border-transparent');
+          });
+          btn.classList.remove('border-transparent');
+          btn.classList.add('border-amber-500', 'bg-amber-100');
+        });
+      });
+
+      if (nickForm) {
+        nickForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = (nickInput?.value || '').trim();
+          if (!val) {
+            showToast('Please enter a cool nickname!', 'info');
+            return;
+          }
+          localStorage.setItem('mindbloom_nickname', val);
+          localStorage.setItem('mindbloom_avatar', selectedTempAvatar);
+          if (appState && appState.user) {
+            appState.user.nickname = val;
+            saveState(appState);
+          }
+          window.syncAllNicknameUI();
+          closeNicknameModal();
+          addXP(10);
+          playChime('harp');
+          showToast(`${selectedTempAvatar} Welcome, ${val}! Your sanctuary & chat are now personalized! (+10 XP)`, 'success');
+        });
+      }
+
+      window.syncAllNicknameUI();
       if (ageBoostBtn) {
         ageBoostBtn.addEventListener('click', () => {
           const firstActionBtn = document.querySelector('#livelihood-quick-actions button');
@@ -4666,6 +5388,16 @@
     Object.assign(FULL_STATIC_PHRASE_DICT.hi, {"🌈 For Every Age:": "🌈 हर उम्र के लिए:", "🧒 Kids & Students": "🧒 बच्चे और विद्यार्थी", "💼 Adults & Career": "💼 युवा और कामकाजी", "👵 Seniors & Elders": "👵 बुज़ुर्ग और वरिष्ठ", "Listen": "सुनें", "🕒 Auto": "🕒 ऑटो", "🌅 Morning": "🌅 सुबह", "☀️ Noon": "☀️ दोपहर", "🌇 Evening": "🌇 शाम", "🌙 Night": "🌙 रात"});
     Object.assign(FULL_STATIC_PHRASE_DICT.bho, {"🌈 For Every Age:": "🌈 हर उमिर खातिर:", "🧒 Kids & Students": "🧒 लइका आ विद्यार्थी", "💼 Adults & Career": "💼 युवा आ कामकाजी", "👵 Seniors & Elders": "👵 सयान आ बुजुर्ग", "Listen": "सुनीं", "🕒 Auto": "🕒 अपने से", "🌅 Morning": "🌅 भोर", "☀️ Noon": "☀️ दुपहरिया", "🌇 Evening": "🌇 संझिया", "🌙 Night": "🌙 राति"});
     Object.assign(FULL_STATIC_PHRASE_DICT.ur, {"🌈 For Every Age:": "🌈 ہر عمر کے لیے:", "🧒 Kids & Students": "🧒 بچے اور طلباء", "💼 Adults & Career": "💼 نوجوان اور ملازمت پیشہ", "👵 Seniors & Elders": "👵 بزرگ احباب", "Listen": "سنیں", "🕒 Auto": "🕒 خودکار", "🌅 Morning": "🌅 صبح", "☀️ Noon": "☀️ دوپہر", "🌇 Evening": "🌇 شام", "🌙 Night": "🌙 رات"});
+
+
+    FULL_STATIC_PHRASE_DICT["hing"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "Kul Blossoms (Phool)", "Distortions Reframed": "Worries Reframed", "Gratitude Seeds": "Gratitude Seeds", "Garden Stage": "Garden Level", "Lush Oasis": "Super Cool Oasis", "Recent Planted Reflections": "Haal hi ke Planted Thoughts", "View All in Archive →": "Sabhi Thoughts Dekho →", "Chai Tapri AI Companion Chat": "Youth & Kids AI Dost Adda", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "6 मजेदार AI दोस्तों से बात करो! Dost बदलने के लिए Tab या Arrow keys दबाओ।", "🔄 Reset Chat": "🔄 Chat Reset Karo", "🌿 Back to 3D Garden": "🌿 3D Garden mein Wapas Chalo", "Choose Who You Want to Chat With:": "Apna AI Dost Chuno:", "Try asking:": "Yeh puch ke dekho:", "Your message to AI companion": "Apne AI Dost ko message likho", "Send": "Bhejo", "Press Enter to send. All messages stay private in your browser.": "Send karne ke liye Enter dabao. Tumhari chat 100% private rehti hai.", "🌱 Seed to Plant:": "🌱 Lagane ke liye Seed:", "Sanctuary Pages:": "Aur Pages:"});
+    FULL_STATIC_PHRASE_DICT["gu"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "કુલ ખીલેલા ફૂલો", "Distortions Reframed": "સુધારેલા વિચારો", "Gratitude Seeds": "આભારના બીજ", "Garden Stage": "બગીચાનું સ્તર", "Lush Oasis": "લીલોછમ બગીચો", "Recent Planted Reflections": "તાજેતરમાં વાવેલા વિચારો", "View All in Archive →": "બધા વિચારો જુઓ →", "Chai Tapri AI Companion Chat": "AI મિત્ર સંવાદ અડ્ડો", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "૬ અનોખા AI મિત્રો સાથે વાત કરો! મિત્ર બદલવા માટે Tab અથવા Arrow કી દબાવો.", "🔄 Reset Chat": "🔄 ચેટ રીસેટ કરો", "🌿 Back to 3D Garden": "🌿 3D બગીચામાં પાછા જાઓ", "Choose Who You Want to Chat With:": "તમે કોની સાથે વાત કરવા માંગો છો:", "Try asking:": "આ પૂછી જુઓ:", "Your message to AI companion": "તમારા AI મિત્ર માટે સંદેશ", "Send": "મોકલો", "Press Enter to send. All messages stay private in your browser.": "મોકલવા માટે Enter દબાવો. તમારા બધા સંદેશા સુરક્ષિત રહે છે.", "🌱 Seed to Plant:": "🌱 વાવવા માટે બીજ:", "Sanctuary Pages:": "બગીચાના પાના:"});
+    FULL_STATIC_PHRASE_DICT["bn"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "মোট ফোটা ফুল", "Distortions Reframed": "ইতিবাচক ভাবনা", "Gratitude Seeds": "কৃতজ্ঞতার বীজ", "Garden Stage": "বাগানের স্তর", "Lush Oasis": "সবুজ মরূদ্যান", "Recent Planted Reflections": "সাম্প্রতিক রোপণ করা ভাবনা", "View All in Archive →": "সব ভাবনা দেখো →", "Chai Tapri AI Companion Chat": "AI বন্ধু আড্ডা চ্যাট", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "৬ জন মজার AI বন্ধুর সাথে কথা বলো! বন্ধু বদলাতে Tab বা Arrow কি চাপো।", "🔄 Reset Chat": "🔄 চ্যাট রিসেট করো", "🌿 Back to 3D Garden": "🌿 3D বাগানে ফিরে যাও", "Choose Who You Want to Chat With:": "কার সাথে কথা বলতে চাও বেছে নাও:", "Try asking:": "এগুলো জিজ্ঞেস করতে পারো:", "Your message to AI companion": "তোমার AI বন্ধুকে মেসেজ লেখো", "Send": "পাঠাও", "Press Enter to send. All messages stay private in your browser.": "পাঠাতে Enter চাপো। তোমার সব কথা সম্পূর্ণ গোপন থাকে।", "🌱 Seed to Plant:": "🌱 রোপণের জন্য বীজ:", "Sanctuary Pages:": "অন্যান্য পাতা:"});
+    FULL_STATIC_PHRASE_DICT["or"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "ମୋଟ ଫୁଟିଥିବା ଫୁଲ", "Distortions Reframed": "ସକାରାତ୍ମକ ଭାବନା", "Gratitude Seeds": "କୃତଜ୍ଞତା ବିହନ", "Garden Stage": "ବଗିଚା ସ୍ତର", "Lush Oasis": "ସବୁଜ ବଗିଚା", "Recent Planted Reflections": "ନିକଟରେ ଲଗାଯାଇଥିବା ଭାବନା", "View All in Archive →": "ସବୁ ଭାବନା ଦେଖନ୍ତୁ →", "Chai Tapri AI Companion Chat": "AI ବନ୍ଧୁ ଆଡ୍ଡା ଚାଟ୍", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "୬ ଜଣ AI ବନ୍ଧୁଙ୍କ ସହ କଥା ହୁଅନ୍ତୁ! ବନ୍ଧୁ ବଦଳାଇବାକୁ Tab ବା Arrow ବଟନ୍ ଦବାନ୍ତୁ।", "🔄 Reset Chat": "🔄 ଚାଟ୍ ରିସେଟ୍ କରନ୍ତୁ", "🌿 Back to 3D Garden": "🌿 3D ବଗିଚାକୁ ଫେରନ୍ତୁ", "Choose Who You Want to Chat With:": "କାହା ସହ କଥା ହେବାକୁ ଚାହୁଁଛନ୍ତି ବାଛନ୍ତୁ:", "Try asking:": "ଏହା ପଚାରି ଦେଖନ୍ତୁ:", "Your message to AI companion": "AI ବନ୍ଧୁଙ୍କ ପାଇଁ ତୁମର ବାର୍ତ୍ତା", "Send": "ପଠାନ୍ତୁ", "Press Enter to send. All messages stay private in your browser.": "ପଠାଇବାକୁ Enter ଦବାନ୍ତୁ। ତୁମର ସବୁ କଥା ସୁରକ୍ଷିତ ରହେ।", "🌱 Seed to Plant:": "🌱 ଲଗାଇବା ପାଇଁ ବିହନ:", "Sanctuary Pages:": "ବଗିଚା ପୃଷ୍ଠା:"});
+    FULL_STATIC_PHRASE_DICT["te"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "మొత్తం పూసిన పువ్వులు", "Distortions Reframed": "సానుకూల ఆలోచనలు", "Gratitude Seeds": "కృతజ్ఞతా విత్తనాలు", "Garden Stage": "తోట స్థాయి", "Lush Oasis": "పచ్చని ఉద్యానవనం", "Recent Planted Reflections": "ఇటీవల నాటిన ఆలోచనలు", "View All in Archive →": "అన్ని ఆలోచనలు చూడండి →", "Chai Tapri AI Companion Chat": "AI ఫ్రెండ్స్ అడ్డా చాట్", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "6 మంది సరదా AI స్నేహితులతో చాట్ చేయండి! మార్చడానికి Tab లేదా Arrow కీలను వాడండి.", "🔄 Reset Chat": "🔄 చాట్ రీసెట్", "🌿 Back to 3D Garden": "🌿 3D తోటకు తిరిగి వెళ్ళు", "Choose Who You Want to Chat With:": "మీరు ఎవరితో మాట్లాడాలో ఎంచుకోండి:", "Try asking:": "ఇవి అడిగి చూడండి:", "Your message to AI companion": "మీ AI స్నేహితుడికి సందేశం", "Send": "పంపు", "Press Enter to send. All messages stay private in your browser.": "పంపడానికి Enter నొక్కండి. మీ సందేశాలు పూర్తిగా గోప్యంగా ఉంటాయి.", "🌱 Seed to Plant:": "🌱 నాటడానికి విత్తనం:", "Sanctuary Pages:": "ఇతర పేజీలు:"});
+    FULL_STATIC_PHRASE_DICT["ta"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "மொத்த மலர்கள்", "Distortions Reframed": "நேர்மறை எண்ணங்கள்", "Gratitude Seeds": "நன்றி விதைகள்", "Garden Stage": "தோட்ட நிலை", "Lush Oasis": "பசுமைச் சோலை", "Recent Planted Reflections": "சமீபத்தில் விதைத்த எண்ணங்கள்", "View All in Archive →": "அனைத்தையும் பார்க்க →", "Chai Tapri AI Companion Chat": "AI நண்பர்கள் அரட்டை", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "6 இனிய AI நண்பர்களுடன் பேசுங்கள்! மாற்ற Tab அல்லது Arrow விசைகளைப் பயன்படுத்தவும்.", "🔄 Reset Chat": "🔄 சாட் மீட்டமை", "🌿 Back to 3D Garden": "🌿 3D தோட்டத்திற்குத் திரும்பு", "Choose Who You Want to Chat With:": "யாருடன் பேச விரும்புகிறீர்கள்:", "Try asking:": "இவற்றைக் கேட்டுப் பாருங்கள்:", "Your message to AI companion": "உங்கள் AI நண்பருக்குச் செய்தி", "Send": "அனுப்பு", "Press Enter to send. All messages stay private in your browser.": "அனுப்ப Enter அழுத்தவும். உங்கள் செய்திகள் பாதுகாப்பாக இருக்கும்.", "🌱 Seed to Plant:": "🌱 நட வேண்டிய விதை:", "Sanctuary Pages:": "மற்ற பக்கங்கள்:"});
+    FULL_STATIC_PHRASE_DICT["ml"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "ആകെ വിരിഞ്ഞ പൂക്കൾ", "Distortions Reframed": "നല്ല ചിന്തകൾ", "Gratitude Seeds": "നന്ദിയുടെ വിത്തുകൾ", "Garden Stage": "തോട്ടത്തിന്റെ നില", "Lush Oasis": "ഹരിത പൂന്തോട്ടം", "Recent Planted Reflections": "അടുത്തിടെ നട്ട ചിന്തകൾ", "View All in Archive →": "എല്ലാം കാണുക →", "Chai Tapri AI Companion Chat": "AI ചങ്ങാതിക്കൂട്ടം ചാറ്റ്", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "6 രസകരമായ AI കൂട്ടുകാരുമായി സംസാരിക്കാം! മാറ്റാൻ Tab അല്ലെങ്കിൽ Arrow കീകൾ ഉപയോഗിക്കുക.", "🔄 Reset Chat": "🔄 ചാറ്റ് റീസെറ്റ്", "🌿 Back to 3D Garden": "🌿 3D തോട്ടത്തിലേക്ക് മടങ്ങുക", "Choose Who You Want to Chat With:": "ആരോടാണ് സംസാരിക്കേണ്ടതെന്ന് തിരഞ്ഞെടുക്കൂ:", "Try asking:": "ഇവ ചോദിച്ചു നോക്കൂ:", "Your message to AI companion": "നിങ്ങളുടെ AI കൂട്ടുകാരനുള്ള സന്ദേശം", "Send": "അയയ്ക്കുക", "Press Enter to send. All messages stay private in your browser.": "അയയ്ക്കാൻ Enter അമർത്തുക. നിങ്ങളുടെ സന്ദേശങ്ങൾ സുരക്ഷിതമാണ്.", "🌱 Seed to Plant:": "🌱 നടാനുള്ള വിത്ത്:", "Sanctuary Pages:": "മറ്റ് പേജുകൾ:"});
+    FULL_STATIC_PHRASE_DICT["mr"] = Object.assign({}, FULL_STATIC_PHRASE_DICT.hi || {}, {"Total Blossoms": "एकूण फुललेली फुले", "Distortions Reframed": "सकारात्मक विचार", "Gratitude Seeds": "कृतज्ञतेची बियाणे", "Garden Stage": "बागेची पातळी", "Lush Oasis": "हिरवीगार बाग", "Recent Planted Reflections": "अलीकडे लावलेले विचार", "View All in Archive →": "सर्व विचार पहा →", "Chai Tapri AI Companion Chat": "AI मित्र कट्टा चॅट", "Keyboard-accessible chat with 6 personalities. Use Tab or Arrow keys to switch companions.": "६ मजेशीर AI मित्रांशी गप्पा मारा! मित्र बदलण्यासाठी Tab किंवा Arrow की वापरा.", "🔄 Reset Chat": "🔄 चॅट रीसेट करा", "🌿 Back to 3D Garden": "🌿 3D बागेत परत जा", "Choose Who You Want to Chat With:": "तुम्हाला कोणाशी बोलायचे आहे ते निवडा:", "Try asking:": "हे विचारून पहा:", "Your message to AI companion": "तुमच्या AI मित्रासाठी संदेश", "Send": "पाठवा", "Press Enter to send. All messages stay private in your browser.": "पाठवण्यासाठी Enter दाबा. तुमचे सर्व संदेश सुरक्षित राहतात.", "🌱 Seed to Plant:": "🌱 लावण्यासाठी बियाणे:", "Sanctuary Pages:": "इतर पाने:"});
 
     function translateWholeDOM(langCode) {
       const dict = FULL_STATIC_PHRASE_DICT[langCode] || null;
@@ -8235,135 +8967,391 @@
       
       // --- Multi-Language UI Translation Engine (English, Hindi, Bhojpuri, Urdu) ---
       const UI_TRANSLATIONS = {
-        en: {
-          dir: 'ltr',
-          tabs: {
-            'tab-nav-garden': '🌿 Living Garden',
-            'tab-nav-plant': '✍️ Reflect & Reframe',
-            'tab-nav-report': '📊 Weekly Report',
-            'tab-nav-alarms': '⏰ Gentle Alarms',
-            'tab-nav-timeline': '📜 Thought Archive',
-            'tab-nav-nursery': '🏆 Nursery & Badges',
-            'tab-nav-chat': '💬 AI Companion Chat',
-            'tab-nav-guide': '💡 How to Use'
-          },
-          heroBadge: "🌿 Asif's Sanctuary • Living Ecosystem",
-          heroTitle: "Welcome to Asif's World 🌸",
-          heroDesc: 'Plant your thoughts, reframe worries into blossoms, and enjoy a calmer mind.',
-          careWater: 'Water Garden (+15 XP)',
-          careSun: 'Send Sunlight',
-          careBreathe: '60s Mindful Breath',
-          careHumour: 'Tea & Joke (+20 XP)',
-          tools: {
-            'tool-btn-inspect': '🔍 Inspect',
-            'tool-btn-water': '💧 Water Can',
-            'tool-btn-sun': '☀️ Sun Wand',
-            'tool-btn-butterfly': '🦋 Butterflies',
-            'tool-btn-koi': '🐟 Feed Koi',
-            'tool-btn-dig': '⛏️ Dig & Plant'
-          },
-          cloudBtn: 'Pop Stress Clouds',
-          humourTitle: "Cloud & Sprout Comedy Corner",
-          humourSubtitle: "100% Overthinking-Free Laughter Therapy",
-          toastLang: "Language switched to English 🌐"
+        "en": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 Living Garden",
+                        "tab-nav-plant": "✍️ Reflect & Reframe",
+                        "tab-nav-report": "📊 Weekly Report",
+                        "tab-nav-alarms": "⏰ Gentle Alarms",
+                        "tab-nav-timeline": "📜 Thought Archive",
+                        "tab-nav-nursery": "🏆 Nursery & Badges",
+                        "tab-nav-chat": "💬 AI Companion Chat",
+                        "tab-nav-guide": "💡 How to Use"
+                },
+                "heroBadge": "🌿 Youth & Kids Sanctuary",
+                "heroTitle": "Welcome to Your Sanctuary 🌸",
+                "heroDesc": "Tap the sky for sunbeams, drag Badal cloud to water the 3D bonsai, or plant a thought.",
+                "careWater": "Water Garden (+15 XP)",
+                "careSun": "Send Sunlight",
+                "careBreathe": "60s Mindful Breath",
+                "careHumour": "Tea & Joke (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 Inspect",
+                        "tool-btn-water": "💧 Water Can",
+                        "tool-btn-sun": "☀️ Sun Wand",
+                        "tool-btn-butterfly": "🦋 Butterflies",
+                        "tool-btn-koi": "🐟 Feed Koi",
+                        "tool-btn-dig": "⛏️ Dig & Plant"
+                },
+                "cloudBtn": "Pop Stress Clouds",
+                "humourTitle": "Cloud & Sprout Comedy Corner",
+                "humourSubtitle": "100% Overthinking-Free Youth & Kids Laughter Therapy",
+                "toastLang": "Language switched to English 🌐"
         },
-        hi: {
-          dir: 'ltr',
-          tabs: {
-            'tab-nav-garden': '🌿 जीवित बगीचा',
-            'tab-nav-plant': '✍️ विचार और सुधार',
-            'tab-nav-report': '📊 साप्ताहिक रिपोर्ट',
-            'tab-nav-alarms': '⏰ सुकून के अलार्म',
-            'tab-nav-timeline': '📜 विचार संग्रह',
-            'tab-nav-nursery': '🏆 नर्सरी और मेडल',
-            'tab-nav-chat': '💬 चाय टपरी AI चैट',
-            'tab-nav-guide': '💡 कैसे चलाएं'
-          },
-          heroBadge: '🇮🇳 आसिफ की दुनिया • सुकून बगिया',
-          heroTitle: 'आसिफ की दुनिया में आपका स्वागत है! 🌸',
-          heroDesc: 'अपने मन के विचार यहाँ बोएं, चिंताओं को मुस्कान में बदलें और हर दिन शांत रहें।',
-          careWater: 'पौधों को पानी दें (+15 XP)',
-          careSun: 'सुनहरी धूप भेजें',
-          careBreathe: '60s सुकून की सांस',
-          careHumour: 'चाय और चुटकुला (+20 XP)',
-          tools: {
-            'tool-btn-inspect': '🔍 देखें',
-            'tool-btn-water': '💧 पानी का लोटा',
-            'tool-btn-sun': '☀️ धूप की छड़ी',
-            'tool-btn-butterfly': '🦋 तितलियाँ',
-            'tool-btn-koi': '🐟 मछली दाना',
-            'tool-btn-dig': '⛏️ खोदें और बोएं'
-          },
-          cloudBtn: 'टेंशन बादल फोड़ें',
-          humourTitle: "बादल और गुल्लू की चाय टपरी कॉमेडी",
-          humourSubtitle: "100% ओवरथिंकिंग-मुक्त देसी ठहाका थेरेपी",
-          toastLang: "भाषा हिन्दी में बदल दी गई है! 🇮🇳🌸"
+        "hing": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 3D Garden Adda",
+                        "tab-nav-plant": "✍️ Mood & Thought",
+                        "tab-nav-report": "📊 Weekly Vibe",
+                        "tab-nav-alarms": "⏰ Chill Reminders",
+                        "tab-nav-timeline": "📜 Memory Wall",
+                        "tab-nav-nursery": "🏆 Badges & XP",
+                        "tab-nav-chat": "💬 AI Dost Chat",
+                        "tab-nav-guide": "💡 Kaise Khele"
+                },
+                "heroBadge": "🔥 Desi Youth & Kids Sanctuary",
+                "heroTitle": "Welcome to Your 3D Sanctuary 🌸",
+                "heroDesc": "Sky pe tap karke sunbeams bhejo, Badal ko drag karke 3D bonsai ko paani do, ya naya thought plant karo!",
+                "careWater": "Paani Do (+15 XP)",
+                "careSun": "Sunlight Bhejo",
+                "careBreathe": "60s Chill Breath",
+                "careHumour": "Chai & Joke (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 Dekho",
+                        "tool-btn-water": "💧 Water Can",
+                        "tool-btn-sun": "☀️ Sun Wand",
+                        "tool-btn-butterfly": "🦋 Butterflies",
+                        "tool-btn-koi": "🐟 Feed Fish",
+                        "tool-btn-dig": "⛏️ Dig & Plant"
+                },
+                "cloudBtn": "Pop Worry Clouds",
+                "humourTitle": "Badal & Gullu Youth Comedy Adda",
+                "humourSubtitle": "100% Tension-Free Masti & Dost Therapy",
+                "toastLang": "Hinglish Youth Mode ON ho gaya bro! 🔥✨"
         },
-        bho: {
-          dir: 'ltr',
-          tabs: {
-            'tab-nav-garden': '🌿 ललनटॉप बगिया',
-            'tab-nav-plant': '✍️ सोच बदलीं',
-            'tab-nav-report': '📊 हफ्ता के हिसाब',
-            'tab-nav-alarms': '⏰ सुकून के घंटी',
-            'tab-nav-timeline': '📜 पुरान यादगार',
-            'tab-nav-nursery': '🏆 नर्सरी आ इनाम',
-            'tab-nav-chat': '💬 चाय पंचायत AI चैट',
-            'tab-nav-guide': '💡 कइसे चलाईं'
-          },
-          heroBadge: '🌶️ आसिफ के दुनिया में राउर स्वागत बा',
-          heroTitle: 'आसिफ के दुनिया में राउर स्वागत बा! 🌸',
-          heroDesc: 'का हो राजा! कपार पर टेंशन मत रखीं! आपन मन के बात इहाँ लिखीं आ देखीं कइसे चिंता सुंदर फूल बन के खिलत बा!',
-          careWater: 'बगिया पटाईं (+15 XP)',
-          careSun: 'गरम घाम दिखाईं',
-          careBreathe: '60s लमहर सांस',
-          careHumour: 'चाय आ ठहाका (+20 XP)',
-          tools: {
-            'tool-btn-inspect': '🔍 निहारीं',
-            'tool-btn-water': '💧 लोटा से पानी',
-            'tool-btn-sun': '☀️ घाम दिखाईं',
-            'tool-btn-butterfly': '🦋 तितली उड़ाईं',
-            'tool-btn-koi': '🐟 मछरी के चारा',
-            'tool-btn-dig': '⛏️ माटी कोड़ के रोपीं'
-          },
-          cloudBtn: 'टेंशन बदरी फोड़ीं',
-          humourTitle: "बादल भैया आ गुल्लू के कुल्हड़ चाय पंचायत",
-          humourSubtitle: "100% टेंशन-मुक्त भोजपुरी ठहाका थेरेपी",
-          toastLang: "भोजपुरी भाषा चालू हो गइल बा राजा! 🌶️🔥"
+        "hi": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 जीवित बगीचा",
+                        "tab-nav-plant": "✍️ विचार और सुधार",
+                        "tab-nav-report": "📊 साप्ताहिक रिपोर्ट",
+                        "tab-nav-alarms": "⏰ प्यारे रिमाइंडर",
+                        "tab-nav-timeline": "📜 विचार संग्रह",
+                        "tab-nav-nursery": "🏆 नर्सरी और मेडल",
+                        "tab-nav-chat": "💬 AI दोस्त चैट",
+                        "tab-nav-guide": "💡 कैसे खेलें"
+                },
+                "heroBadge": "🇮🇳 बच्चों और युवाओं की सुकून बगिया",
+                "heroTitle": "आपकी 3D सुकून बगिया में स्वागत है! 🌸",
+                "heroDesc": "आसमान पर टैप कर सुनहरी धूप भेजें, बादल को खींचकर 3D बोनसाई सींचें, या नया विचार बोएं!",
+                "careWater": "पौधों को पानी दें (+15 XP)",
+                "careSun": "सुनहरी धूप भेजें",
+                "careBreathe": "60s शांत सांस",
+                "careHumour": "चाय और चुटकुला (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 देखें",
+                        "tool-btn-water": "💧 पानी का लोटा",
+                        "tool-btn-sun": "☀️ धूप की छड़ी",
+                        "tool-btn-butterfly": "🦋 तितलियाँ",
+                        "tool-btn-koi": "🐟 मछली दाना",
+                        "tool-btn-dig": "⛏️ खोदें और बोएं"
+                },
+                "cloudBtn": "चिंता बादल फोड़ें",
+                "humourTitle": "बादल और गुल्लू की मस्ती कॉमेडी",
+                "humourSubtitle": "100% टेंशन-मुक्त मुस्कान और दोस्ती",
+                "toastLang": "भाषा हिन्दी में बदल दी गई है! 🇮🇳🌸"
         },
-        ur: {
-          dir: 'ltr',
-          tabs: {
-            'tab-nav-garden': '🌿 گلستانِ سکون',
-            'tab-nav-plant': '✍️ فکر و اصلاح',
-            'tab-nav-report': '📊 ہفتہ وار جائزہ',
-            'tab-nav-alarms': '⏰ یاد دہانی',
-            'tab-nav-timeline': '📜 یادداشتیں',
-            'tab-nav-nursery': '🏆 نرسری و اعزازات',
-            'tab-nav-chat': '💬 محفلِ چائے AI چیٹ',
-            'tab-nav-guide': '💡 رہنمائی'
-          },
-          heroBadge: '🌙 آصف کی دنیا • گلستانِ سکون',
-          heroTitle: 'آصف کی دنیا میں خوش آمدید! 🌸',
-          heroDesc: 'اپنے دل کی بات یہاں لکھیں، فکروں کو مسکراہٹ میں بدلیں اور پرسکون رہیں۔',
-          careWater: 'باغ کو سیراب کریں (+15 XP)',
-          careSun: 'سنہری دھوپ بھیجیں',
-          careBreathe: '60s پرسکون سانس',
-          careHumour: 'چائے اور لطائف (+20 XP)',
-          tools: {
-            'tool-btn-inspect': '🔍 معائنہ',
-            'tool-btn-water': '💧 آبپاشی',
-            'tool-btn-sun': '☀️ آفتاب',
-            'tool-btn-butterfly': '🦋 تتلیاں',
-            'tool-btn-koi': '🐟 مچھلی دانہ',
-            'tool-btn-dig': '⛏️ مٹی کھودیں'
-          },
-          cloudBtn: 'بادل ہٹائیں',
-          humourTitle: "بادل اور گلو کی محفلِ چائے و ظرافت",
-          humourSubtitle: "100% فکر سے آزاد خوشگوار شاعری اور لطائف",
-          toastLang: "اردو زبان فعال کر دی گئی ہے! 🌙✨"
+        "gu": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 જીવંત બગીચો",
+                        "tab-nav-plant": "✍️ વિચાર અને સુધારો",
+                        "tab-nav-report": "📊 સાપ્તાહિક રિપોર્ટ",
+                        "tab-nav-alarms": "⏰ મીઠા રિમાઇન્ડર",
+                        "tab-nav-timeline": "📜 વિચાર સંગ્રહ",
+                        "tab-nav-nursery": "🏆 નર્સરી અને મેડલ",
+                        "tab-nav-chat": "💬 AI મિત્ર ચેટ",
+                        "tab-nav-guide": "💡 કેવી રીતે રમવું"
+                },
+                "heroBadge": "🇮🇳 બાળકો અને યુવાનોનો આનંદ બગીચો",
+                "heroTitle": "તમારા 3D બગીચામાં સ્વાગત છે! 🌸",
+                "heroDesc": "આકાશ પર ટેપ કરીને સૂર્યપ્રકાશ મોકલો, વાદળ ખેંચીને 3D બોન્સાઈને પાણી આપો અથવા નવો વિચાર વાવો!",
+                "careWater": "બગીચાને પાણી આપો (+15 XP)",
+                "careSun": "સોનેરી તડકો મોકલો",
+                "careBreathe": "60s શાંત શ્વાસ",
+                "careHumour": "ચા અને જોક્સ (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 તપાસો",
+                        "tool-btn-water": "💧 પાણીની ઝારી",
+                        "tool-btn-sun": "☀️ સૂર્ય છડી",
+                        "tool-btn-butterfly": "🦋 પતંગિયા",
+                        "tool-btn-koi": "🐟 માછલી ખોરાક",
+                        "tool-btn-dig": "⛏️ ખોદીને વાવો"
+                },
+                "cloudBtn": "ચિંતાના વાદળ ફોડો",
+                "humourTitle": "વાદળ અને ગુલ્લુનો હાસ્ય કોર્નર",
+                "humourSubtitle": "૧૦૦% ટેન્શન-મુક્ત હાસ્ય અને મસ્તી",
+                "toastLang": "ગુજરાતી ભાષા પસંદ કરવામાં આવી છે! 🇮🇳✨"
+        },
+        "bn": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 জীবন্ত বাগান",
+                        "tab-nav-plant": "✍️ ভাবনা ও ইতিবাচকता",
+                        "tab-nav-report": "📊 সাপ্তাহিক রিপোর্ট",
+                        "tab-nav-alarms": "⏰ মিষ্টি রিমাইন্ডার",
+                        "tab-nav-timeline": "📜 ভাবনার ডায়েরি",
+                        "tab-nav-nursery": "🏆 নার্সারি ও মেডেল",
+                        "tab-nav-chat": "💬 AI বন্ধু চ্যাট",
+                        "tab-nav-guide": "💡 কীভাবে খেলবেন"
+                },
+                "heroBadge": "🇮🇳 ছোটদের ও তরুণদের আনন্দের বাগান",
+                "heroTitle": "তোমার 3D বাগানে স্বাগতম! 🌸",
+                "heroDesc": "আকাশে ট্যাপ করে রোদ পাঠাও, মেঘ টেনে 3D বনসাই গাছে জল দাও, অথবা নতুন ভাবনা রোপণ করো!",
+                "careWater": "বাগানে জল দাও (+15 XP)",
+                "careSun": "সোনালী রোদ পাঠাও",
+                "careBreathe": "60s শান্ত শ্বাস",
+                "careHumour": "চা ও মজার জোকস (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 দেখো",
+                        "tool-btn-water": "💧 জলের ঝারি",
+                        "tool-btn-sun": "☀️ রোদের ছড়ি",
+                        "tool-btn-butterfly": "🦋 প্রজাপতি",
+                        "tool-btn-koi": "🐟 মাছের খাবার",
+                        "tool-btn-dig": "⛏️ মাটি খুঁড়ে লাগাও"
+                },
+                "cloudBtn": "দুশ্চিন্তার মেঘ ফাটাও",
+                "humourTitle": "বাদল ও গুল্লুর মজার আড্ডা",
+                "humourSubtitle": "১০০% দুশ্চিন্তামুক্ত হাসি ও আনন্দ",
+                "toastLang": "বাংলা ভাষা চালু করা হয়েছে! 🇮🇳🌸"
+        },
+        "or": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 ଜୀବନ୍ତ ବଗିଚା",
+                        "tab-nav-plant": "✍️ ଭାବନା ଓ ସୁଧାର",
+                        "tab-nav-report": "📊 ସାପ୍ତାହିକ ରିପୋର୍ଟ",
+                        "tab-nav-alarms": "⏰ ମିଠା ସ୍ମାରକୀ",
+                        "tab-nav-timeline": "📜 ଭାବନା ସଂଗ୍ରହ",
+                        "tab-nav-nursery": "🏆 ନର୍ସରୀ ଓ ପଦକ",
+                        "tab-nav-chat": "💬 AI ବନ୍ଧୁ ଚାଟ୍",
+                        "tab-nav-guide": "💡 କିପରି ଖେଳିବେ"
+                },
+                "heroBadge": "🇮🇳 ପିଲା ଓ ଯୁବকଙ୍କ ଆନନ୍ଦ ବଗିଚା",
+                "heroTitle": "ତୁମର 3D ବଗିଚାକୁ ସ୍ୱାଗତ! 🌸",
+                "heroDesc": "ଆକାଶରେ ଟ୍ୟାପ୍ କରି ଖରା ପଠାନ୍ତୁ, ବାଦଲ ଟାଣି 3D ବୋনସାଇରେ ପାଣି ଦିଅନ୍ତୁ କିମ୍ବା ନୂଆ ଭାବନା ଲଗାନ୍ତୁ!",
+                "careWater": "ବଗିଚାରେ ପାଣି ଦିଅ (+15 XP)",
+                "careSun": "ସୁନେଲି ଖରା ପଠାଅ",
+                "careBreathe": "60s ଶାନ୍ତ ନିଶ୍ୱାସ",
+                "careHumour": "ଚା ଓ କৌତୁକ (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 ଦେଖନ୍ତୁ",
+                        "tool-btn-water": "💧 ପାଣି ଝରା",
+                        "tool-btn-sun": "☀️ ସୂର୍ଯ୍ୟ ବାଡ଼ି",
+                        "tool-btn-butterfly": "🦋 ପ୍ରଜାପତି",
+                        "tool-btn-koi": "🐟 ମାଛ ଖାଦ୍ୟ",
+                        "tool-btn-dig": "⛏️ ମାଟି ଖୋଳି ଲଗାନ୍ତୁ"
+                },
+                "cloudBtn": "ଚିନ୍ତା ବାଦଲ ଫୁଟାନ୍ତୁ",
+                "humourTitle": "ବାଦଲ ଓ ଗୁଲ୍ଲୁଙ୍କ ମଜାଳିଆ ଆଡ୍ଡା",
+                "humourSubtitle": "୧୦୦% ଚିନ୍ତାମୁକ୍ତ ହସ ଓ ଖୁସି",
+                "toastLang": "ଓଡ଼ିଆ ଭାଷା ଚୟନ କରାଯାଇଛି! 🇮🇳✨"
+        },
+        "te": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 సజీవ ఉద్యానవనం",
+                        "tab-nav-plant": "✍️ ఆలోచన & మార్పు",
+                        "tab-nav-report": "📊 వారపు నివేదిక",
+                        "tab-nav-alarms": "⏰ తీపి జ్ఞాపికలు",
+                        "tab-nav-timeline": "📜 ఆలోచనల డైరీ",
+                        "tab-nav-nursery": "🏆 నర్సరీ & బ్యాడ్జీలు",
+                        "tab-nav-chat": "💬 AI ఫ్రెండ్ చాట్",
+                        "tab-nav-guide": "💡 ఎలా ఆడాలి"
+                },
+                "heroBadge": "🇮🇳 పిల్లలు & యువత ఆనంద వనం",
+                "heroTitle": "మీ 3D ఉద్యానవనానికి స్వాగతం! 🌸",
+                "heroDesc": "సూర్యకిరణాల కోసం ఆకాశంపై ట్యాప్ చేయండి, మేఘాన్ని లాగి 3D బోన్సాయ్‌కి నీరు పోయండి లేదా కొత్త ఆలోచనను నాటండి!",
+                "careWater": "తోటకు నీరు పోయి (+15 XP)",
+                "careSun": "బంగారు ఎండ పంపు",
+                "careBreathe": "60s ప్రశాంత శ్వాస",
+                "careHumour": "చాయ్ & జోక్స్ (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 పరిశీలించు",
+                        "tool-btn-water": "💧 నీటి క్యాన్",
+                        "tool-btn-sun": "☀️ సూర్య మంత్రదండం",
+                        "tool-btn-butterfly": "🦋 సీతాకోకచిలుకలు",
+                        "tool-btn-koi": "🐟 చేపల ఆహారం",
+                        "tool-btn-dig": "⛏️ తవ్వి నాటండి"
+                },
+                "cloudBtn": "టెన్షన్ మేఘాలను పేల్చండి",
+                "humourTitle": "బాదల్ & గుల్లు కామెడీ కార్నర్",
+                "humourSubtitle": "100% టెన్షన్ లేని నవ్వులు & ఉత్సాహం",
+                "toastLang": "తెలుగు భాష ఎంచుకోబడింది! 🇮🇳🌸"
+        },
+        "ta": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 உயிர்ப்புள்ள தோட்டம்",
+                        "tab-nav-plant": "✍️ சிந்தனை & மாற்றம்",
+                        "tab-nav-report": "📊 வாராந்திர அறிக்கை",
+                        "tab-nav-alarms": "⏰ இனிய நினைவூட்டல்",
+                        "tab-nav-timeline": "📜 சிந்தனைத் தொகுப்பு",
+                        "tab-nav-nursery": "🏆 நர்சரி & பதக்கங்கள்",
+                        "tab-nav-chat": "💬 AI நண்பன் சாட்",
+                        "tab-nav-guide": "💡 எப்படி விளையாடுவது"
+                },
+                "heroBadge": "🇮🇳 குழந்தைகள் & இளைஞர்கள் மகிழ்ச்சித் தோட்டம்",
+                "heroTitle": "உங்கள் 3D தோட்டத்திற்கு நல்வரவு! 🌸",
+                "heroDesc": "சூரிய ஒளிக்கு வானைத் தொடவும், மேகத்தை இழுத்து 3D போன்சாய் மரத்திற்கு நீரூற்றவும், அல்லது புதிய எண்ணத்தை விதைக்கவும்!",
+                "careWater": "நீர் ஊற்று (+15 XP)",
+                "careSun": "சூரிய ஒளி அனுப்பு",
+                "careBreathe": "60s அமைதி மூச்சு",
+                "careHumour": "தேநீர் & நகைச்சுவை (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 பார்வையிடு",
+                        "tool-btn-water": "💧 தண்ணீர் குவளை",
+                        "tool-btn-sun": "☀️ சூரியக் கோல்",
+                        "tool-btn-butterfly": "🦋 பட்டாம்பூச்சிகள்",
+                        "tool-btn-koi": "🐟 மீன் உணவு",
+                        "tool-btn-dig": "⛏️ தோண்டி நடு"
+                },
+                "cloudBtn": "கவலை மேகங்களை உடை",
+                "humourTitle": "பாதல் & குல்லு நகைச்சுவை முற்றம்",
+                "humourSubtitle": "100% கவலையில்லா சிரிப்பு மற்றும் உற்சாகம்",
+                "toastLang": "தமிழ் மொழி தேர்ந்தெடுக்கப்பட்டது! 🇮🇳✨"
+        },
+        "ml": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 ജീവനുള്ള പൂന്തോട്ടം",
+                        "tab-nav-plant": "✍️ ചിന്തയും മാറ്റവും",
+                        "tab-nav-report": "📊 പ്രതിവാര റിപ്പോർട്ട്",
+                        "tab-nav-alarms": "⏰ മധുര ഓർമ്മപ്പെടുത്തൽ",
+                        "tab-nav-timeline": "📜 ചിന്തകളുടെ ശേഖരം",
+                        "tab-nav-nursery": "🏆 നഴ്സറിയും മെഡലുകളും",
+                        "tab-nav-chat": "💬 AI ചങ്ങാതി ചാറ്റ്",
+                        "tab-nav-guide": "💡 എങ്ങനെ കളിക്കാം"
+                },
+                "heroBadge": "🇮🇳 കുട്ടികളുടെയും യുവാക്കളുടെയും പൂന്തോട്ടം",
+                "heroTitle": "നിങ്ങളുടെ 3D പൂന്തോട്ടത്തിലേക്ക് സ്വാഗതം! 🌸",
+                "heroDesc": "സൂര്യരശ്മികൾക്കായി ആകാശത്ത് തൊടുക, മേഘം വലിച്ച് 3D ബോൺസായി നയ്ക്കുക, അല്ലെങ്കിൽ പുതിയൊരു ചിന്ത നടുക!",
+                "careWater": "വെള്ളം ഒഴിക്കുക (+15 XP)",
+                "careSun": "വെയിൽ നൽകുക",
+                "careBreathe": "60s ശാന്ത ശ്വാസം",
+                "careHumour": "ചായയും തമാശയും (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 പരിശോധിക്കുക",
+                        "tool-btn-water": "💧 വാട്ടർ കാൻ",
+                        "tool-btn-sun": "☀️ സൂര്യ വടി",
+                        "tool-btn-butterfly": "🦋 പൂമ്പാറ്റകൾ",
+                        "tool-btn-koi": "🐟 മീൻ തീറ്റ",
+                        "tool-btn-dig": "⛏️ കുഴിച്ച് നടുക"
+                },
+                "cloudBtn": "ടെൻഷൻ മേഘങ്ങൾ പൊട്ടിക്കുക",
+                "humourTitle": "ബാദൽ & ഗുല്ലു കോമഡി കോർണർ",
+                "humourSubtitle": "100% ടെൻഷൻ ഇല്ലാത്ത ചിരിയും സന്തോഷവും",
+                "toastLang": "മലയാളം ഭാഷ തിരഞ്ഞെടുത്തു! 🇮🇳🌸"
+        },
+        "mr": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 जिवंत बाग",
+                        "tab-nav-plant": "✍️ विचार आणि सुधारणा",
+                        "tab-nav-report": "📊 साप्ताहिक अहवाल",
+                        "tab-nav-alarms": "⏰ गोड आठवणी",
+                        "tab-nav-timeline": "📜 विचार संग्रह",
+                        "tab-nav-nursery": "🏆 रोपवाटिका व पदके",
+                        "tab-nav-chat": "💬 AI मित्र चॅट",
+                        "tab-nav-guide": "💡 कसे खेळायचे"
+                },
+                "heroBadge": "🇮🇳 मुले आणि तरुणांची आनंदाची बाग",
+                "heroTitle": "तुमच्या 3D बागेत स्वागत आहे! 🌸",
+                "heroDesc": "सूर्यकिरणांसाठी आकाशावर टॅप करा, ढग ओढून 3D बोन्सायला पाणी द्या किंवा नवीन विचार लावा!",
+                "careWater": "बागेला पाणी द्या (+15 XP)",
+                "careSun": "सोनेरी ऊन पाठवा",
+                "careBreathe": "60s शांत श्वास",
+                "careHumour": "चहा आणि विनोद (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 पहा",
+                        "tool-btn-water": "💧 पाण्याची झारी",
+                        "tool-btn-sun": "☀️ सूर्य कांडी",
+                        "tool-btn-butterfly": "🦋 फुलपाखरे",
+                        "tool-btn-koi": "🐟 माशांचे खाद्य",
+                        "tool-btn-dig": "⛏️ खणून रोप लावा"
+                },
+                "cloudBtn": "ताणाचे ढग फोडा",
+                "humourTitle": "बादल आणि गुल्लूचा हास्य कट्टा",
+                "humourSubtitle": "१००% टेन्शन-मुक्त हास्य आणि धमाल",
+                "toastLang": "मराठी भाषा निवडली आहे! 🇮🇳✨"
+        },
+        "bho": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 ललनटॉप बगिया",
+                        "tab-nav-plant": "✍️ सोच बदलीं",
+                        "tab-nav-report": "📊 हफ्ता के हिसाब",
+                        "tab-nav-alarms": "⏰ सुकून के घंटी",
+                        "tab-nav-timeline": "📜 पुरान यादगार",
+                        "tab-nav-nursery": "🏆 नर्सरी आ इनाम",
+                        "tab-nav-chat": "💬 AI संघतिया चैट",
+                        "tab-nav-guide": "💡 कइसे चलाईं"
+                },
+                "heroBadge": "🌶️ लइका आ नवही लोगन के सुकून बगिया",
+                "heroTitle": "राउर 3D बगिया में स्वागत बा! 🌸",
+                "heroDesc": "आसमान पर छू के घाम भेजीं, बादल भैया के खींच के 3D बोनसाई पटाईं, या नया सोच के फूल रोपीं!",
+                "careWater": "बगिया पटाईं (+15 XP)",
+                "careSun": "गरम घाम दिखाईं",
+                "careBreathe": "60s लमहर सांस",
+                "careHumour": "चाय आ ठहाका (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 निहारीं",
+                        "tool-btn-water": "💧 लोटा से पानी",
+                        "tool-btn-sun": "☀️ घाम दिखाईं",
+                        "tool-btn-butterfly": "🦋 तितली उड़ाईं",
+                        "tool-btn-koi": "🐟 मछरी के चारा",
+                        "tool-btn-dig": "⛏️ माटी कोड़ के रोपीं"
+                },
+                "cloudBtn": "टेंशन बदरी फोड़ीं",
+                "humourTitle": "बादल भैया आ गुल्लू के कुल्हड़ चाय पंचायत",
+                "humourSubtitle": "100% टेंशन-मुक्त भोजपुरी ठहाका थेरेपी",
+                "toastLang": "भोजपुरी भाषा चालू हो गइल बा राजा! 🌶️🔥"
+        },
+        "ur": {
+                "dir": "ltr",
+                "tabs": {
+                        "tab-nav-garden": "🌿 گلستانِ سکون",
+                        "tab-nav-plant": "✍️ فکر و اصلاح",
+                        "tab-nav-report": "📊 ہفتہ وار جائزہ",
+                        "tab-nav-alarms": "⏰ نرم یاد دہانی",
+                        "tab-nav-timeline": "📜 یادداشتیں",
+                        "tab-nav-nursery": "🏆 نرسری و اعزازات",
+                        "tab-nav-chat": "💬 AI دوست چیٹ",
+                        "tab-nav-guide": "💡 رہنمائی"
+                },
+                "heroBadge": "🌙 بچوں اور نوجوانوں کا گلستانِ سکون",
+                "heroTitle": "آپ کے 3D گلستان میں خوش آمدید! 🌸",
+                "heroDesc": "سنہری کرنوں کے لیے آسمان پر ٹیپ کریں، بادل کو کھینچ کر بونسائی کو سیراب کریں یا نیا خیال بوئیں!",
+                "careWater": "باغ کو سیراب کریں (+15 XP)",
+                "careSun": "سنہری دھوپ بھیجیں",
+                "careBreathe": "60s پرسکون سانس",
+                "careHumour": "چائے اور لطائف (+20 XP)",
+                "tools": {
+                        "tool-btn-inspect": "🔍 معائنہ",
+                        "tool-btn-water": "💧 آبپاشی",
+                        "tool-btn-sun": "☀️ آفتاب",
+                        "tool-btn-butterfly": "🦋 تتلیاں",
+                        "tool-btn-koi": "🐟 مچھلی دانہ",
+                        "tool-btn-dig": "⛏️ مٹی کھودیں"
+                },
+                "cloudBtn": "بادل ہٹائیں",
+                "humourTitle": "بادل اور گلو کی محفلِ چائے و ظرافت",
+                "humourSubtitle": "100% فکر سے آزاد خوشگوار شاعری اور لطائف",
+                "toastLang": "اردو زبان فعال کر دی گئی ہے! 🌙✨"
         }
-      };
+};
 
       function applyLanguage(langCode, silent = false) {
         currentLang = UI_TRANSLATIONS[langCode] ? langCode : 'en';
@@ -8491,7 +9479,7 @@
             ? 'जइसे: आज काम बहुत बा हो राजा, लागत बा कि कपार फाट जाई...'
             : currentLang === 'ur'
             ? 'مثال: آج کام کا بوجھ بہت زیادہ ہے اور دل گھبرا رہا ہے...'
-            : 'e.g., I have so much to do before Friday, and if I mess up this presentation...';
+            : 'e.g., I have a big science project and math test this week, and I want to do my best...';
         }
         if (reframeInput) {
           reframeInput.placeholder = currentLang === 'hi'
@@ -8500,7 +9488,7 @@
             ? 'जइसे: अरे डेराए के नइखे! एक-एक करके सब काम निपटा देब आ गरम चाय पियब!'
             : currentLang === 'ur'
             ? 'مثال: میں حوصلے سے ایک وقت میں ایک کام مکمل کروں گا، سب بہتر ہوگا!'
-            : 'e.g., I will tackle the top 2 tasks calmly and take a short chai break...';
+            : 'e.g., I will study one chapter for 25 minutes and then take a fun break...';
         }
         if (gratitudeInput) {
           gratitudeInput.placeholder = currentLang === 'hi'
@@ -8564,6 +9552,51 @@
           });
         }
 
+
+        // === COMPLETE 12-LANGUAGE MAUSAM, HEADINGS, QUICK PROMPTS & KIDS/YOUTH PRESETS ===
+        const mausam12 = {
+          en: { monsoon: '🌧️ Monsoon', spring: '🌺 Spring', summer: '☀️ Summer', humidity: '💧 Humid', winter: '🌫️ Winter', night: '🌌 Night', diwali: '🪔 Diwali', holi: '🎨 Holi' },
+          hing: { monsoon: '🌧️ Baarish', spring: '🌺 Vasant', summer: '☀️ Garmi', humidity: '💧 Chipchipi', winter: '🌫️ Sardi', night: '🌌 Starry Raat', diwali: '🪔 Diwali', holi: '🎨 Holi' },
+          hi: { monsoon: '🌧️ मानसून', spring: '🌺 वसंत', summer: '☀️ ग्रीष्म', humidity: '💧 उमस', winter: '🌫️ सर्दी', night: '🌌 तारों भरी रात', diwali: '🪔 दिवाली', holi: '🎨 होली' },
+          gu: { monsoon: '🌧️ ચોમાસું', spring: '🌺 વસંત', summer: '☀️ ઉનાળો', humidity: '💧 ભેજવાળું', winter: '🌫️ શિયાળો', night: '🌌 રાત્રિ', diwali: '🪔 દિવાળી', holi: '🎨 હોળી' },
+          bn: { monsoon: '🌧️ বর্ষা', spring: '🌺 বসন্ত', summer: '☀️ গ্রীষ্ম', humidity: '💧 আর্দ্র', winter: '🌫️ শীত', night: '🌌 রাত্রি', diwali: '🪔 দীপাবলি', holi: '🎨 দোল/হোলি' },
+          or: { monsoon: '🌧️ ବର୍ଷା', spring: '🌺 ବସନ୍ତ', summer: '☀️ ଗ୍ରୀଷ୍ମ', humidity: '💧 ଗୁଳୁଗୁଳି', winter: '🌫️ ଶୀତ', night: '🌌 ରାତ୍ରି', diwali: '🪔 ଦୀପାବଳି', holi: '🎨 ହୋଲି' },
+          te: { monsoon: '🌧️ వర్షాకాలం', spring: '🌺 వసంతం', summer: '☀️ వేసవి', humidity: '💧 తేమ', winter: '🌫️ శీతాకాలం', night: '🌌 రాత్రి', diwali: '🪔 దీపావళి', holi: '🎨 హోలీ' },
+          ta: { monsoon: '🌧️ மழைக்காலம்', spring: '🌺 வசந்தம்', summer: '☀️ கோடை', humidity: '💧 ஈரப்பதம்', winter: '🌫️ குளிர்காலம்', night: '🌌 இரவு', diwali: '🪔 தீபாவளி', holi: '🎨 ஹோலி' },
+          ml: { monsoon: '🌧️ മഴക്കാലം', spring: '🌺 വസന്തം', summer: '☀️ വേനൽ', humidity: '💧 ഈർപ്പം', winter: '🌫️ തണുപ്പുകാലം', night: '🌌 രാത്രി', diwali: '🪔 ദീപാവലി', holi: '🎨 ഹോളി' },
+          mr: { monsoon: '🌧️ पावसाळा', spring: '🌺 वसंत', summer: '☀️ उन्हाळा', humidity: '💧 दमट', winter: '🌫️ हिवाळा', night: '🌌 रात्र', diwali: '🪔 दिवाळी', holi: '🎨 होळी' },
+          bho: { monsoon: '🌧️ बरखा', spring: '🌺 फगुआ', summer: '☀️ घाम', humidity: '💧 उमस', winter: '🌫️ जाड़ा', night: '🌌 अँजोरिया', diwali: '🪔 दिया-बाती', holi: '🎨 रंग-गुलाल' },
+          ur: { monsoon: '🌧️ برسات', spring: '🌺 بہار', summer: '☀️ گرمی', humidity: '💧 حبس', winter: '🌫️ سردی', night: '🌌 شبِ ماہتاب', diwali: '🪔 چراغاں', holi: '🎨 ہولی' }
+        };
+        const m12 = mausam12[currentLang] || mausam12.en;
+        document.querySelectorAll('.mausam-btn').forEach(btn => {
+          const k = btn.getAttribute('data-mausam');
+          if (k && m12[k]) btn.textContent = m12[k];
+        });
+
+        // Translate AI Chat Quick Prompts across all 12 languages (Strictly Kids & Youth friendly)
+        const quickPrompts12 = {
+          en: ['🚀 Hype me up for my exams & goals!', '🌦️ Tell me a funny weather joke!', '🌀 I am overthinking my studies tonight', '🎮 Tell me a funny school & gaming joke!', '🦁 Boost my confidence like a champion!'],
+          hing: ['🚀 Mere exam aur goals ke liye hype karo!', '🌦️ Ek mast weather joke sunao!', '🌀 Aaj padhai ko leke overthinking ho rahi hai', '🎮 School aur gaming pe funny joke sunao!', '🦁 Mujhe champion ki tarah motivate karo!'],
+          hi: ['🚀 मेरी परीक्षा और लक्ष्यों के लिए हौसला बढ़ाएं!', '🌦️ एक मज़ेदार मौसम चुटकुला सुनाएं!', '🌀 आज पढ़ाई को लेकर ज़्यादा सोच रहा हूँ', '🎮 स्कूल और गेमिंग पर मज़ेदार जोक सुनाएं!', '🦁 मुझे एक चैंपियन की तरह प्रेरित करें!'],
+          gu: ['🚀 મારી પરીક્ષા અને લક્ષ્યો માટે ઉત્સાહ વધારો!', '🌦️ એક મજેદાર હવામાન જોક કહો!', '🌀 આજે ભણતર વિશે વધુ વિચાર આવે છે', '🎮 સ્કૂલ અને ગેમિંગ વિશે રમુજી જોક કહો!', '🦁 મને ચેમ્પિયનની જેમ પ્રેરિત કરો!'],
+          bn: ['🚀 আমার পরীক্ষা ও লক্ষ্যের জন্য উৎসাহ দাও!', '🌦️ একটা মজার আবহাওয়ার জোক শোনাও!', '🌀 আজ পড়াশোনা নিয়ে একটু বেশি চিন্তা হচ্ছে', '🎮 স্কুল ও গেমিং নিয়ে মজার জোক বলো!', '🦁 আমাকে চ্যাম্পিয়নের মতো অনুপ্রাণিত করো!'],
+          or: ['🚀 ମୋ ପରୀକ୍ଷା ଓ ଲକ୍ଷ୍ୟ ପାଇଁ ଉତ୍ସାହ ବଢ଼ାନ୍ତୁ!', '🌦️ ଗୋଟିଏ ମଜାଳିଆ ପାଗ କୌତୁକ କୁହନ୍ତୁ!', '🌀 ଆଜି ପାଠପଢ଼ାକୁ ନେଇ ଟିକେ ଚିନ୍ତା ଲାଗୁଛି', '🎮 ସ୍କୁଲ୍ ଓ ଗେମିଂ ବିଷୟରେ ମଜା କଥା କୁହନ୍ତୁ!', '🦁 ମୋତେ ଚାମ୍ପିଅନ୍ ପରି ପ୍ରେରଣା ଦିଅନ୍ତୁ!'],
+          te: ['🚀 నా పరీక్షలు & లక్ష్యాల కోసం ఉత్సాహాన్ని ఇవ్వండి!', '🌦️ ఒక ఫన్నీ వెదర్ జోక్ చెప్పండి!', '🌀 ఈరోజు చదువు గురించి ఎక్కువగా ఆలోచిస్తున్నాను', '🎮 స్కూల్ & గేమింగ్ పై ఫన్నీ జోక్ చెప్పండి!', '🦁 నన్ను ఛాంపియన్ లాగా ప్రోత్సహించండి!'],
+          ta: ['🚀 என் தேர்வு மற்றும் இலக்குகளுக்கு உற்சாகம் கொடுங்கள்!', '🌦️ ஒரு வேடிக்கையான வானிலை ஜோக் சொல்லுங்கள்!', '🌀 இன்று படிப்பைப் பற்றி அதிகம் யோசிக்கிறேன்', '🎮 பள்ளி & கேமிங் பற்றி ஜோக் சொல்லுங்கள்!', '🦁 என்னை ஒரு சாம்பியன் போல ஊக்குவியுங்கள்!'],
+          ml: ['🚀 എന്റെ പരീക്ഷയ്ക്കും ലക്ഷ്യങ്ങൾക്കുമായി ഉന്മേഷം തരൂ!', '🌦️ ഒരു രസകരമായ കാലാവസ്ഥ തമാശ പറയൂ!', '🌀 ഇന്ന് പഠനത്തെക്കുറിച്ച് കൂടുതൽ ചിന്തിച്ചുപോകുന്നു', '🎮 സ്കൂളും ഗെയിമിംഗും സംബന്ധിച്ച തമാശ പറയൂ!', '🦁 എന്നെ ഒരു ചാമ്പ്യനെപ്പോലെ പ്രചോദിപ്പിക്കൂ!'],
+          mr: ['🚀 माझ्या परीक्षा आणि ध्येयांसाठी उत्साह वाढवा!', '🌦️ एक मजेशीर हवामान विनोद सांगा!', '🌀 आज अभ्यासाबद्दल जास्त विचार येत आहेत', '🎮 शाळा आणि गेमिंगवर मजेशीर विनोद सांगा!', '🦁 मला चॅम्पियनसारखी प्रेरणा द्या!'],
+          bho: ['🚀 हमार परीक्षा आ लक्ष्य खातिर जोश भरीं!', '🌦️ एक ठो मजेदार मउसम के चुटकुला सुनाईं!', '🌀 आज पढ़ाई के लेके तनी सोचत बानी', '🎮 स्कूल आ खेल-कूद पर मजेदार बात सुनाईं!', '🦁 हमरा के चैंपियन जइसन हिम्मत दीं!'],
+          ur: ['🚀 میرے امتحانات اور مقاصد کے لیے حوصلہ بڑھائیں!', '🌦️ موسم کا کوئی مزاحیہ لطیفہ سنائیں!', '🌀 آج پڑھائی کے بارے میں زیادہ سوچ رہا ہوں', '🎮 اسکول اور کھیل کے بارے میں لطیفہ سنائیں!', '🦁 مجھے ایک چیمپئن کی طرح باہمت بنائیں!']
+        };
+        const qpList = quickPrompts12[currentLang] || quickPrompts12.en;
+        document.querySelectorAll('.ai-quick-prompt').forEach((btn, idx) => {
+          if (qpList[idx]) btn.textContent = qpList[idx];
+        });
+
+        // Refresh AI Chat Feed when language switches so greeting & bio update in the chosen language
+        if (typeof renderLivelihoodBar === 'function') renderLivelihoodBar();
+
         // Trigger a funny welcome speech from Badal & Gullu in the newly chosen language!
         const bList = BADAL_QUOTES_BY_LANG[currentLang] || BADAL_QUOTES_BY_LANG.en;
         const gList = GULLU_QUOTES_BY_LANG[currentLang] || GULLU_QUOTES_BY_LANG.en;
@@ -8616,6 +9649,45 @@
 
         if (typeof updateTimeOfDayAtmosphere === 'function') updateTimeOfDayAtmosphere(false);
         if (typeof renderLivelihoodBar === 'function') renderLivelihoodBar();
+
+        // Sync 12-language header & floating labels
+        const extra12Map = {
+          en: { explore: 'Explore', weather: 'Weather', tools: 'Tools & Seed', plant: 'Plant Thought', listen: 'Listen', nick: 'Nickname', kids: '🧒 Kids', youth: '⚡ Youth', chatPh: 'Ask a question, share your day, or ask for a joke...' },
+          hing: { explore: 'Explore', weather: 'Mausam', tools: 'Tools & Seed', plant: 'Thought Lagao', listen: 'Suno', nick: 'Naam', kids: '🧒 Kids', youth: '⚡ Youth', chatPh: 'Kuch bhi pucho, padhai/game ki baat karo ya joke suno...' },
+          hi: { explore: 'खोजें', weather: 'मौसम', tools: 'टूल्स और बीज', plant: 'विचार बोएं', listen: 'सुनें', nick: 'उपनाम', kids: '🧒 बच्चे', youth: '⚡ युवा', chatPh: 'अपनी बात लिखें, सवाल पूछें या मज़ेदार चुटकुला सुनें...' },
+          gu: { explore: 'અન્વેષણ', weather: 'હવામાન', tools: 'સાધનો અને બીજ', plant: 'વિચાર વાવો', listen: 'સાંભળો', nick: 'હુલામણું નામ', kids: '🧒 બાળકો', youth: '⚡ યુવાનો', chatPh: 'તમારી વાત લખો, પ્રશ્ન પૂછો અથવા જોક સાંભળો...' },
+          bn: { explore: 'অন্বেষণ', weather: 'আবহাওয়া', tools: 'টুলস ও বীজ', plant: 'ভাবনা লাগাও', listen: 'শোনো', nick: 'ডাকনাম', kids: '🧒 ছোটরা', youth: '⚡ তরুণরা', chatPh: 'তোমার কথা লেখো, প্রশ্ন করো বা মজার জোকস শোনো...' },
+          or: { explore: 'ଅନ୍ୱେଷଣ', weather: 'ପାଗ', tools: 'ଉପକରଣ ଓ ବିହନ', plant: 'ଭାବନା ଲଗାନ୍ତୁ', listen: 'ଶୁଣନ୍ତୁ', nick: 'ଡାକନାମ', kids: '🧒 ପିଲାମାନେ', youth: '⚡ ଯୁବକ', chatPh: 'ତୁମ ମନ କଥା ଲେଖ, ପ୍ରଶ୍ନ ପଚାର କିମ୍ବା କୌତୁକ ଶୁଣ...' },
+          te: { explore: 'అన్వేషించు', weather: 'వాతావరణం', tools: 'టూల్స్ & విత్తనాలు', plant: 'ఆలోచన నాటండి', listen: 'వినండి', nick: 'ముద్దుపేరు', kids: '🧒 పిల్లలు', youth: '⚡ యువత', chatPh: 'మీ ఆలోచన రాయండి, ప్రశ్న అడగండి లేదా జోక్ వినండి...' },
+          ta: { explore: 'ஆராய்க', weather: 'வானிலை', tools: 'கருவிகள் & விதை', plant: 'எண்ணம் விதை', listen: 'கேள்', nick: 'செல்லப்பெயர்', kids: '🧒 குழந்தைகள்', youth: '⚡ இளைஞர்கள்', chatPh: 'உங்கள் கருத்தை எழுதுங்கள், கேள்வி கேளுங்கள்...' },
+          ml: { explore: 'പര്യവേക്ഷണം', weather: 'കാലാവസ്ഥ', tools: 'ഉപകരണങ്ങളും വിത്തും', plant: 'ചിന്ത നടുക', listen: 'കേൾക്കൂ', nick: 'ചെല്ലപ്പേര്', kids: '🧒 കുട്ടികൾ', youth: '⚡ യുവാക്കൾ', chatPh: 'നിങ്ങളുടെ വിശേഷങ്ങൾ എഴുതൂ, ചോദ്യങ്ങൾ ചോദിക്കൂ...' },
+          mr: { explore: 'शोध घ्या', weather: 'हवामान', tools: 'साधने आणि बियाणे', plant: 'विचार लावा', listen: 'ऐका', nick: 'टोपणनाव', kids: '🧒 मुले', youth: '⚡ तरुण', chatPh: 'तुमचे मन मोकळे करा, प्रश्न विचारा किंवा विनोद ऐका...' },
+          bho: { explore: 'खोजीं', weather: 'मउसम', tools: 'औजार आ बिया', plant: 'फूल लगाईं', listen: 'सुनीं', nick: 'दुलार के नाम', kids: '🧒 लइका', youth: '⚡ नवही', chatPh: 'आपन मन के बात लिखीं, सवाल पूछीं या ठहाका लगाईं...' },
+          ur: { explore: 'مزید دیکھیں', weather: 'موسم', tools: 'اوزار اور بیج', plant: 'خیال بوئیں', listen: 'سنیں', nick: 'عرفیت', kids: '🧒 بچے', youth: '⚡ نوجوان', chatPh: 'اپنے دل کی بات لکھیں، سوال پوچھیں یا لطیفہ سنیں...' }
+        };
+        const ex12 = extra12Map[currentLang] || extra12Map.en;
+        const moreLbl = document.getElementById('more-menu-label');
+        if (moreLbl) moreLbl.textContent = ex12.explore;
+        const wLbl = document.getElementById('mausam-bar-label');
+        if (wLbl) wLbl.textContent = ex12.weather;
+        const tPopLbl = document.getElementById('tools-popover-label');
+        if (tPopLbl) tPopLbl.textContent = ex12.tools;
+        const pBtnEl = document.getElementById('btn-open-plant-modal');
+        if (pBtnEl) pBtnEl.innerHTML = `<span>🌸</span><span>${ex12.plant}</span>`;
+        const spkLbl = document.getElementById('speak-greeting-label');
+        if (spkLbl) spkLbl.textContent = ex12.listen;
+        const hNickLbl = document.getElementById('hero-nickname-btn-label');
+        if (hNickLbl) hNickLbl.textContent = ex12.nick;
+        const ageSelEl = document.getElementById('age-mode-select');
+        if (ageSelEl && ageSelEl.options.length >= 2) {
+          ageSelEl.options[0].textContent = ex12.kids;
+          ageSelEl.options[1].textContent = ex12.youth;
+        }
+        const aiInp = document.getElementById('ai-chat-input');
+        if (aiInp) aiInp.placeholder = ex12.chatPh;
+        if (typeof window.syncAllNicknameUI === 'function') window.syncAllNicknameUI();
+        if (typeof window.refreshAIChatUI === 'function') window.refreshAIChatUI();
+
         // Re-render dynamic components in selected language
         renderAll();
         if (typeof renderCharts === 'function') renderCharts();
@@ -9151,6 +10223,51 @@
     </div>
   </div>
 
+
+
+  <!-- Custom User Nickname & Avatar Modal (Kids & Youth Personalization) -->
+  <div id="nickname-modal" role="dialog" aria-modal="true" aria-labelledby="nickname-modal-title" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="spatial-glass bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-300/60 dark:border-indigo-500/40 space-y-4 transform transition-all">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <span id="modal-avatar-preview" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-indigo-500 flex items-center justify-center text-2xl shadow-md">🌟</span>
+          <div>
+            <h3 id="nickname-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Your Sanctuary Nickname</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Personalize your garden & AI companion chats!</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-nickname-modal" aria-label="Close nickname modal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-600 dark:text-slate-300 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="nickname-form" class="space-y-4">
+        <div>
+          <label for="input-custom-nickname" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Choose Your Cool Avatar:</label>
+          <div id="nickname-avatar-picker" class="flex flex-wrap gap-2">
+            <button type="button" class="nick-avatar-btn active w-9 h-9 rounded-xl bg-amber-100 dark:bg-slate-800 border-2 border-amber-500 text-lg flex items-center justify-center transition-all" data-avatar="🌟">🌟</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🚀">🚀</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🦋">🦋</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🎮">🎮</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🌸">🌸</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🦁">🦁</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="⚡">⚡</button>
+            <button type="button" class="nick-avatar-btn w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-transparent text-lg flex items-center justify-center transition-all" data-avatar="🎨">🎨</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="input-custom-nickname" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Enter Your Nickname:</label>
+          <input id="input-custom-nickname" type="text" maxlength="24" placeholder="e.g., Asif, StarCoder, Aarav, Priya..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm outline-none focus:border-emerald-500">
+        </div>
+
+        <div class="flex items-center justify-end space-x-2 pt-1">
+          <button type="button" id="btn-cancel-nickname" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600 text-white shadow-lg hover:opacity-95 transition-all active:scale-95">
+            ✨ Save Nickname (+10 XP)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Floating AI Chai Tapri Quick-Chat Button -->
   <button id="btn-floating-ai-chat" aria-label="Open AI Companion Chat (Keyboard shortcut: Alt + C)" class="fixed bottom-20 right-3 md:bottom-5 md:right-5 z-40 bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white px-3.5 py-2.5 rounded-full shadow-xl border border-white/25 flex items-center space-x-2 text-xs sm:text-sm font-bold transition-all transform hover:scale-105 active:scale-95" title="Chat with Dadi Maa, Raju Chaiwala, Munna Bhaiya & more!">
